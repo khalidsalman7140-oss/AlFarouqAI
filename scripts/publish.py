@@ -25,7 +25,7 @@ def main():
         shutil.copytree(ROOT,staging,ignore=ignore)
         command(['git','init','-b','main'],cwd=staging)
         command(['git','add','.'],cwd=staging)
-        command(['git','-c','user.name=Khalid Salman','-c','user.email=khalidsalman7140@gmail.com','commit','-m','Release AlFarouq AI 0.3.0a1'],cwd=staging)
+        command(['git','-c','user.name=Khalid Salman','-c','user.email=khalidsalman7140@gmail.com','commit','-m','Release AlFarouq AI 0.3.0a3'],cwd=staging)
         command(['gh','repo','create',args.repo,'--public' if args.public else '--private','--source',str(staging),'--remote','origin','--push'],cwd=staging)
     print('Published repository: https://github.com/'+args.repo)
 if __name__=='__main__':main()

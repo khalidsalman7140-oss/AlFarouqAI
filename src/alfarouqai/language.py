@@ -18,6 +18,7 @@ class LocalLanguageModel:
         self.device='cuda' if device=='auto' and torch.cuda.is_available() else 'cpu' if device=='auto' else device
         if self.device=='cuda' and not torch.cuda.is_available():raise ValidationError('CUDA is unavailable; choose CPU, a GPU runtime, or a compatible remote endpoint')
         self.tokenizer=tf.AutoTokenizer.from_pretrained(str(self.path),local_files_only=True,trust_remote_code=False)
+        self.tokenizer.truncation_side='left'  # keep the end of long prompts (question + generation prompt), not the beginning
         self.model=tf.AutoModelForCausalLM.from_pretrained(str(self.path),local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float16 if self.device=='cuda' else torch.float32).to(self.device).eval()
 
     def close(self):

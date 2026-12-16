@@ -66,6 +66,12 @@ def register_services(registry):
       ('ai.search',coursework.search,'Solve a bounded unit-cost grid shortest path with A-star',('grid','start','goal'),None),
     ]
     for name,handler,description,required,extra in definitions:registry.register(Capability(name,handler,description,required,extra))
+    from .toolkit import register_toolkit
+    register_toolkit(registry)
+    from .textkit import register_textkit
+    register_textkit(registry)
+    from .imagekit import register_imagekit
+    register_imagekit(registry)
 
 
 def api_schema(*,config):

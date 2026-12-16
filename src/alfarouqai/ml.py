@@ -37,7 +37,7 @@ class TrainedModel:
         # Reserve output exclusively. Remove only our own incomplete file on error.
         with path.open('xb') as stream:
             try:
-                skops.dump({'pipeline': self.pipeline, 'features': self.features, 'target': self.target, 'problem': self.problem}, stream)
+                skops.dump({'pipeline': self.pipeline, 'features': self.features, 'target': self.target, 'problem': self.problem, 'numeric_columns': list(getattr(self.pipeline, 'alfarouq_numeric_columns', []))}, stream)
             except Exception:
                 path.unlink(missing_ok=True)
                 raise
@@ -114,3 +114,25 @@ def train(*, data, target, problem, config, test_size=0.25, seed=42, **kwargs):
 
 def train_report(*, data, target, problem, config, test_size=0.25, seed=42):
     return train(data=data, target=target, problem=problem, config=config, test_size=test_size, seed=seed).report
+
+
+def load_model(path, *, consent=False):
+    """Load a model saved by TrainedModel.save/TextModel.save. Only for files you created or fully trust."""
+    if not consent:
+        raise ConsentRequired('Loading executes type-restricted deserialisation of an artifact. Pass consent=True only for files you trust.')
+    skops = require('skops.io', 'persistence')
+    path = Path(path)
+    if not path.is_file():
+        raise ValidationError(f'Model file not found: {path}')
+    try:
+        payload = skops.load(path, trusted=skops.get_untrusted_types(file=path))
+    except Exception as exc:  # skops raises many library-specific types
+        raise ValidationError(f'Model artifact could not be loaded safely: {type(exc).__name__}') from exc
+    if not isinstance(payload, dict) or 'pipeline' not in payload:
+        raise ValidationError('Not an AlFarouq AI model artifact')
+    if 'text_model' in payload:
+        from .arabic import TextModel
+        return TextModel(payload['pipeline'], None)
+    if payload.get('numeric_columns') is not None:
+        payload['pipeline'].alfarouq_numeric_columns = list(payload['numeric_columns'])
+    return TrainedModel(payload['pipeline'], payload['features'], payload['target'], payload['problem'], None)

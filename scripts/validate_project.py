@@ -23,7 +23,7 @@ def digest(path):
     return h.hexdigest()
 
 def validate(root):
-    required=['pyproject.toml','LICENSE','NOTICE','README.md','README.ar.md','docs/index.html','docs/ar/guide.html','docs/en/guide.html','identity/founder/khalid-salman-original.jpg','tests/test_core.py','tests/test_optional.py','tests/test_transport.py','reports/pytest.xml','reports/wheel-smoke.json','reports/FINAL_REPORT.ar.md','reports/FINAL_REPORT.en.md','dist/alfarouqai-0.3.0a1-py3-none-any.whl','dist/alfarouqai-0.3.0a1.tar.gz']
+    required=['pyproject.toml','LICENSE','NOTICE','README.md','README.ar.md','docs/index.html','docs/ar/guide.html','docs/en/guide.html','identity/founder/khalid-salman-original.jpg','tests/test_core.py','tests/test_optional.py','tests/test_transport.py','reports/pytest.xml','reports/wheel-smoke.json','reports/FINAL_REPORT.ar.md','reports/FINAL_REPORT.en.md','dist/alfarouqai-0.3.0a3-py3-none-any.whl','dist/alfarouqai-0.3.0a3.tar.gz']
     missing=[name for name in required if not (root/name).is_file()]
     if missing:raise AssertionError({'missing':missing})
     broken=[];checked=0
@@ -36,7 +36,7 @@ def validate(root):
             checked+=1
             if not target.exists():broken.append({'page':str(path.relative_to(root)),'target':link})
     if broken:raise AssertionError({'broken_links':broken})
-    wheel=root/'dist/alfarouqai-0.3.0a1-py3-none-any.whl'
+    wheel=root/'dist/alfarouqai-0.3.0a3-py3-none-any.whl'
     with zipfile.ZipFile(wheel) as z:
         assert z.testzip() is None
         assert 'alfarouqai/__init__.py' in z.namelist()

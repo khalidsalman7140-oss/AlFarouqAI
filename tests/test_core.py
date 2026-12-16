@@ -256,7 +256,7 @@ def test_installer_allowlist():
     with pytest.raises(ValidationError): installation_plan('anything;rm','/tmp/test')
     p=installation_plan('vision','./new-env')
     assert p['command'][1:4]==['-m','pip','--isolated']
-    assert p['packages']==['opencv-python-headless>=4.10,<5']
+    assert p['packages']==['opencv-python-headless>=4.10,<5','Pillow>=10.4,<14']
 
 
 def test_doctor_has_no_network():

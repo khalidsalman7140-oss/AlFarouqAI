@@ -8,11 +8,28 @@ import re
 import statistics
 from collections import Counter
 from pathlib import Path
-from .core import Config, Result, ValidationError, fingerprint, input_file
+from .core import Config, Result, ValidationError, fingerprint, input_file, read_text_file
 
 
-def tokens(text):
-    return re.findall(r'[^\W_]+', text.casefold(), re.UNICODE)
+_ARABIC_MARKS = re.compile('[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]')
+_ARABIC_FOLD = str.maketrans({'\u0625': '\u0627', '\u0623': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627', '\u0649': '\u064a', '\u0629': '\u0647'})
+
+
+def strip_arabic_marks(text):
+    """Remove Arabic diacritics (harakat) and tatweel so words are not split by combining marks."""
+    return _ARABIC_MARKS.sub('', text)
+
+
+def fold_arabic(text):
+    """Light retrieval folding: marks removed; alef variants, alef maqsura and ta marbuta unified."""
+    return strip_arabic_marks(text).translate(_ARABIC_FOLD)
+
+
+def tokens(text, *, fold=False):
+    text = strip_arabic_marks(text.casefold())
+    if fold:
+        text = text.translate(_ARABIC_FOLD)
+    return re.findall(r'[^\W_]+', text, re.UNICODE)
 
 
 def text_analyze(*, text, config: Config, **kwargs):
@@ -29,17 +46,22 @@ def text_analyze(*, text, config: Config, **kwargs):
 
 def read_csv(data, config):
     p = input_file(data, config)
-    with p.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
-        if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames):
-            raise ValidationError('CSV needs a header with unique columns')
-        rows = []
-        for row in reader:
-            if len(rows) >= config.max_rows:
-                raise ValidationError('CSV exceeds max_rows')
-            if None in row or any(v is None for v in row.values()):
-                raise ValidationError('Malformed CSV: row length differs from header')
-            rows.append(row)
+    try:
+        with p.open(encoding='utf-8-sig', newline='') as stream:
+            reader = csv.DictReader(stream)
+            if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames):
+                raise ValidationError('CSV needs a header with unique columns')
+            rows = []
+            for row in reader:
+                if len(rows) >= config.max_rows:
+                    raise ValidationError('CSV exceeds max_rows')
+                if None in row or any(v is None for v in row.values()):
+                    raise ValidationError('Malformed CSV: row length differs from header')
+                rows.append(row)
+    except UnicodeDecodeError as exc:
+        raise ValidationError(f'CSV is not valid UTF-8 text: {p.name}') from exc
+    except csv.Error as exc:
+        raise ValidationError(f'Malformed CSV: {exc}') from exc
     if not rows:
         raise ValidationError('CSV contains no data rows')
     return p, rows
@@ -155,13 +177,14 @@ def code_analyze(*, path=None, code=None, config, **kwargs):
         candidates = [p] if p.is_file() else sorted(p.rglob('*.py')) if p.is_dir() else []
         total = 0
         for f in candidates:
-            if any(part in {'.git', '.venv', 'venv', '__pycache__', 'node_modules', 'build', 'dist'} for part in f.parts) or f.is_symlink():
+            relative_parts = f.relative_to(p).parts if p.is_dir() else ()
+            if any(part in {'.git', '.venv', 'venv', '__pycache__', 'node_modules', 'build', 'dist'} for part in relative_parts) or f.is_symlink():
                 continue
             input_file(f, config)
             total += f.stat().st_size
             if len(sources) >= 1000 or total > config.max_input_bytes:
                 raise ValidationError('Project exceeds 1000 files or byte budget')
-            sources.append((str(f.relative_to(p)) if p.is_dir() else f.name, f.read_text(encoding='utf-8-sig')))
+            sources.append((str(f.relative_to(p)) if p.is_dir() else f.name, read_text_file(f)))
         if not sources:
             raise ValidationError('No Python source files found')
     rows, findings = [], []

@@ -61,7 +61,22 @@ CASES={
  'document.insights':"result = AI('حلل هذا الملف واستخرج أهم المعلومات', file=DATA/'note.txt')",
  'document.search':"result = ai.run('document.search', document=DATA/'note.txt', query='Python')",
  'ai.search':"result = AI('astar', grid=[[0,0,0],[0,1,0]], start=[0,0], goal=[1,2])",
-}
+ 'eval.classification':"result = ai.run('eval.classification', data=DATA/'predictions.csv', true_column='actual', pred_column='predicted')",
+ 'eval.regression':"result = ai.run('eval.regression', data=DATA/'regression_predictions.csv', true_column='actual', pred_column='predicted')",
+ 'ml.crossval':"result = ai.run('ml.crossval', data=DATA/'numeric.csv', target='target', problem='classification', folds=5)",
+ 'text.language':"result = ai.run('text.language', text='السَّلَامُ عَلَيْكُمْ. Hello world ٣٢١')",
+ 'data.correlate':"result = ai.run('data.correlate', data=DATA/'numeric.csv', columns=['x','y','target'])",
+ 'kb.index':"result = ai.run('kb.index', document=DATA/'note.txt', store=OUT/'kb.json')",
+ 'kb.search':"ai.run('kb.index', document=DATA/'note.txt', store=OUT/'kb.json')\nresult = ai.run('kb.search', query='مؤسس المشروع', store=OUT/'kb.json')",
+ 'text.normalize':"result = ai.run('text.normalize', text='إِبْرَاهِيمُ فِي المَدْرَسَةِ ١٢٣', unify_alef=True, digits='latin')",
+ 'text.sentences':"result = ai.run('text.sentences', text='ذهب أحمد إلى المدرسة. هل رأيت الكتاب؟ Dr. Smith paid 3.14 for it.')",
+ 'text.chunk':"result = ai.run('text.chunk', text=' '.join('هذه الجملة رقم %d في النص.' % i for i in range(30)), max_chars=200, overlap_sentences=1)",
+ 'text.spell':"result = ai.run('text.spell', text='the libarry and helo wrold', vocabulary={'library':8,'hello':10,'world':9,'the':20,'and':20})",
+ 'image.quality':"result = ai.run('image.quality', image=PHOTO)",
+ 'image.enhance':"result = ai.run('image.enhance', image=PHOTO, output=OUT/'enhanced.png', operations=['autocontrast','denoise','sharpen'])",
+ 'image.transform':"result = ai.run('image.transform', image=PHOTO, output=OUT/'small.png', resize=[32,32], flip='horizontal')",
+ 'image.similarity':"result = ai.run('image.similarity', image=PHOTO, other=PHOTO)",
+ 'image.skew':"result = ai.run('image.skew', image=PHOTO)",}
 UNVERIFIED={
  'image.objects':'الموصل القديم يتطلب نموذج Transformers محلياً متوافقاً؛ لم يختبر بأوزان فعلية في هذا الإصدار. البديل vision.detect مختبر ولا يحذف المسار القديم.',
  'image.generate':'مسار Stable Diffusion تجريبي غير مختبر بأوزان فعلية ضمن هذه الموارد. لا ندرج مثال توليد تحت وصف مختبر.',

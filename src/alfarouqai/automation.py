@@ -16,12 +16,20 @@ class Scheduler:
     def add(self,id,task,inputs,*,run_at):
         if task not in self.SAFE_TASKS:raise ConsentRequired('Scheduler only supports explicitly allowlisted, non-actuating local tools')
         if not isinstance(id,str) or not id or not isinstance(inputs,dict) or not isinstance(run_at,(int,float)) or not math.isfinite(run_at):raise ValidationError('Valid id, inputs dictionary and finite UNIX run_at required')
-        self.client.registry.get(task);raw=json.dumps(inputs,ensure_ascii=False,allow_nan=False)
+        self.client.registry.get(task)
+        try:raw=json.dumps(inputs,ensure_ascii=False,allow_nan=False)
+        except (TypeError,ValueError) as exc:raise ValidationError('Job inputs must be finite JSON data') from exc
         if len(raw)>self.client.config.max_input_bytes:raise ValidationError('Job input too large')
-        self.db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?)',(id,task,raw,float(run_at),'pending',None));self.db.commit()
+        try:self.db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?)',(id,task,raw,float(run_at),'pending',None));self.db.commit()
+        except sqlite3.IntegrityError as exc:
+            # A failed INSERT leaves an implicit transaction open; release it so later ticks still work.
+            self.db.rollback();raise ValidationError(f'Job id already exists: {id!r}') from exc
+        except Exception:
+            self.db.rollback();raise
     def tick(self,*,now=None):
         now=time.time() if now is None else float(now);completed=[]
         if not math.isfinite(now):raise ValidationError('Finite now required')
+        if self.db.in_transaction:self.db.commit()
         while True:
             self.db.execute('BEGIN IMMEDIATE')
             job=self.db.execute("SELECT id,task,inputs FROM jobs WHERE status='pending' AND due<=? ORDER BY due,id LIMIT 1",(now,)).fetchone()
@@ -32,8 +40,17 @@ class Scheduler:
             self.db.execute('UPDATE jobs SET status=?,result=? WHERE id=?',(status,json.dumps(result,ensure_ascii=False),job[0]));self.db.commit();completed.append({'id':job[0],'status':status,'result':result})
         return Result('automation.tick',{'rows':completed},'sqlite.caller-driven-scheduler',['At-most-once job claiming; a crash can leave running jobs unresolved. No daemon, recurrence or background execution is implied.'])
     def jobs(self):return [{'id':r[0],'task':r[1],'due':r[2],'status':r[3]} for r in self.db.execute('SELECT id,task,due,status FROM jobs ORDER BY due')]
+    def recover_running(self):
+        """Re-queue jobs left 'running' by a crashed tick. Only call when no other tick is active."""
+        cursor=self.db.execute("UPDATE jobs SET status='pending' WHERE status='running'");self.db.commit();return cursor.rowcount
+    def result(self,id):
+        row=self.db.execute('SELECT status,result FROM jobs WHERE id=?',(id,)).fetchone()
+        if row is None:raise ValidationError(f'Unknown job id: {id!r}')
+        return {'id':id,'status':row[0],'result':json.loads(row[1]) if row[1] else None}
     def cancel(self,id):self.db.execute("UPDATE jobs SET status='cancelled' WHERE id=? AND status='pending'",(id,));self.db.commit()
     def close(self):self.db.close()
+    def __enter__(self):return self
+    def __exit__(self,*args):self.close()
 
 
 class LLMAgent:

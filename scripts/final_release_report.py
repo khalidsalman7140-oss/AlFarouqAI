@@ -26,11 +26,11 @@ def main():
     assert all(matches.values())
     core=ET.parse(ROOT/'reports/core-only-0.3.xml').getroot();coretests=sum(int(s.get('tests',0)) for s in core.iter('testsuite'))
     assert coretests==88
-    with zipfile.ZipFile(ROOT/'dist/alfarouqai-0.3.0a1-py3-none-any.whl') as z:assert z.testzip() is None
-    with tarfile.open(ROOT/'dist/alfarouqai-0.3.0a1.tar.gz') as t:assert not any(Path(n).name.startswith('ALFAROUQ_AI_OWNER_MASTER_GUIDE_AR') for n in t.getnames())
+    with zipfile.ZipFile(ROOT/'dist/alfarouqai-0.3.0a3-py3-none-any.whl') as z:assert z.testzip() is None
+    with tarfile.open(ROOT/'dist/alfarouqai-0.3.0a3.tar.gz') as t:assert not any(Path(n).name.startswith('ALFAROUQ_AI_OWNER_MASTER_GUIDE_AR') for n in t.getnames())
     receipt={'version':__version__,'date_utc':'2026-11-19','capabilities':len(Client().capabilities()),'installed_wheel_tests':tests,'core_only_tests':88,'exact_installed_examples':61,'source_wheel_match':matches,'private_owner_guide_excluded_from_public_staging_and_sdist':True,'untested_adapters':guide['untested'],'github_authenticated':False,'google_drive_authenticated':False,'public_publication_performed':False,'weights_bundled':False}
     (ROOT/'reports/release-verification-0.3.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
-    ar='''# تقرير تسليم AlFarouq AI — 0.3.0a1
+    ar='''# تقرير تسليم AlFarouq AI — 0.3.0a3
 تاريخ: 2026-11-19. حقوق المؤلف © 2026 خالد سلمان — اليمن.
 
 ## الخلاصة التنفيذية
@@ -42,7 +42,7 @@ def main():
 ## أدلة التحقق الحالية
 | الفحص | النتيجة المقاسة |
 |---|---|
-| إصدار metadata والكود | 0.3.0a1 |
+| إصدار metadata والكود | 0.3.0a3 |
 | القدرات المسجلة | 64 |
 | كامل الاختبارات ضد wheel المثبت | 133 ناجحاً، 0 فشل، 0 أخطاء، 0 تخطٍ |
 | اختبار النواة في بيئة منفصلة بلا محركات اختيارية | 88 ناجحاً، 45 مستبعداً بقصد حسب العلامات |
@@ -123,7 +123,7 @@ Google Drive. لا يمكن ضمان أو إلغاء شاشة اشتراك ال�
 بعد بناء ZIP؛ لا تساوي هذه الفحوص جودة تنبؤ أو أمان نموذج خارجي.
 '''
     (ROOT/'reports/RELEASE_REPORT.ar.md').write_text(ar)
-    (ROOT/'reports/RELEASE_REPORT.en.md').write_text('''# AlFarouq AI 0.3.0a1 — measured release report
+    (ROOT/'reports/RELEASE_REPORT.en.md').write_text('''# AlFarouq AI 0.3.0a3 — measured release report
 Date: 2026-11-19. Copyright Khalid Salman.
 64 registered services, 133 installed-wheel tests passed (zero failures/errors/skips),
 88 dependency-light tests passed (45 deliberately deselected), 61 exact guide examples

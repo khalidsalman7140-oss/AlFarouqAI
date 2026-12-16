@@ -25,3 +25,6 @@ __all__ += ['Model']
 
 from .resources import environment, model_plan
 __all__ += ['environment', 'model_plan']
+
+from .ml import load_model
+__all__ += ['load_model']

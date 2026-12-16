@@ -17,12 +17,13 @@ def test_complete_reference_covers_every_registered_capability():
 def test_standalone_guide_examples_are_real_compilable_files():
     # The integration executor separately executes these same COMMON+CASES bodies.
     paths=list((ROOT/'examples/guide').glob('*.py'))
-    assert len(paths)==61
+    from examples.guide_catalog import CASES
+    assert len(paths)==len(CASES)
     for p in paths:ast.parse(p.read_text(),filename=p.name)
     evidence=ROOT/'reports/coding-guide-verification.json'
     if evidence.exists():
         record=json.loads(evidence.read_text())
-        assert len(record['examples'])==61 and all(x['passed'] for x in record['examples'])
+        assert len(record['examples'])==len(CASES) and all(x['passed'] for x in record['examples'])
 
 
 def test_internal_owner_guide_not_in_public_staging_or_sdist():

@@ -7,7 +7,7 @@ import re
 import zipfile
 from collections import Counter
 from pathlib import Path
-from .core import Result, ValidationError, require, input_file, atomic_write, ConsentRequired, fingerprint
+from .core import Result, ValidationError, require, input_file, atomic_write, ConsentRequired, fingerprint, read_text_file
 from .local import tokens
 
 
@@ -23,7 +23,7 @@ def document_read(*, document, config, **kwargs):
         except zipfile.BadZipFile as exc:
             raise ValidationError('Invalid Office ZIP container') from exc
     if ext in ('.txt', '.md', '.csv', '.json', '.py', '.log'):
-        text = p.read_text(encoding='utf-8-sig')
+        text = read_text_file(p)
         backend = 'stdlib.text'
     elif ext == '.pdf':
         pdf = require('pypdf', 'documents')
@@ -76,54 +76,95 @@ class KnowledgeBase:
         self.chunk_size, self.overlap = chunk_size, overlap
         self.max_characters = max_characters
         self.chunks = []
+        self._index = None
 
     def add(self, text, *, source='inline'):
         if not isinstance(text, str) or len(text) + sum(len(x['text']) for x in self.chunks) > self.max_characters:
             raise ValidationError('Knowledge base character budget exceeded')
         if not text.strip():
             raise ValidationError('Cannot index empty text')
-        count = 0
-        for start in range(0, len(text), self.chunk_size - self.overlap):
-            content = text[start:start+self.chunk_size]
-            self.chunks.append({'id': len(self.chunks), 'source': str(source), 'start': start, 'end': start + len(content), 'text': content})
-            count += 1
-            if start + self.chunk_size >= len(text):
+        count, start, size = 0, 0, self.chunk_size
+        while start < len(text):
+            end = min(start + size, len(text))
+            if end < len(text):  # never cut a word in half: back up to the last whitespace in the final 40% of the window
+                floor = start + int(size * 0.6)
+                cut = max(text.rfind(' ', floor, end), text.rfind('\n', floor, end))
+                if cut > start:
+                    end = cut + 1
+            if text[start:end].strip():
+                self.chunks.append({'id': len(self.chunks), 'source': str(source), 'start': start, 'end': end, 'text': text[start:end]})
+                count += 1
+            if end >= len(text):
                 break
+            nxt = max(end - self.overlap, start + 1)
+            boundary = next((j for j in range(nxt, end) if text[j - 1].isspace()), None)  # start the overlap on a word boundary
+            if boundary is not None:  # unbroken tokens (no whitespace) keep exact fixed-window offsets
+                nxt = boundary
+            start = nxt
+        self._index = None
         return count
 
-    def search(self, query, *, k=4):
-        if not query.strip() or not isinstance(k, int) or k < 1 or k > 100:
-            raise ValidationError('Nonempty query and 1 <= k <= 100 required')
-        counts = [Counter(tokens(c['text'])) for c in self.chunks]
-        query_counts = Counter(tokens(query))
-        n = len(counts)
-        vocab = set(query_counts)
-        for cnt in counts:
-            vocab.update(cnt)
-        idf = {t: math.log((1+n)/(1+sum(t in c for c in counts)))+1 for t in vocab}
-        def vec(c):
-            raw = {t: (1+math.log(v))*idf[t] for t, v in c.items()}
-            norm = math.sqrt(sum(v*v for v in raw.values())) or 1
-            return {t: v/norm for t, v in raw.items()}
-        q = vec(query_counts)
-        ranked = []
-        for chunk, cnt in zip(self.chunks, counts):
-            v = vec(cnt)
-            score = sum(value*v.get(t, 0) for t, value in q.items())
-            if score > 0:
-                ranked.append({**chunk, 'score': score})
-        ranked.sort(key=lambda r: (-r['score'], r['id']))
-        return Result('rag.search', {'query': query, 'rows': ranked[:k]}, 'stdlib.lexical-tfidf-cosine', ['Lexical retrieval, not semantic embeddings. No generated answer was fabricated.'])
+    def _build_index(self):
+        """Inverted index (term -> [(chunk, tf)]), document lengths and df; rebuilt lazily after add()."""
+        postings, lengths = {}, []
+        for i, chunk in enumerate(self.chunks):
+            counts = Counter(tokens(chunk['text'], fold=True))
+            lengths.append(sum(counts.values()))
+            for term, tf in counts.items():
+                postings.setdefault(term, []).append((i, tf))
+        n = len(self.chunks)
+        idf = {t: math.log((1 + n) / (1 + len(p))) + 1 for t, p in postings.items()}
+        norms = [0.0] * n
+        for t, plist in postings.items():
+            for i, tf in plist:
+                norms[i] += ((1 + math.log(tf)) * idf[t]) ** 2
+        self._index = {'postings': postings, 'lengths': lengths, 'idf': idf, 'norms': [math.sqrt(x) or 1.0 for x in norms],
+                       'avg_len': (sum(lengths) / n) if n else 0.0, 'n': n}
+        return self._index
 
-    def save(self, path):
-        return atomic_write(path, json.dumps({'format': 'alfarouq.lexical.v1', 'chunk_size': self.chunk_size, 'overlap': self.overlap, 'chunks': self.chunks}, ensure_ascii=False))
+    def search(self, query, *, k=4, method='tfidf'):
+        if not isinstance(query, str) or not query.strip() or not isinstance(k, int) or isinstance(k, bool) or k < 1 or k > 100:
+            raise ValidationError('Nonempty query and 1 <= k <= 100 required')
+        if method not in ('tfidf', 'bm25'):
+            raise ValidationError("method must be 'tfidf' or 'bm25'")
+        index = getattr(self, '_index', None)
+        if index is None or index['n'] != len(self.chunks):  # also guards direct edits of .chunks
+            index = self._build_index()
+        query_counts = Counter(tokens(query, fold=True))
+        scores = {}
+        if method == 'tfidf':
+            n = index['n']
+            weights = {t: (1 + math.log(c)) * index['idf'].get(t, math.log(1 + n) + 1) for t, c in query_counts.items()}
+            qnorm = math.sqrt(sum(w * w for w in weights.values())) or 1.0
+            for t, qw in weights.items():
+                for i, tf in index['postings'].get(t, ()):
+                    scores[i] = scores.get(i, 0.0) + (qw / qnorm) * ((1 + math.log(tf)) * index['idf'][t] / index['norms'][i])
+            backend, label = 'stdlib.lexical-tfidf-cosine', 'tfidf'
+        else:
+            n, avg, k1, b = index['n'], index['avg_len'] or 1.0, 1.5, 0.75
+            for t in query_counts:
+                plist = index['postings'].get(t, ())
+                idf = math.log(1 + (n - len(plist) + 0.5) / (len(plist) + 0.5))
+                for i, tf in plist:
+                    denom = tf + k1 * (1 - b + b * index['lengths'][i] / avg)
+                    scores[i] = scores.get(i, 0.0) + idf * tf * (k1 + 1) / denom
+            backend, label = 'stdlib.lexical-bm25', 'bm25'
+        ranked = [{**self.chunks[i], 'score': sc} for i, sc in scores.items() if sc > 0]
+        ranked.sort(key=lambda r: (-r['score'], r['id']))
+        return Result('rag.search', {'query': query, 'method': label, 'rows': ranked[:k]}, backend, ['Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated.'])
+
+    def save(self, path, *, overwrite=False):
+        return atomic_write(path, json.dumps({'format': 'alfarouq.lexical.v1', 'chunk_size': self.chunk_size, 'overlap': self.overlap, 'chunks': self.chunks}, ensure_ascii=False), overwrite=overwrite)
 
     @classmethod
     def load(cls, path, *, config=None):
         from .core import Config
         p = input_file(path, config or Config())
-        data = json.loads(p.read_text(encoding='utf-8'))
-        if data.get('format') != 'alfarouq.lexical.v1':
+        try:
+            data = json.loads(read_text_file(p, encoding='utf-8'))
+        except ValueError as exc:
+            raise ValidationError('Knowledge base file is not valid JSON') from exc
+        if not isinstance(data, dict) or data.get('format') != 'alfarouq.lexical.v1':
             raise ValidationError('Unsupported knowledge base format')
         obj = cls(chunk_size=data['chunk_size'], overlap=data['overlap'])
         chunks = data.get('chunks')

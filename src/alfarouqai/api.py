@@ -3,25 +3,49 @@
 import hmac
 import json
 import os
-from .core import Config,ValidationError,AlFarouqError,require
+import time
+from collections import deque
+from .core import Config,ValidationError,AlFarouqError,require,__version__
 
-SAFE_TASKS=frozenset({'text.analyze','arabic.process','nlp.similarity','privacy.redact'})
+SAFE_TASKS=frozenset({'text.analyze','arabic.process','nlp.similarity','privacy.redact','text.language'})
 
-def create_app(*,client=None,token=None):
+class RateLimiter:
+    """In-process sliding-window limiter per client address. Not a distributed or production-grade control."""
+    def __init__(self,per_minute,*,clock=time.monotonic):
+        self.per_minute=per_minute;self.clock=clock;self.hits={}
+    def allow(self,key):
+        if not self.per_minute:return True
+        now=self.clock();q=self.hits.setdefault(key,deque())
+        while q and now-q[0]>=60:q.popleft()
+        if len(self.hits)>10000:
+            for k in [k for k,v in self.hits.items() if not v or now-v[-1]>=60]:self.hits.pop(k,None)
+        if len(q)>=self.per_minute:return False
+        q.append(now);return True
+
+def create_app(*,client=None,token=None,rate_limit_per_minute=120):
     fastapi=require('fastapi','api')
     from fastapi import FastAPI,Request,HTTPException
     from fastapi.concurrency import run_in_threadpool
     from .client import Client
-    client=client or Client()
+    if type(rate_limit_per_minute)is not int or rate_limit_per_minute<0:raise ValidationError('rate_limit_per_minute must be a non-negative integer (0 disables)')
+    client=client or Client();limiter=RateLimiter(rate_limit_per_minute)
     token=token if token is not None else os.environ.get('ALFAROUQ_API_KEY')
     if not isinstance(token,str) or len(token)<16:raise ValidationError('Set ALFAROUQ_API_KEY to a secret >=16 characters or pass a secret token. Do not put it in source control.')
-    app=FastAPI(title='AlFarouq AI',version='0.3.0a1',description='Authenticated local text services; not a clinical/financial decision system.')
+    app=FastAPI(title='AlFarouq AI',version=__version__,description='Authenticated local text services; not a clinical/financial decision system.')
     @app.get('/health')
-    def health():return {'status':'ok','version':'0.3.0a1'}
+    def health():return {'status':'ok','version':__version__}
+    def guard(request):
+        address=request.client.host if request.client else 'unknown'
+        if not limiter.allow(address):raise HTTPException(429,'Rate limit exceeded',headers={'Retry-After':'60'})
+        supplied=request.headers.get('Authorization','')
+        if not hmac.compare_digest(supplied.encode('utf-8','replace'),('Bearer '+token).encode()):raise HTTPException(401,'Valid bearer token required')
+    @app.get('/v1/capabilities')
+    def capabilities(request:Request):
+        guard(request)
+        return {'tasks':[c for c in client.capabilities() if c['name'] in SAFE_TASKS]}
     @app.post('/v1/run')
     async def run(request:Request):
-        supplied=request.headers.get('Authorization','')
-        if not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):raise HTTPException(401,'Valid bearer token required')
+        guard(request)
         size=0;chunks=[];budget=min(client.config.max_input_bytes,2_000_000)
         async for chunk in request.stream():
             size+=len(chunk)

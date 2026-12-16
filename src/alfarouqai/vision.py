@@ -82,7 +82,7 @@ def ocr(*,image,config,language='eng',psm=6):
     proc=subprocess.run([exe,str(p.resolve()),'stdout','-l',language,'--psm',str(psm),'tsv'],capture_output=True,text=True,timeout=config.timeout,shell=False)
     if proc.returncode:raise ValidationError('Tesseract failed: '+proc.stderr[-1500:])
     rows=[];lines={}
-    for r in csv.DictReader(io.StringIO(proc.stdout),delimiter='\t'):
+    for r in csv.DictReader(io.StringIO(proc.stdout),delimiter='\t',quoting=csv.QUOTE_NONE):  # OCR text may contain quote characters
         if not r.get('text','').strip():continue
         row={'text':r['text'],'confidence':float(r['conf']),'x':int(r['left']),'y':int(r['top']),'width':int(r['width']),'height':int(r['height'])}
         rows.append(row);key=(r['page_num'],r['block_num'],r['par_num'],r['line_num']);lines.setdefault(key,[]).append(r['text'])

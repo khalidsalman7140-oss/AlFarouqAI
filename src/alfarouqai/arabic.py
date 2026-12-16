@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from collections import Counter
 import re
 import unicodedata
-from .core import Result, ValidationError, require
+from pathlib import Path
+from .core import Result, ValidationError, ConsentRequired, require
 from .local import read_csv
 
 HARAKAT=re.compile('[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]')
@@ -36,6 +37,15 @@ class TextModel:
         if not isinstance(texts,list) or not texts or any(not isinstance(t,str) or not t.strip() for t in texts):raise ValidationError('Provide a nonempty list of nonempty text strings')
         values=self.pipeline.predict(texts)
         return Result('nlp.predict',{'rows':[{'text':text,'prediction':str(label)} for text,label in zip(texts,values)]},'sklearn.tfidf-logistic')
+    def save(self,path,*,consent=False):
+        if not consent:raise ConsentRequired('Persist with skops only after consent=True; keep dependency versions and never trust unknown artifacts.')
+        skops=require('skops.io','persistence');path=Path(path)
+        if path.exists():raise FileExistsError(path)
+        with path.open('xb') as stream:
+            try:skops.dump({'pipeline':self.pipeline,'text_model':True},stream)
+            except Exception:
+                path.unlink(missing_ok=True);raise
+        return path
 
 def train_text(*,data,text_column,target,config,seed=42):
     require('sklearn','ml')
