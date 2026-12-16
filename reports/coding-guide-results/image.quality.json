@@ -1,0 +1,26 @@
+{
+  "task": "image.quality",
+  "data": {
+    "width": 720,
+    "height": 1600,
+    "sharpness_laplacian_var": 144.6,
+    "brightness_mean": 58.961,
+    "contrast_std": 77.663,
+    "entropy_bits": 4.5319,
+    "noise_sigma": 0.3306,
+    "underexposed_fraction": 0.55849,
+    "overexposed_fraction": 0.00478
+  },
+  "backend": "numpy.classical",
+  "warnings": [
+    "Metrics are relative: sharpness and noise depend on content and resolution; compare images of the same scene/size."
+  ],
+  "provenance": {
+    "input_sha256": "ff8c7c185bf665880113a33a707afd631cd6d0084e2f3d65b100d34cef74dd87",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.108019,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

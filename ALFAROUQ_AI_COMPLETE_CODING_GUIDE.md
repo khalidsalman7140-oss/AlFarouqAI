@@ -1,5 +1,5 @@
 # ALFAROUQ AI COMPLETE CODING GUIDE
-## الدليل العملي الشامل — 0.3.0a1
+## الدليل العملي الشامل — 0.3.0a3
 تاريخ التحقق: 2026-11-19. الكود الحالي Apache-2.0؛ حقوق المؤلف لخالد سلمان من اليمن.
 
 ### ما المكتبة وما حدودها؟
@@ -12,12 +12,12 @@ reports/coding-guide-results. ثلاثة موصلات غير مختبرة مفص
 من المجلد المفكوك أنشئ بيئة: `python -m venv .venv` ثم فعلها بالطريقة المناسبة
 لنظامك: `.venv\Scripts\Activate.ps1` في PowerShell أو `source .venv/bin/activate`
 في Linux/macOS. ثبّت من المصدر `python -m pip install .` أو wheel المرفق في dist.
-لا تفترض أن الاسم العام على PyPI محجوز للمشروع قبل التحقق من النشر الفعلي.
+الإصدار 0.3.0a3 جاهز للنشر على PyPI لكنه لم يُنشر بعد؛ النشر يتطلب إذن المالك.
 
 النواة بلا اعتماديات تشغيل إلزامية. أضف فقط ما تحتاجه، مثل
 `python -m pip install '.[nlp,ml]'`. الإضافات الفعلية: ml، vision، documents،
 speech، semantic، objects، persistence، local، torchvision، deep، vector، iot،
-diffusion، nlp، api، onnx، tensorflow، industrial، gdrive، dev. المحركات الثقيلة
+diffusion، nlp، api، onnx، tensorflow، industrial، ocr، gdrive، dev، وall التي تجمع كل الإضافات التشغيلية (بلا dev) في أمر واحد: `python -m pip install 'alfarouqai[all]'`. المحركات الثقيلة
 اختيارية؛ قد تحتاج برامج نظام مستقلة مثل Tesseract وحزم eng/ara وespeak-ng وMosquitto.
 PyTorch CPU wheels تقلل تنزيل CUDA غير المطلوبة؛ اتبع إرشادات نظامك الرسمية.
 Python 3.10+ مستهدف، والتنفيذ المحلي هنا Python 3.12/Linux/CPU. لا تدّعي مصفوفة CI
@@ -1133,7 +1133,7 @@ print(result.to_dict())
 {
   "backend": "numpy.linear-trend",
   "data": {
-    "holdout_mae": 5.861162023460413,
+    "holdout_mae": 5.861162023460425,
     "rows": [
       {
         "step": 1,
@@ -1469,8 +1469,8 @@ print(result.to_dict())
             "Extractive statistics only; not an LLM or sentiment model."
           ],
           "provenance": {
-            "library_version": "0.3.0a1",
-            "elapsed_seconds": 0.000465,
+            "library_version": "0.3.0a3",
+            "elapsed_seconds": 0.000378,
             "network_policy": "explicit opt-in",
             "executed": true
           }
@@ -2164,7 +2164,7 @@ print(result.to_dict())
         "height": 31
       }
     ],
-    "mask_path": "/tmp/tmpmz8qvmm3/outputs/difference.png"
+    "mask_path": "/tmp/tmp86sthovo/outputs/difference.png"
   },
   "warnings": [
     "Difference candidates, NOT a semantic defect diagnosis or validated factory acceptance rule. Lighting, pose and alignment changes can cause false alarms. Requires a representative known-good reference."
@@ -2279,13 +2279,29 @@ print(result.to_dict())
       "info": {
         "title": "AlFarouq AI",
         "description": "Authenticated local text services; not a clinical/financial decision system.",
-        "version": "0.3.0a1"
+        "version": "0.3.0a3"
       },
       "paths": {
         "/health": {
           "get": {
             "summary": "Health",
             "operationId": "health_health_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/v1/capabilities": {
+          "get": {
+            "summary": "Capabilities",
+            "operationId": "capabilities_v1_capabilities_get",
             "responses": {
               "200": {
                 "description": "Successful Response",
@@ -2543,10 +2559,11 @@ print(result.to_dict())
   "backend": "stdlib.lexical-tfidf-cosine",
   "data": {
     "query": "Python",
+    "method": "tfidf",
     "rows": [
       {
         "id": 0,
-        "source": "/tmp/tmp55yahpq5/data/note.txt",
+        "source": "/tmp/tmpgchhk5dm/data/note.txt",
         "start": 0,
         "end": 117,
         "text": "AlFarouq AI helps students use Python. Temperature sensors measure heat.\nخالد سلمان مؤسس المشروع. التاريخ 2026-11-16."
@@ -2554,7 +2571,7 @@ print(result.to_dict())
     ]
   },
   "warnings": [
-    "Lexical retrieval, not semantic embeddings. No generated answer was fabricated."
+    "Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated."
   ]
 }
 ```
@@ -2613,6 +2630,626 @@ print(result.to_dict())
 ```
 
 **Terminal:** `python examples/guide/ai_search.py` من جذر المشروع.
+
+### 65. `eval.classification`
+
+Precision/recall/F1, accuracy and confusion matrix from a predictions CSV
+
+**المتطلبات:** `core/system`. **المدخلات:** `data, true_column, pred_column`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('eval.classification', data=DATA/'predictions.csv', true_column='actual', pred_column='predicted')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.classification-metrics",
+  "data": {
+    "rows_evaluated": 7,
+    "accuracy": 0.7142857142857143,
+    "average": "macro",
+    "summary": {
+      "precision": 0.7777777777777777,
+      "recall": 0.7777777777777777,
+      "f1": 0.7777777777777777
+    },
+    "labels": [
+      "neg",
+      "neutral"
+    ]
+  },
+  "warnings": [
+    "Metrics describe only the supplied predictions. They say nothing about data leakage, class balance in production, or fairness."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/eval_classification.py` من جذر المشروع.
+
+### 66. `eval.regression`
+
+MAE/MSE/RMSE/R2 from a numeric predictions CSV
+
+**المتطلبات:** `core/system`. **المدخلات:** `data, true_column, pred_column`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('eval.regression', data=DATA/'regression_predictions.csv', true_column='actual', pred_column='predicted')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.regression-metrics",
+  "data": {
+    "rows_evaluated": 5,
+    "mae": 1.1,
+    "mse": 1.45,
+    "rmse": 1.2041594578792296,
+    "r2": 0.9514075067024128
+  },
+  "warnings": [
+    "Metrics describe only the supplied predictions."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/eval_regression.py` من جذر المشروع.
+
+### 67. `ml.crossval`
+
+Leakage-safe k-fold cross-validation for a RandomForest baseline
+
+**المتطلبات:** `ml`. **المدخلات:** `data, target, problem`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('ml.crossval', data=DATA/'numeric.csv', target='target', problem='classification', folds=5)
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "scikit-learn.cross_validate+RandomForest",
+  "data": {
+    "problem": "classification",
+    "target": "target",
+    "folds": 5,
+    "rows": 100,
+    "metrics": {
+      "accuracy": {
+        "mean": 1.0,
+        "std": 0.0,
+        "folds": [
+          1.0,
+          1.0
+        ]
+      },
+      "f1_weighted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "folds": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "warnings": [
+    "Random k-fold. Unsuitable for time-ordered, grouped or repeated-subject data; use a domain-aware split for those."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/ml_crossval.py` من جذر المشروع.
+
+### 68. `text.language`
+
+Unicode script profile (Arabic/Latin/mixed, direction, diacritics)
+
+**المتطلبات:** `core/system`. **المدخلات:** `text`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('text.language', text='السَّلَامُ عَلَيْكُمْ. Hello world ٣٢١')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.unicode-scripts",
+  "data": {
+    "letters": 21,
+    "script_ratios": {
+      "arabic": 0.5238095238095238,
+      "latin": 0.47619047619047616
+    },
+    "dominant_script": "arabic",
+    "mixed": true,
+    "direction": "rtl"
+  },
+  "warnings": [
+    "Script detection only. It cannot separate Arabic from Persian/Urdu or English from other Latin-script languages, and it does not detect dialect."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/text_language.py` من جذر المشروع.
+
+### 69. `data.correlate`
+
+Pearson/Spearman correlation matrix for numeric CSV columns
+
+**المتطلبات:** `core/system`. **المدخلات:** `data`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('data.correlate', data=DATA/'numeric.csv', columns=['x','y','target'])
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.pearson",
+  "data": {
+    "method": "pearson",
+    "columns": [
+      "x",
+      "y"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "rows": [
+      {
+        "a": "x",
+        "b": "target",
+        "correlation": 0.8703882797784891
+      },
+      {
+        "a": "x",
+        "b": "y",
+        "correlation": 0.0
+      }
+    ],
+    "observations": 100
+  },
+  "warnings": [
+    "Correlation is not causation; constant columns yield null. Outliers strongly affect Pearson."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/data_correlate.py` من جذر المشروع.
+
+### 70. `kb.index`
+
+Index a document or raw text into a persistent offline Arabic-aware lexical knowledge base
+
+**المتطلبات:** `core/system`. **المدخلات:** `store`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('kb.index', document=DATA/'note.txt', store=OUT/'kb.json')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.lexical-kb",
+  "data": {
+    "chunks_added": 1,
+    "total_chunks": 1,
+    "sources": [
+      "/tmp/tmpq0piqx2x/data/note.txt"
+    ],
+    "store": "/tmp/tmpq0piqx2x/outputs/kb.json"
+  },
+  "warnings": [
+    "Lexical index: finds shared words (with Arabic diacritic/alef folding), not synonyms. Use rag.index for semantic embeddings."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/kb_index.py` من جذر المشروع.
+
+### 71. `kb.search`
+
+Search a persistent offline lexical knowledge base (BM25 or TF-IDF) with source offsets
+
+**المتطلبات:** `core/system`. **المدخلات:** `query, store`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+ai.run('kb.index', document=DATA/'note.txt', store=OUT/'kb.json')
+result = ai.run('kb.search', query='مؤسس المشروع', store=OUT/'kb.json')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.lexical-bm25",
+  "data": {
+    "query": "مؤسس المشروع",
+    "method": "bm25",
+    "rows": [
+      {
+        "id": 0,
+        "source": "/tmp/tmpb_4g9ft1/data/note.txt",
+        "start": 0,
+        "end": 117,
+        "text": "AlFarouq AI helps students use Python. Temperature sensors measure heat.\nخالد سلمان مؤسس المشروع. التاريخ 2026-11-16."
+      }
+    ]
+  },
+  "warnings": [
+    "Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/kb_search.py` من جذر المشروع.
+
+### 72. `text.normalize`
+
+Configurable Arabic/Latin normalisation (diacritics, tatweel, alef/ya/ta, digits, NFKC)
+
+**المتطلبات:** `core/system`. **المدخلات:** `text`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('text.normalize', text='إِبْرَاهِيمُ فِي المَدْرَسَةِ ١٢٣', unify_alef=True, digits='latin')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.unicode-normalisation",
+  "data": {
+    "text": "ابراهيم في المدرسة 123",
+    "changes": {
+      "diacritics_removed": 11,
+      "alef_unified": 1,
+      "digits": 3
+    },
+    "changed": true
+  },
+  "warnings": [
+    "Normalisation is lossy when alef/ya/ta-marbuta unification or diacritic removal is enabled; keep the original text. It does not restore missing diacritics."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/text_normalize.py` من جذر المشروع.
+
+### 73. `text.sentences`
+
+Arabic/English sentence segmentation with offsets
+
+**المتطلبات:** `core/system`. **المدخلات:** `text`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('text.sentences', text='ذهب أحمد إلى المدرسة. هل رأيت الكتاب؟ Dr. Smith paid 3.14 for it.')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.rule-based-segmenter",
+  "data": {
+    "count": 3,
+    "rows": [
+      {
+        "index": 0,
+        "start": 0,
+        "end": 21,
+        "text": "ذهب أحمد إلى المدرسة."
+      },
+      {
+        "index": 1,
+        "start": 22,
+        "end": 37,
+        "text": "هل رأيت الكتاب؟"
+      }
+    ]
+  },
+  "warnings": [
+    "Rule-based: abbreviation lists are short and English-centred; unusual abbreviations, poetry and unpunctuated text can be mis-split. Not a trained model."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/text_sentences.py` من جذر المشروع.
+
+### 74. `text.chunk`
+
+Sentence-aware chunking for RAG and long texts
+
+**المتطلبات:** `core/system`. **المدخلات:** `text`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('text.chunk', text=' '.join('هذه الجملة رقم %d في النص.' % i for i in range(30)), max_chars=200, overlap_sentences=1)
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.sentence-packer",
+  "data": {
+    "count": 5,
+    "rows": [
+      {
+        "index": 0,
+        "start": 0,
+        "end": 181,
+        "sentences": 7,
+        "text": "هذه الجملة رقم 0 في النص. هذه الجملة رقم 1 في النص. هذه الجملة رقم 2 في النص. هذه الجملة رقم 3 في النص. هذه الجملة رقم 4 في النص. هذه الجملة رقم 5 في النص. هذه الجملة رقم 6 في النص …"
+      },
+      {
+        "index": 1,
+        "start": 156,
+        "end": 340,
+        "sentences": 7,
+        "text": "هذه الجملة رقم 6 في النص. هذه الجملة رقم 7 في النص. هذه الجملة رقم 8 في النص. هذه الجملة رقم 9 في النص. هذه الجملة رقم 10 في النص. هذه الجملة رقم 11 في النص. هذه الجملة رقم 12 في ا …"
+      }
+    ]
+  },
+  "warnings": [
+    "Chunk size is in characters, not tokens; check your embedding model limit."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/text_chunk.py` من جذر المشروع.
+
+### 75. `text.spell`
+
+Vocabulary-based spelling correction with Arabic folding
+
+**المتطلبات:** `core/system`. **المدخلات:** `text`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('text.spell', text='the libarry and helo wrold', vocabulary={'library':8,'hello':10,'world':9,'the':20,'and':20})
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "stdlib.symmetric-delete+osa",
+  "data": {
+    "corrected_text": "the library and hello world",
+    "corrections": [
+      {
+        "word": "libarry",
+        "start": 4,
+        "end": 11,
+        "suggestion": "library",
+        "distance": 1
+      },
+      {
+        "word": "helo",
+        "start": 16,
+        "end": 20,
+        "suggestion": "hello",
+        "distance": 1
+      }
+    ],
+    "vocabulary_size": 5
+  },
+  "warnings": [
+    "Corrections are only as good as the supplied vocabulary, are context-free (real-word errors are not detected) and return folded (diacritic-free) vocabulary forms."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/text_spell.py` من جذر المشروع.
+
+### 76. `image.quality`
+
+Sharpness/brightness/contrast/noise/exposure metrics (classical, offline)
+
+**المتطلبات:** `vision`. **المدخلات:** `image`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('image.quality', image=PHOTO)
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "numpy.classical",
+  "data": {
+    "width": 720,
+    "height": 1600,
+    "sharpness_laplacian_var": 144.6,
+    "brightness_mean": 58.961,
+    "contrast_std": 77.663
+  },
+  "warnings": [
+    "Metrics are relative: sharpness and noise depend on content and resolution; compare images of the same scene/size."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/image_quality.py` من جذر المشروع.
+
+### 77. `image.enhance`
+
+Ordered enhancement operations written to a new PNG
+
+**المتطلبات:** `vision`. **المدخلات:** `image, output, operations`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('image.enhance', image=PHOTO, output=OUT/'enhanced.png', operations=['autocontrast','denoise','sharpen'])
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "pillow+numpy",
+  "data": {
+    "output": "/tmp/tmpu3xma0ou/outputs/enhanced.png",
+    "operations": [
+      "autocontrast",
+      "denoise"
+    ],
+    "width": 720,
+    "height": 1600
+  },
+  "warnings": [
+    "Enhancement changes pixels; the original file is untouched. It may help OCR but is not guaranteed to."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/image_enhance.py` من جذر المشروع.
+
+### 78. `image.transform`
+
+Resize/rotate/crop/flip to a new PNG
+
+**المتطلبات:** `vision`. **المدخلات:** `image, output`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('image.transform', image=PHOTO, output=OUT/'small.png', resize=[32,32], flip='horizontal')
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "pillow",
+  "data": {
+    "output": "/tmp/tmpax291_5g/outputs/small.png",
+    "width": 32,
+    "height": 32
+  },
+  "warnings": []
+}
+```
+
+**Terminal:** `python examples/guide/image_transform.py` من جذر المشروع.
+
+### 79. `image.similarity`
+
+Perceptual-hash near-duplicate detection
+
+**المتطلبات:** `vision`. **المدخلات:** `image, other`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('image.similarity', image=PHOTO, other=PHOTO)
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "numpy.classical",
+  "data": {
+    "dhash_distance": 0,
+    "phash_distance": 0,
+    "similarity": 1.0,
+    "likely_same_image": true
+  },
+  "warnings": [
+    "Perceptual hashes detect near-duplicates (resize, recompression, mild blur); they are not semantic similarity."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/image_similarity.py` من جذر المشروع.
+
+### 80. `image.skew`
+
+Document skew estimation and optional deskew
+
+**المتطلبات:** `vision`. **المدخلات:** `image`.
+
+**نص نُفّذ بنجاح** بعد التهيئة المشتركة:
+
+```python
+result = ai.run('image.skew', image=PHOTO)
+print(result.to_dict())
+```
+
+**مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:**
+
+```json
+{
+  "backend": "numpy.projection-profile",
+  "data": {
+    "skew_degrees": -0.0,
+    "searched": [
+      -15.0,
+      15.0
+    ]
+  },
+  "warnings": [
+    "Works for mostly-horizontal text lines within the search range; skew_degrees is the counter-clockwise tilt of the text lines (negative = clockwise); the deskew output rotates by the opposite amount."
+  ]
+}
+```
+
+**Terminal:** `python examples/guide/image_skew.py` من جذر المشروع.
 
 
 ## النتائج والتصدير والأخطاء

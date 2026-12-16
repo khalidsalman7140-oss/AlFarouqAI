@@ -46,4 +46,13 @@ or publishing workflows here. Library version is maintained in pyproject.toml,
 core.<strong>version</strong> and CHANGELOG; pre-1.0 minor releases may change APIs.</p>
 <p>The current all-rights-reserved terms require written permission for contributions
 and reuse. Do not silently apply MIT while retaining a contradictory no-copying
-restriction. Third-party licenses always apply to their own works separately.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>
+restriction. Third-party licenses always apply to their own works separately.</p>
+<h2 id="developer-notes-030a3">Developer notes (0.3.0a3)</h2>
+<ul>
+<li>Add a service: write <code>handler(*, ..., config, **kw) -&gt; Result</code> (validate everything, raise <code>ValidationError</code>, never return simulated data), register it in <code>register_toolkit</code> (or its module's registrar) with extra/required names, add a case to <code>examples/guide_catalog.py</code>, run <code>python scripts/verify_coding_guide.py --case NAME</code> then <code>python scripts/build_complete_guide.py</code>.</li>
+<li>Tests: <code>pytest</code> (full), <code>pytest -m 'not optional and not model and not system'</code> (core-only CI profile). Regression tests for fixed defects live in <code>tests/test_v03a3.py</code>; they must fail on the old behaviour.</li>
+<li>Verify in a clean environment: <code>python -m build</code>, install the wheel into a fresh venv, run the core profile with <code>-o pythonpath=</code>.</li>
+<li>Performance: <code>python scripts/benchmark.py --out reports/benchmark.json</code> (synthetic, this-machine numbers only).</li>
+<li>Arabic text: tokenise via <code>local.tokens(text, fold=...)</code>; never use raw <code>\w+</code> regexes (diacritics are combining marks).</li>
+<li>Rebuild offline HTML: <code>pip install Markdown &amp;&amp; python scripts/build_docs.py</code>.</li>
+</ul></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

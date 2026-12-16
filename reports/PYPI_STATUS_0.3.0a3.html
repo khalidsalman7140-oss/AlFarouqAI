@@ -1,0 +1,67 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PYPI_STATUS_0.3.0a3 | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="../docs/index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="pypi-github-local-status-2026-12-16-en-ar">PyPI / GitHub / local status — 2026-12-16 (EN / AR)</h1>
+<p><strong>EN.</strong> Verified by downloading every published file and comparing it with the GitHub <code>main</code> zip and the local tree.
+<strong>AR.</strong> تم التحقق بتنزيل كل الملفات المنشورة ومقارنتها مع GitHub <code>main</code> والنسخة المحلية.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>PyPI 0.3.0a1</th>
+<th>PyPI 0.3.0a2</th>
+<th>GitHub <code>main</code> (a48fa7b)</th>
+<th>Local 0.3.0a3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uploaded</td>
+<td>2026-11-19 13:57</td>
+<td>2026-11-19 15:01</td>
+<td>—</td>
+<td>not published</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>a1</td>
+<td><strong>identical to a1</strong></td>
+<td>a1</td>
+<td>fixed + new services</td>
+</tr>
+<tr>
+<td><code>__version__</code></td>
+<td>0.3.0a1</td>
+<td><strong>0.3.0a1</strong> (mismatch)</td>
+<td>0.3.0a1</td>
+<td>0.3.0a3</td>
+</tr>
+<tr>
+<td><code>all</code> extra</td>
+<td>no</td>
+<td>no (<code>[all]</code> only warns)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Capabilities</td>
+<td>64</td>
+<td>64</td>
+<td>64</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Arabic diacritics bug</td>
+<td>present</td>
+<td>present <em>(measured: keywords <code>ال</code>,<code>ور</code>)</em></td>
+<td>present</td>
+<td>fixed</td>
+</tr>
+<tr>
+<td>Yanked</td>
+<td>no</td>
+<td>no</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>EN.</strong> Differences a1→a2: only <code>pyproject.toml</code> (version, description) and README. Clean-venv installs of the published 0.3.0a2 on Python 3.11/3.12/3.13 succeed and run (measured). PyPI files cannot be edited; the fixes can only ship as a new version, <strong>0.3.0a3</strong>, which is built (<code>dist/</code>) and <code>twine check</code>-clean but <strong>not uploaded</strong>. Upload requires the owner's explicit approval and a PyPI token that this environment does not have.
+<strong>AR.</strong> الفروق بين a1 وa2: ملف <code>pyproject.toml</code> (الإصدار والوصف) وREADME فقط. التثبيت في بيئات نظيفة لـ0.3.0a2 المنشورة على Python 3.11/3.12/3.13 ينجح ويعمل (مقاس). لا يمكن تعديل ملفات PyPI؛ تُنشر الإصلاحات فقط كإصدار جديد <strong>0.3.0a3</strong> المبني في <code>dist/</code> والنظيف عند <code>twine check</code> لكنه <strong>غير مرفوع</strong>. الرفع يتطلب موافقة المالك الصريحة ورمز PyPI غير المتوفر في هذه البيئة.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

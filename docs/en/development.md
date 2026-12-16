@@ -54,3 +54,12 @@ core.__version__ and CHANGELOG; pre-1.0 minor releases may change APIs.
 The current all-rights-reserved terms require written permission for contributions
 and reuse. Do not silently apply MIT while retaining a contradictory no-copying
 restriction. Third-party licenses always apply to their own works separately.
+
+
+## Developer notes (0.3.0a3)
+- Add a service: write `handler(*, ..., config, **kw) -> Result` (validate everything, raise `ValidationError`, never return simulated data), register it in `register_toolkit` (or its module's registrar) with extra/required names, add a case to `examples/guide_catalog.py`, run `python scripts/verify_coding_guide.py --case NAME` then `python scripts/build_complete_guide.py`.
+- Tests: `pytest` (full), `pytest -m 'not optional and not model and not system'` (core-only CI profile). Regression tests for fixed defects live in `tests/test_v03a3.py`; they must fail on the old behaviour.
+- Verify in a clean environment: `python -m build`, install the wheel into a fresh venv, run the core profile with `-o pythonpath=`.
+- Performance: `python scripts/benchmark.py --out reports/benchmark.json` (synthetic, this-machine numbers only).
+- Arabic text: tokenise via `local.tokens(text, fold=...)`; never use raw `\w+` regexes (diacritics are combining marks).
+- Rebuild offline HTML: `pip install Markdown && python scripts/build_docs.py`.

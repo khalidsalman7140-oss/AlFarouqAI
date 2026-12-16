@@ -1,4 +1,4 @@
-# دليل المستخدم والمطور — AlFarouq AI 0.3.0a1
+# دليل المستخدم والمطور — AlFarouq AI 0.3.0a3
 © 2026 خالد سلمان — اليمن — هندسة حلول الذكاء الاصطناعي.
 البريد: khalidsalman7140@gmail.com. بيانات المؤسس كما قدمها، وصورته الأصلية محفوظة.
 
@@ -24,7 +24,7 @@ python -m pip install .
 python -m alfarouqai --version
 ```
 
-بدلاً من تثبيت المصدر، ثبّت wheel داخل dist بالأمر `python -m pip install dist/alfarouqai-0.3.0a1-py3-none-any.whl`.
+بدلاً من تثبيت المصدر، ثبّت wheel داخل dist بالأمر `python -m pip install dist/alfarouqai-0.3.0a3-py3-none-any.whl`.
 لا تثبت المصدر والـwheel معاً في خطوة التحقق نفسها. النواة بلا تبعيات إلزامية؛
 التبعيات الاختيارية في pyproject.toml. لتصنيف نصوص `python -m pip install '.[nlp,ml]'`؛
 للرؤية `'.[torchvision,vision]'`، وللنماذج النصية `'.[local]'` وللبحث `'.[vector]'`.
@@ -1090,3 +1090,20 @@ Executed service block after the common setup below:
 result = AI('astar', grid=[[0,0,0],[0,1,0]], start=[0,0], goal=[1,2])
 ```
 
+
+## 9. الجديد في 0.3.0a3 (كله يعمل دون إنترنت ومختبَر)
+```python
+from alfarouqai import Client, load_model
+ai = Client()
+ai.run('eval.classification', data='preds.csv', true_column='actual', pred_column='predicted')  # الدقة وP/R/F1 لكل فئة ومصفوفة الالتباس
+ai.run('eval.regression', data='preds.csv', true_column='actual', pred_column='predicted')      # MAE وRMSE وR2
+ai.run('ml.crossval', data='train.csv', target='label', problem='classification', folds=5)      # المعالجة المسبقة داخل كل طية
+ai.run('text.language', text='السَّلَامُ عَلَيْكُمْ. Hello')   # نسب الأنظمة الكتابية والاتجاه والتشكيل
+ai.run('data.correlate', data='numbers.csv', method='spearman')
+ai.run('kb.index', document='notes.txt', store='kb.json')       # قاعدة معرفة عربية دائمة بلا نماذج ولا إنترنت
+ai.run('kb.search', query='ابراهيم', store='kb.json', k=4)     # يطابق إبراهيم والتشكيل والتاء المربوطة
+model = ai.text_train(data='reviews.csv', text_column='text', target='label')
+model.save('reviews.skops', consent=True); model = load_model('reviews.skops', consent=True)  # بموافقة صريحة، ولملفات تثق بها فقط
+```
+تشغيل الخادم: `ALFAROUQ_API_KEY=... alfarouq serve --port 8000` (حلقة محلية فقط ما لم تمرر `--allow-remote-bind`؛ لا يدعم TLS
+فضع وسيطًا عكسيًا أمامه عند أي استخدام بعيد). التحقق من سلامة الأوزان المخزنة دون إنترنت: `alfarouq models --verify smollm2-135m`.

@@ -13,8 +13,8 @@
     "No OEE is claimed without planned time, availability, ideal cycle time and consistent definitions. Check units, duplicate shifts and count provenance."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000462,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000231,
     "network_policy": "explicit opt-in",
     "executed": true
   },

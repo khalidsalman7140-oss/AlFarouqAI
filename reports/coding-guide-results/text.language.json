@@ -1,0 +1,27 @@
+{
+  "task": "text.language",
+  "data": {
+    "letters": 21,
+    "script_ratios": {
+      "arabic": 0.5238095238095238,
+      "latin": 0.47619047619047616
+    },
+    "dominant_script": "arabic",
+    "mixed": true,
+    "direction": "rtl",
+    "arabic_diacritics": 9,
+    "arabic_indic_digits": 3,
+    "normalized_nfkc_changes": 0
+  },
+  "backend": "stdlib.unicode-scripts",
+  "warnings": [
+    "Script detection only. It cannot separate Arabic from Persian/Urdu or English from other Latin-script languages, and it does not detect dialect."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.00014,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

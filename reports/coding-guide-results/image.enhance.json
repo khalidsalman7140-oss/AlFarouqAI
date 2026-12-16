@@ -1,0 +1,25 @@
+{
+  "task": "image.enhance",
+  "data": {
+    "output": "/tmp/tmpu3xma0ou/outputs/enhanced.png",
+    "operations": [
+      "autocontrast",
+      "denoise",
+      "sharpen"
+    ],
+    "width": 720,
+    "height": 1600
+  },
+  "backend": "pillow+numpy",
+  "warnings": [
+    "Enhancement changes pixels; the original file is untouched. It may help OCR but is not guaranteed to."
+  ],
+  "provenance": {
+    "input_sha256": "ff8c7c185bf665880113a33a707afd631cd6d0084e2f3d65b100d34cef74dd87",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.268523,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

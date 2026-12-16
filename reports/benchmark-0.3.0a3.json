@@ -1,0 +1,38 @@
+{
+  "version": "0.3.0a3",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "results": [
+    {
+      "case": "data.profile 100k rows",
+      "seconds": 3.967,
+      "peak_python_memory_mib": 52.7
+    },
+    {
+      "case": "data.correlate 100k rows x 4 cols",
+      "seconds": 3.375,
+      "peak_python_memory_mib": 57.4
+    },
+    {
+      "case": "eval.classification 100k rows",
+      "seconds": 1.117,
+      "peak_python_memory_mib": 46.7
+    },
+    {
+      "case": "text.analyze 940 KiB Arabic/English",
+      "seconds": 0.478,
+      "peak_python_memory_mib": 23.2
+    },
+    {
+      "case": "kb.index ~1 MiB document",
+      "seconds": 0.038,
+      "peak_python_memory_mib": 10.3
+    },
+    {
+      "case": "kb.search over indexed document",
+      "seconds": 0.834,
+      "peak_python_memory_mib": 7.4
+    }
+  ],
+  "note": "Synthetic data, single run, tracemalloc counts Python allocations only."
+}

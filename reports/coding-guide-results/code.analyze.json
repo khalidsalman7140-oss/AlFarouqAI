@@ -27,8 +27,8 @@
     "Static heuristic review; not a proof of security. Source code was not executed."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000142,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000111,
     "network_policy": "explicit opt-in",
     "executed": true
   },

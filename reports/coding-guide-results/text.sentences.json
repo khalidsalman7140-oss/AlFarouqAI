@@ -1,0 +1,37 @@
+{
+  "task": "text.sentences",
+  "data": {
+    "count": 3,
+    "rows": [
+      {
+        "index": 0,
+        "start": 0,
+        "end": 21,
+        "text": "ذهب أحمد إلى المدرسة."
+      },
+      {
+        "index": 1,
+        "start": 22,
+        "end": 37,
+        "text": "هل رأيت الكتاب؟"
+      },
+      {
+        "index": 2,
+        "start": 38,
+        "end": 65,
+        "text": "Dr. Smith paid 3.14 for it."
+      }
+    ]
+  },
+  "backend": "stdlib.rule-based-segmenter",
+  "warnings": [
+    "Rule-based: abbreviation lists are short and English-centred; unusual abbreviations, poetry and unpunctuated text can be mis-split. Not a trained model."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000176,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

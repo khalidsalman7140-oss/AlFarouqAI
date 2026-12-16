@@ -213,8 +213,8 @@
     "Baseline-estimated statistical control limits are NOT engineering specification limits. Check baseline stability, autocorrelation, stationarity and sampling before action."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.00076,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.00041,
     "network_policy": "explicit opt-in",
     "executed": true
   },

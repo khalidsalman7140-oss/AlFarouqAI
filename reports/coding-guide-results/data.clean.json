@@ -27,8 +27,8 @@
     "Whitespace and exact duplicates only. No arbitrary imputation or destructive in-place overwrite. Review missing-value semantics before modeling."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000614,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000234,
     "network_policy": "explicit opt-in",
     "executed": true
   },

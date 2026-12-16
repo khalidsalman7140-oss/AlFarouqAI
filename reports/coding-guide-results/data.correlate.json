@@ -1,0 +1,58 @@
+{
+  "task": "data.correlate",
+  "data": {
+    "method": "pearson",
+    "columns": [
+      "x",
+      "y",
+      "target"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.8703882797784891
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.8703882797784891,
+        0.0,
+        1.0
+      ]
+    ],
+    "rows": [
+      {
+        "a": "x",
+        "b": "target",
+        "correlation": 0.8703882797784891
+      },
+      {
+        "a": "x",
+        "b": "y",
+        "correlation": 0.0
+      },
+      {
+        "a": "y",
+        "b": "target",
+        "correlation": 0.0
+      }
+    ],
+    "observations": 100
+  },
+  "backend": "stdlib.pearson",
+  "warnings": [
+    "Correlation is not causation; constant columns yield null. Outliers strongly affect Pearson."
+  ],
+  "provenance": {
+    "input_sha256": "556f100ca66c972744cb149b7e1c9f2583caded4abffa8fe625e0b411f579c58",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000502,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

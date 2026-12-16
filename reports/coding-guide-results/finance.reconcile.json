@@ -29,8 +29,8 @@
     "Operational reconciliation only, not fraud detection, investment advice or automated payment approval. Currency/unit must already match."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000613,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000394,
     "network_policy": "explicit opt-in",
     "executed": true
   },

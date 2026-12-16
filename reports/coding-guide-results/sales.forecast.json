@@ -117,8 +117,8 @@
     "Forecasts are estimates, not guaranteed revenue. No calibrated uncertainty interval, promotion/exogenous or causal model. Negative forecasts are not silently clipped."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.239919,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.159971,
     "network_policy": "explicit opt-in",
     "executed": true
   },

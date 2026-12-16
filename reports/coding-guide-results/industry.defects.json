@@ -11,7 +11,7 @@
         "height": 31
       }
     ],
-    "mask_path": "/tmp/tmpmz8qvmm3/outputs/difference.png"
+    "mask_path": "/tmp/tmp86sthovo/outputs/difference.png"
   },
   "backend": "opencv.aligned-reference-difference",
   "warnings": [
@@ -20,8 +20,8 @@
   "provenance": {
     "image_sha256": "6911fb52847313078da43e08ebacb0b6bdefa9dc26cf6ed2e7ec9fd7ce4b2462",
     "reference_sha256": "654ca623e95ef88d485f41afbdcb0085a04fbe615d335d1adcfae64e25e30d10",
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.013167,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000704,
     "network_policy": "explicit opt-in",
     "executed": true
   },

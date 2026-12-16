@@ -1,0 +1,22 @@
+{
+  "task": "image.skew",
+  "data": {
+    "skew_degrees": -0.0,
+    "searched": [
+      -15.0,
+      15.0
+    ]
+  },
+  "backend": "numpy.projection-profile",
+  "warnings": [
+    "Works for mostly-horizontal text lines within the search range; skew_degrees is the counter-clockwise tilt of the text lines (negative = clockwise); the deskew output rotates by the opposite amount."
+  ],
+  "provenance": {
+    "input_sha256": "ff8c7c185bf665880113a33a707afd631cd6d0084e2f3d65b100d34cef74dd87",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.259767,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

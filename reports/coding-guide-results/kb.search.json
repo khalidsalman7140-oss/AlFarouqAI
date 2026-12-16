@@ -1,0 +1,28 @@
+{
+  "task": "kb.search",
+  "data": {
+    "query": "مؤسس المشروع",
+    "method": "bm25",
+    "rows": [
+      {
+        "id": 0,
+        "source": "/tmp/tmpb_4g9ft1/data/note.txt",
+        "start": 0,
+        "end": 117,
+        "text": "AlFarouq AI helps students use Python. Temperature sensors measure heat.\nخالد سلمان مؤسس المشروع. التاريخ 2026-11-16.",
+        "score": 0.5753641449035617
+      }
+    ]
+  },
+  "backend": "stdlib.lexical-bm25",
+  "warnings": [
+    "Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000275,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

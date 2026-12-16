@@ -24,8 +24,8 @@
     "Small tabular MLP, not universal deep-learning/finetuning. Random split, not time/group aware."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 4.384937,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 67.541508,
     "network_policy": "explicit opt-in",
     "executed": true
   },

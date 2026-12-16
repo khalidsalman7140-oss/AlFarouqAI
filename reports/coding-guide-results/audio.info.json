@@ -12,8 +12,8 @@
   "warnings": [],
   "provenance": {
     "input_sha256": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000274,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.00021,
     "network_policy": "explicit opt-in",
     "executed": true
   },

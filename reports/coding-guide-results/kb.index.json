@@ -1,0 +1,23 @@
+{
+  "task": "kb.index",
+  "data": {
+    "chunks_added": 1,
+    "total_chunks": 1,
+    "sources": [
+      "/tmp/tmpq0piqx2x/data/note.txt"
+    ],
+    "store": "/tmp/tmpq0piqx2x/outputs/kb.json"
+  },
+  "backend": "stdlib.lexical-kb",
+  "warnings": [
+    "Lexical index: finds shared words (with Arabic diacritic/alef folding), not synonyms. Use rag.index for semantic embeddings."
+  ],
+  "provenance": {
+    "input_sha256": "5096ad5eb86a69e21ae380117d863c2734471d3bcfa065caa533594d441cf31f",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000393,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

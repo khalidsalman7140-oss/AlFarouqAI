@@ -12,8 +12,8 @@
     "Limited email/phone masking, not comprehensive PII anonymization or HIPAA/GDPR compliance. Numbers can be false positives; names/medical identifiers may remain."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000339,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000275,
     "network_policy": "explicit opt-in",
     "executed": true
   },

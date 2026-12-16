@@ -1,0 +1,134 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NLP_AND_VISION | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="../index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="text-and-image-services-030a3">Text and image services (0.3.0a3) / خدمات النص والصور</h1>
+<p>All examples below are executed by <code>examples/guide_catalog.py</code> (see <code>ALFAROUQ_AI_COMPLETE_CODING_GUIDE.md</code>) and by <code>tests/test_textkit.py</code>, <code>tests/test_imagekit.py</code>.
+جميع الأمثلة أدناه تُنفَّذ فعلياً عبر <code>examples/guide_catalog.py</code> وكذلك <code>tests/test_textkit.py</code> و<code>tests/test_imagekit.py</code>.</p>
+<h2 id="1-text-services-pure-python-no-model-no-network">1. Text services (pure Python, no model, no network) / خدمات النص</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Inputs</th>
+<th>Returns (<code>result.data</code>)</th>
+<th>Errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text.normalize</code></td>
+<td><code>text</code>; options <code>remove_diacritics=True</code>, <code>remove_tatweel=True</code>, <code>unify_alef</code>, <code>unify_ya</code>, <code>unify_ta_marbuta</code> (all False), <code>digits=None/'latin'/'arabic'</code>, <code>nfkc</code>, <code>collapse_whitespace</code>, <code>strip_punctuation</code></td>
+<td><code>text</code>, <code>changes</code>, <code>changed</code></td>
+<td><code>ValidationError</code> for empty text or bad <code>digits</code></td>
+</tr>
+<tr>
+<td><code>text.sentences</code></td>
+<td><code>text</code></td>
+<td><code>rows</code> of <code>{text,start,end}</code> (offsets index the original)</td>
+<td><code>ValidationError</code></td>
+</tr>
+<tr>
+<td><code>text.chunk</code></td>
+<td><code>text</code>, <code>max_chars</code> (100–100000), <code>overlap_sentences</code> (0–5)</td>
+<td><code>rows</code> of <code>{text,start,end}</code>; long sentences split on word boundaries</td>
+<td><code>ValidationError</code></td>
+</tr>
+<tr>
+<td><code>text.spell</code></td>
+<td><code>text</code> + one of <code>vocabulary</code> (word→count), <code>corpus</code>, <code>vocabulary_store</code> (a knowledge-base file); <code>max_distance</code> 1–3</td>
+<td><code>corrected_text</code>, <code>corrections</code>, <code>vocabulary_size</code></td>
+<td><code>ValidationError</code> if no vocabulary is given</td>
+</tr>
+</tbody>
+</table>
+<p><strong>EN.</strong> Lossy steps (alef/ya/ta-marbuta unification, digits) are opt-in. The sentence splitter is rule-based (Arabic <code>؟ ؛ …</code>, decimals, URLs, initials, common English abbreviations, quotes, paragraph breaks) and is tested on 7 gold cases, not on a large annotated corpus. Spelling correction uses symmetric-delete candidates with Damerau-Levenshtein ranking and compares words after Arabic folding, so a word that differs only by diacritics or alef/ya/ta-marbuta form is treated as known. <strong>No Arabic lexicon is shipped:</strong> you supply the vocabulary; without one the service refuses rather than inventing corrections.
+<strong>AR.</strong> الخطوات التي تفقد معلومات (توحيد الألف والياء والتاء المربوطة والأرقام) اختيارية. مقسّم الجمل قائم على قواعد (؟ ؛ …، الأعداد العشرية، الروابط، الأحرف الأولى، الاختصارات الإنجليزية الشائعة، علامات الاقتباس، فواصل الفقرات) واختُبر على 7 حالات مرجعية لا على مدونة موسومة كبيرة. يعتمد التصحيح الإملائي على مرشحين بالحذف المتماثل وترتيب Damerau-Levenshtein ويقارن الكلمات بعد التوحيد العربي، فالكلمة التي تختلف بالتشكيل أو شكل الألف/الياء/التاء المربوطة تُعدّ معروفة. <strong>لا يُشحن معجم عربي:</strong> أنت تقدّم المفردات، وبدونها تمتنع الخدمة بدل اختلاق تصحيحات.</p>
+<pre><code class="language-python">from alfarouqai import Client
+ai = Client()
+ai.run('text.normalize', text='إِبْرَاهِيمُ فِي المَدْرَسَةِ ١٢٣', unify_alef=True, digits='latin').data['text']
+ai.run('text.spell', text='the libarry', vocabulary={'library': 8, 'the': 20}).data['corrected_text']  # 'the library'
+</code></pre>
+<h3 id="knowledge-base-and-bm25-bm25">Knowledge base and BM25 / قاعدة المعرفة وBM25</h3>
+<p><strong>EN.</strong> <code>kb.index</code> (<code>document=</code> file <strong>or</strong> <code>text=</code> plus <code>source=</code>, <code>store=</code>, <code>chunk_size</code>, <code>overlap</code>, <code>replace</code>) and <code>kb.search</code> (<code>query</code>, <code>store</code>, <code>k</code>, <code>method='bm25'|'tfidf'</code>) use a cached inverted index and word-safe chunks. The ranking of <code>tfidf</code> is test-verified to equal a brute-force reference. Retrieval is lexical (with Arabic folding), <strong>not semantic</strong>; semantic search needs the <code>semantic</code>/<code>vector</code> extras and weights (<code>rag.*</code>).
+<strong>AR.</strong> تستخدم <code>kb.index</code> (ملف <code>document=</code> <strong>أو</strong> <code>text=</code> مع <code>source=</code>) و<code>kb.search</code> فهرساً مقلوباً مخزّناً وقطعاً لا تقطع الكلمات. ترتيب <code>tfidf</code> مُتحقَّق باختبار مقابل تنفيذ مرجعي بالقوة الغاشمة. الاسترجاع معجمي (مع التوحيد العربي) <strong>وليس دلالياً</strong>؛ البحث الدلالي يحتاج إضافتي <code>semantic</code>/<code>vector</code> وأوزاناً (<code>rag.*</code>).</p>
+<h3 id="measured-arabic-retrieval-benchmark">Measured: Arabic retrieval benchmark / قياس: استرجاع عربي</h3>
+<p><code>python scripts/benchmark_nlp.py ar_utf8.txt</code> — 70 sentences of the Arabic UDHR (NLTK <code>udhr</code> corpus) as documents; queries are <em>synthetic</em> perturbations (50 % of words kept; with harakat and/or alef-ya-ta spelling variants). Result file: <code>reports/benchmark-nlp-0.3.0a3.json</code>. recall@1:</p>
+<table>
+<thead>
+<tr>
+<th>Query perturbation</th>
+<th>AlFarouqAI bm25</th>
+<th>AlFarouqAI tfidf</th>
+<th>sklearn word TF-IDF</th>
+<th>sklearn char_wb 2-4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plain</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>+ harakat</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.17</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>+ spelling variants</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.77</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>both</td>
+<td>0.97</td>
+<td>0.97</td>
+<td>0.16</td>
+<td>0.27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>EN.</strong> Reading it honestly: the difference comes from Arabic-aware normalisation, not from a better ranking function — scikit-learn with the same normalisation applied in a preprocessor would be expected to do as well (we did not run that variant). The corpus is tiny and the perturbations are synthetic; this shows the benefit of built-in Arabic folding for users who do not write their own preprocessing, nothing more. Timings are sub-5 ms and not meaningful at this scale.
+<strong>AR.</strong> قراءة صادقة: الفرق ناتج عن التوحيد العربي المدمج لا عن دالة ترتيب أفضل — يُتوقع أن يحقق scikit-learn النتيجة نفسها إذا طُبّق عليه التوحيد في معالج مسبق (لم نشغّل هذا المتغير). المدونة صغيرة والتشويشات اصطناعية؛ تُظهر النتيجة فائدة التوحيد العربي المدمج لمن لا يكتب معالجته، لا أكثر. الأزمنة أقل من 5 ms وغير ذات دلالة بهذا الحجم.</p>
+<h2 id="2-image-services-classical-needs-vision-extra">2. Image services (classical, needs <code>vision</code> extra) / خدمات الصور</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Inputs</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image.quality</code></td>
+<td><code>image</code></td>
+<td>sharpness (Laplacian variance), brightness, contrast, entropy, noise σ (Immerkaer), under/over-exposed fractions</td>
+</tr>
+<tr>
+<td><code>image.enhance</code></td>
+<td><code>image</code>, <code>output</code> (new <code>.png</code>), <code>operations</code>: <code>autocontrast</code>, <code>gamma:&lt;0.1–5&gt;</code>, <code>sharpen</code>, <code>denoise</code>, <code>clahe</code>, <code>grayscale</code></td>
+<td>output path, size</td>
+</tr>
+<tr>
+<td><code>image.transform</code></td>
+<td><code>image</code>, <code>output</code>, optional <code>crop=[l,t,r,b]</code>, <code>rotate</code> (degrees), <code>resize=[w,h]</code>, <code>flip</code></td>
+<td>output path, size</td>
+</tr>
+<tr>
+<td><code>image.similarity</code></td>
+<td><code>image</code>, <code>other</code></td>
+<td>dHash/pHash Hamming distances, <code>similarity</code>, <code>likely_same_image</code></td>
+</tr>
+<tr>
+<td><code>image.skew</code></td>
+<td><code>image</code>, optional <code>output</code>, <code>max_angle</code>, <code>step</code></td>
+<td><code>skew_degrees</code> (counter-clockwise tilt), optional deskewed PNG</td>
+</tr>
+</tbody>
+</table>
+<p><strong>EN.</strong> Outputs are never overwritten (<code>ValidationError</code>); images over 100 M pixels are refused; unreadable files raise <code>ValidationError</code>. Tests use synthetic images with known ground truth: skew recovered within 1° for −7°…+9°; noise σ estimate within ±10 % on unclipped noise; blur lowers sharpness &gt;5×; near-duplicates (resized + JPEG) detected, unrelated noise image not; a pipeline test chains <code>image.skew → vision.ocr → text.normalize → kb.index → kb.search</code> with real Tesseract. <strong>Not provided:</strong> learned detection/segmentation without downloaded weights (<code>vision.detect/classify/segment</code> exist but need torchvision weights that could not be downloaded here, so they are untested in this release), face analysis, video analytics beyond <code>video.track</code>, tiling for gigapixel images, real-photo accuracy benchmarks.
+<strong>AR.</strong> لا تُستبدل المخرجات أبداً (<code>ValidationError</code>)؛ تُرفض الصور فوق 100 مليون بكسل؛ الملفات غير المقروءة تثير <code>ValidationError</code>. تعتمد الاختبارات على صور اصطناعية ذات حقيقة معروفة: استُعيد الميلان ضمن 1° للزوايا −7°…+9°؛ تقدير ضجيج σ ضمن ±10٪ على ضجيج غير مقصوص؛ التمويه يخفض الحدّة أكثر من 5×؛ كُشفت النسخ القريبة (تصغير + JPEG) دون الصورة العشوائية؛ واختبار سلسلة يربط <code>image.skew ← vision.ocr ← text.normalize ← kb.index ← kb.search</code> مع Tesseract حقيقي. <strong>غير متوفر:</strong> كشف/تجزئة متعلّمة دون أوزان منزّلة (<code>vision.detect/classify/segment</code> موجودة لكن أوزان torchvision لم يمكن تنزيلها هنا فهي غير مختبرة في هذا الإصدار)، تحليل الوجوه، تحليلات فيديو تتجاوز <code>video.track</code>، التقسيم إلى بلاطات للصور الضخمة، ومقاييس دقة على صور حقيقية.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

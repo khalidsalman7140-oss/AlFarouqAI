@@ -12,8 +12,8 @@
     "Verification used a real kernel pseudo-terminal, NOT a physical sensor/robot."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.00048,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000403,
     "network_policy": "explicit opt-in",
     "executed": true
   },

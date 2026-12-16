@@ -1,0 +1,67 @@
+{
+  "task": "eval.classification",
+  "data": {
+    "rows_evaluated": 7,
+    "accuracy": 0.7142857142857143,
+    "average": "macro",
+    "summary": {
+      "precision": 0.7777777777777777,
+      "recall": 0.7777777777777777,
+      "f1": 0.7777777777777777
+    },
+    "labels": [
+      "neg",
+      "neutral",
+      "pos"
+    ],
+    "per_class": {
+      "neg": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "support": 3
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "pos": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "support": 3
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ]
+  },
+  "backend": "stdlib.classification-metrics",
+  "warnings": [
+    "Metrics describe only the supplied predictions. They say nothing about data leakage, class balance in production, or fairness."
+  ],
+  "provenance": {
+    "input_sha256": "db5e9da8fdadded5399b220a2d3104bc2acc04c7731e11271555fe9b7409b913",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.00024,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}
