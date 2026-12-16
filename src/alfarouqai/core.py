@@ -15,7 +15,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-__version__ = '0.3.0a1'
+__version__ = '0.3.0a3'
 
 class AlFarouqError(Exception):
     """Actionable base exception; never converted to a fake success."""
@@ -62,7 +62,7 @@ class Config:
         for name in ('max_input_bytes', 'max_rows', 'max_video_frames', 'max_agent_steps'):
             if type(getattr(self, name)) is not int or getattr(self, name) <= 0:
                 raise ValidationError(f'{name} must be a positive integer')
-        if not isinstance(self.timeout, (int, float)) or not math.isfinite(self.timeout) or self.timeout <= 0:
+        if isinstance(self.timeout, bool) or not isinstance(self.timeout, (int, float)) or not math.isfinite(self.timeout) or self.timeout <= 0:
             raise ValidationError('timeout must be finite and positive')
         for name in ('allow_network', 'allow_remote', 'allow_model_download', 'verbose'):
             if type(getattr(self, name)) is not bool:
@@ -110,6 +110,14 @@ def input_file(path, config: Config):
     if p.stat().st_size > config.max_input_bytes:
         raise ValidationError(f'Input exceeds {config.max_input_bytes} bytes')
     return p
+
+
+def read_text_file(path, *, encoding='utf-8-sig', errors='strict'):
+    """Read text and convert decoding failures into actionable ValidationError."""
+    try:
+        return Path(path).read_text(encoding=encoding, errors=errors)
+    except UnicodeDecodeError as exc:
+        raise ValidationError(f'File is not valid {encoding} text: {Path(path).name}') from exc
 
 
 def fingerprint(path):

@@ -11,9 +11,9 @@ from .core import ConsentRequired, ValidationError
 
 EXTRAS = {
     'ml': ['scikit-learn>=1.5,<2', 'pandas>=2.2,<4'],
-    'vision': ['opencv-python-headless>=4.10,<5'],
+    'vision': ["opencv-python-headless>=4.10,<5", "Pillow>=10.4,<14"],
     'documents': ['pypdf>=5,<7', 'python-docx>=1.1,<2', 'openpyxl>=3.1,<4'],
-    'speech': ['faster-whisper>=1.1,<2', 'av>=11,<16'],
+    'speech': ["faster-whisper>=1.1,<2; python_version < '3.14' or sys_platform != 'darwin'", 'av>=11,<16'],
     'semantic': ['sentence-transformers>=3,<6'],
     'objects': ['transformers>=4.45,<6', 'torch>=2.5,<3', 'Pillow>=10.4,<14', 'safetensors>=0.4,<1'],
     'persistence': ['skops>=0.11,<1'],
@@ -25,9 +25,10 @@ EXTRAS = {
     'diffusion': ['diffusers>=0.31,<1', 'transformers>=4.46,<5', 'torch>=2.6,<3', 'accelerate>=1,<2', 'safetensors>=0.4,<1', 'imageio-ffmpeg>=0.5,<1'],
     'nlp': ['nltk>=3.9,<4', 'scikit-learn>=1.5,<2'],
     'api': ['fastapi>=0.115,<1', 'uvicorn>=0.30,<1', 'httpx>=0.27,<1'],
-    'onnx': ['onnx>=1.17,<2', 'onnxruntime>=1.20,<2'],
-    'tensorflow': ['tensorflow-cpu>=2.20,<3'],
+    'onnx': ['onnx>=1.17,<2', "onnxruntime>=1.20,<2; python_version < '3.14' or sys_platform != 'darwin'"],
+    'tensorflow': ["tensorflow-cpu>=2.20,<3; sys_platform != 'darwin'"],
     'industrial': ['pymodbus>=3.11,<4'],
+    'ocr': ['Pillow>=10.4,<14'],
     'gdrive': ['google-api-python-client>=2,<3', 'google-auth-oauthlib>=1,<2'],
     'dev': ['pytest>=8,<10', 'build>=1.2,<2', 'twine>=6,<7'],
 }
