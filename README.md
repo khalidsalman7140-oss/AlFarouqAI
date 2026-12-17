@@ -74,4 +74,13 @@ Details, per-extra requirements and troubleshooting: [docs/bilingual/INSTALL_AND
 Text and image services: [docs/bilingual/NLP_AND_VISION.md](docs/bilingual/NLP_AND_VISION.md).
 Honest comparison with PyTorch, TensorFlow, Transformers, scikit-learn, spaCy, NLTK, OpenCV, PaddleOCR, ONNX Runtime, LangChain, LlamaIndex: [docs/bilingual/COMPARISON.md](docs/bilingual/COMPARISON.md).
 PyPI status: [reports/PYPI_STATUS_0.3.0a3.md](reports/PYPI_STATUS_0.3.0a3.md) — 0.3.0a3 is built but **not yet published**.
-New offline services: `text.normalize`, `text.sentences`, `text.chunk`, `text.spell`, `image.quality`, `image.enhance`, `image.transform`, `image.similarity`, `image.skew`; `kb.search` now uses BM25.
+New offline services: `text.normalize`, `text.sentences`, `text.chunk`, `text.spell`, `image.quality`, `image.enhance`, `image.transform`, `image.similarity`, `image.skew`; `kb.search` now uses BM25. Also: `ml.automl`, `ml.explain`, `data.drift`, `kb.search_multi`, `kb.graph`, `memory.add/recall/forget`, `code.search`, `project.ask`, `alfarouq ask`.
+
+## Quick start: three lines / البدء في ثلاثة أسطر
+```python
+from alfarouqai import ask
+print(ask("my_docs/", "How many days do customers have to request a refund?").data["answer"])   # cited, offline, no model download
+```
+All 90 services with Arabic and English descriptions, required inputs and evidence: [docs/bilingual/SERVICES_CATALOG.md](docs/bilingual/SERVICES_CATALOG.md).
+Advanced services (AutoML, drift, multi-store and graph retrieval, agent memory, code search, folder Q&A): [docs/bilingual/ADVANCED_SERVICES.md](docs/bilingual/ADVANCED_SERVICES.md).
+Honest gaps versus the big libraries: [docs/bilingual/COMPARISON.md](docs/bilingual/COMPARISON.md). Publishing (owner only): [docs/bilingual/PYPI_PUBLISHING.md](docs/bilingual/PYPI_PUBLISHING.md).

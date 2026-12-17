@@ -40,7 +40,7 @@
 <p>Benchmark (<code>reports/benchmark-0.3.0a3.json</code>, synthetic, tracemalloc inflates time): 100k-row CSV profile 4.0 s / 53 MiB; 100k-row correlation 3.4 s / 57 MiB; 100k-row classification metrics 1.1 s / 47 MiB; 940 KiB text analysis 0.5 s / 23 MiB.</p>
 <p>Skipped (20): real model weights, ONNX, pymodbus, reportlab, Mosquitto, torch — not available here. See <code>KNOWN_LIMITATIONS.md</code>.
 Not tested: GPU, torch/transformers paths, physical devices.</p>
-<h2 id="final-release-run-2026-12-16">Final release run (2026-12-16) / التشغيل النهائي</h2>
+<h2 id="final-release-run-2026-12-17">Final release run (2026-12-17) / التشغيل النهائي</h2>
 <table>
 <thead>
 <tr>
@@ -50,23 +50,23 @@ Not tested: GPU, torch/transformers paths, physical devices.</p>
 </thead>
 <tbody>
 <tr>
-<td>Source tree, Python 3.13, light extras (ml, vision, documents, api, nlp...)</td>
-<td>179 passed, 22 skipped</td>
+<td>Source tree, Python 3.13, light extras</td>
+<td>194 passed, 22 skipped</td>
 </tr>
 <tr>
-<td>Built wheel + <code>[all]</code>, fresh Python 3.12 venv (141 packages, <code>pip check</code> clean)</td>
-<td>185 passed, 16 skipped</td>
+<td>Built wheel + <code>[all]</code>, fresh Python 3.12 venv (<code>pip check</code> clean)</td>
+<td>200 passed, 16 skipped</td>
 </tr>
 <tr>
 <td>Built wheel, core only, fresh Python 3.11</td>
-<td>133 passed, 60 skipped</td>
+<td>143 passed, 65 skipped</td>
 </tr>
 <tr>
 <td>Built wheel, core only, fresh Python 3.13</td>
-<td>133 passed, 60 skipped</td>
+<td>143 passed, 65 skipped</td>
 </tr>
 <tr>
-<td>Skips are tests that need real model weights, Mosquitto, a network opt-in or optional packages absent from that environment; they were not run. New in this release: <code>tests/test_textkit.py</code> (21 tests: gold sentence cases, spelling, BM25/TF-IDF vs brute-force reference), <code>tests/test_imagekit.py</code> (9 tests, synthetic ground truth, Tesseract pipeline), tiny-random-model torch tests, dependency-drift tests. Guide: 77 snippets; 54 re-executed with 0.3.0a3 this release; 23 (model-weight/espeak/Mosquitto cases) keep their earlier recorded result files (library_version 0.3.0a1) because they cannot run here.</td>
+<td>Skips are tests needing real model weights, Mosquitto, a network opt-in or optional packages absent from that environment; they were not run. New since the previous run: <code>tests/test_advanced.py</code> (15 tests: AutoML value re-computed with plain scikit-learn, KS statistic equal to SciPy, graph retrieval reaching a chunk BM25 cannot, memory ordering with a fixed clock, code search with verified line numbers, folder Q&amp;A in Arabic/English, CLI, publish-script refusal, catalogue freshness). Guide: 87 snippets; the 64 that can run here were re-executed with 0.3.0a3; 23 (model-weight/espeak/Mosquitto cases) keep earlier result files (library_version 0.3.0a1). <code>scripts/publish_pypi.py</code> dry run: build + <code>twine check</code> passed; nothing uploaded.</td>
 <td></td>
 </tr>
 </tbody>

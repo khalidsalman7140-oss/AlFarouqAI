@@ -1,0 +1,28 @@
+{
+  "task": "project.ask",
+  "data": {
+    "question": "من مؤسس المشروع؟",
+    "answer": "خالد سلمان مؤسس المشروع.",
+    "evidence": [
+      {
+        "sentence": "خالد سلمان مؤسس المشروع.",
+        "source": "note.txt",
+        "coverage": 1.0
+      }
+    ],
+    "documents_indexed": 15,
+    "chunks": 20,
+    "skipped": []
+  },
+  "backend": "stdlib.bm25-extractive",
+  "warnings": [
+    "Extractive: returns sentences copied from your documents, ranked by query-word coverage; it does not reason or synthesise. answer is None when no sentence shares a query word. PDF/DOCX/XLSX need the documents extra."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.002645,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

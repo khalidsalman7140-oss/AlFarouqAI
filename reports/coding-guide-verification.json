@@ -716,6 +716,96 @@
       "log": "reports/coding-guide-results/image.skew.log",
       "snippet_sha256": "0f09be6eb605630a3ba63013cceb84ef8a589103ee92c4532e1f77bb2c66fcce",
       "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "ml.automl",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/ml.automl.log",
+      "snippet_sha256": "c10215ea1f71ada4fd4ccb6f9f472c23fe05a31c3116a3c79db31d74206f5eab",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "ml.explain",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/ml.explain.log",
+      "snippet_sha256": "27cab90f5af43b2f7c5a80f2cecf5aeacb4db9e2346771a48266925f761d38f1",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "data.drift",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/data.drift.log",
+      "snippet_sha256": "6c4470bb6c9a2b08c702ce9902704655135c451be6b83001cbdd589ed58fe857",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "kb.search_multi",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/kb.search_multi.log",
+      "snippet_sha256": "ef7b81245b67e612dbab18f373dd3f8ee69d40f40c982d7708314a5d615456bb",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "kb.graph",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/kb.graph.log",
+      "snippet_sha256": "e25f180519599c8ef7b89d02bf894344a62eba0a02718cf9bcb8dd6613295471",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "memory.add",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/memory.add.log",
+      "snippet_sha256": "2036baed2ae394e1ed3825db38c4f2cf79477c5c1073be3549c6a52695ca92f3",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "memory.recall",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/memory.recall.log",
+      "snippet_sha256": "27067c7dedbca30790a9d598e3f1c7dbf64ddea3d84fa83d9715cb13f2a9ae46",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "memory.forget",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/memory.forget.log",
+      "snippet_sha256": "5438970a5650420b305a5ab621545f2440b919818e14281d219ee0910ff861ec",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "code.search",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/code.search.log",
+      "snippet_sha256": "46191ae299fc742fe12b028413448c83fdcd23e74b5fcdf9fe7f4851f2a59bdf",
+      "executed_with_library_version": "0.3.0a3"
+    },
+    {
+      "task": "project.ask",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": null,
+      "log": "reports/coding-guide-results/project.ask.log",
+      "snippet_sha256": "371affb3313f8ef846dabb30ed2912125d36c2833469ab507c975892f6db9cdc",
+      "executed_with_library_version": "0.3.0a3"
     }
   ],
   "untested": {

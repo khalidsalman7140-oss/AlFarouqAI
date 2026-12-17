@@ -86,4 +86,52 @@
 </ul>
 <h2 id="not-claimed">Not claimed / غير مُدَّعى</h2>
 <p><strong>EN.</strong> Speed or accuracy superiority over any library above; dialect support; advanced Arabic morphology/NER/sentiment; translation/summarisation without a model you supply; GPU support; medical/industrial validity.
-<strong>AR.</strong> التفوق في السرعة أو الدقة على أي مكتبة أعلاه؛ دعم اللهجات؛ الصرف والكيانات والمشاعر العربية المتقدمة؛ الترجمة/التلخيص دون نموذج تقدمه؛ دعم GPU؛ الصلاحية الطبية/الصناعية.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>
+<strong>AR.</strong> التفوق في السرعة أو الدقة على أي مكتبة أعلاه؛ دعم اللهجات؛ الصرف والكيانات والمشاعر العربية المتقدمة؛ الترجمة/التلخيص دون نموذج تقدمه؛ دعم GPU؛ الصلاحية الطبية/الصناعية.</p>
+<h2 id="gaps-we-know-about-found-while-building-and-benchmarking">Gaps we know about (found while building and benchmarking) / فجوات نعرفها</h2>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Evidence</th>
+<th>Who does it better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole-word lexical retrieval: no character n-grams, no semantic search without weights</td>
+<td>article-toggle benchmark: AlFarouqAI 0.03 (0.97 with <code>stem=True</code>) vs scikit-learn char n-grams 0.99</td>
+<td>scikit-learn, Lucene/Elasticsearch, embedding models in LlamaIndex</td>
+</tr>
+<tr>
+<td>AutoML is a fixed list of 9 scikit-learn models, no feature engineering/ensembling/time-series</td>
+<td><code>ml.automl</code> source</td>
+<td>auto-sklearn, FLAML, AutoGluon</td>
+</tr>
+<tr>
+<td>Extractive answers only (<code>project.ask</code>), no generation unless you supply a local model</td>
+<td><code>project.ask</code> source</td>
+<td>LangChain/LlamaIndex with an LLM</td>
+</tr>
+<tr>
+<td>Graph retrieval is a word co-occurrence graph, not entities/relations</td>
+<td><code>kb.graph</code> source</td>
+<td>LlamaIndex property graph, Microsoft GraphRAG</td>
+</tr>
+<tr>
+<td>No streaming, distributed or federated execution, no experiment tracking/model registry (MLOps), no fine-tuning loop</td>
+<td>absent from the registry</td>
+<td>MLflow, Ray, Spark, Flower, PyTorch Lightning</td>
+</tr>
+<tr>
+<td>No NER/POS/morphology/sentiment/translation offline</td>
+<td>absent</td>
+<td>spaCy, Transformers, CAMeL Tools (Arabic)</td>
+</tr>
+<tr>
+<td>Real-weight inference (LLM, Whisper, embeddings, TorchVision) not re-verified in the 0.3.0a3 sandbox</td>
+<td>see <code>KNOWN_LIMITATIONS.md</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AR.</strong> الفجوات: استرجاع معجمي بالكلمات الكاملة دون n-gram حروف أو بحث دلالي بلا أوزان؛ AutoML قائمة ثابتة من 9 نماذج؛ إجابات استخراجية فقط؛ الرسم البياني لتلازم الكلمات لا كيانات؛ لا بث ولا حوسبة موزعة أو اتحادية ولا تتبع تجارب (MLOps) ولا حلقة Fine-Tuning؛ لا NER/POS/صرف/مشاعر/ترجمة دون اتصال؛ والاستدلال بأوزان حقيقية لم يُعد التحقق منه في بيئة هذا الإصدار. هذه ليست ادعاءات تفوق بل خارطة ما ينقص.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

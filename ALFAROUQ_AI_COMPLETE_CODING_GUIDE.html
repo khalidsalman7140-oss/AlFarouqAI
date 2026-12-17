@@ -2459,6 +2459,340 @@ print(result.to_dict())
 }
 </code></pre>
 <p><strong>Terminal:</strong> <code>python examples/guide/image_skew.py</code> من جذر المشروع.</p>
+<h3 id="81-mlautoml">81. <code>ml.automl</code></h3>
+<p>Cross-validated model selection with leaderboard and optional prediction</p>
+<p><strong>المتطلبات:</strong> <code>ml</code>. <strong>المدخلات:</strong> <code>data, target, problem</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('ml.automl', data=DATA/'numeric.csv', target='target', problem='classification', folds=3, time_budget_seconds=30)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;scikit-learn.cv&quot;,
+  &quot;data&quot;: {
+    &quot;problem&quot;: &quot;classification&quot;,
+    &quot;metric&quot;: &quot;f1_macro&quot;,
+    &quot;folds&quot;: 3,
+    &quot;rows&quot;: 100,
+    &quot;leaderboard&quot;: [
+      {
+        &quot;model&quot;: &quot;decision_tree_d5&quot;,
+        &quot;seconds&quot;: 0.027,
+        &quot;f1_macro&quot;: 1.0,
+        &quot;f1_macro_std&quot;: 0.0,
+        &quot;accuracy&quot;: 1.0
+      },
+      {
+        &quot;model&quot;: &quot;random_forest_100&quot;,
+        &quot;seconds&quot;: 0.232,
+        &quot;f1_macro&quot;: 1.0,
+        &quot;f1_macro_std&quot;: 0.0,
+        &quot;accuracy&quot;: 1.0
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Scores are cross-validated estimates on YOUR data, not guarantees. The search space is a small fixed set of scikit-learn models; no feature engineering, no deep learning.&quot;,
+    &quot;No model is saved; refit with ml.train and save with consent if you need persistence.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/ml_automl.py</code> من جذر المشروع.</p>
+<h3 id="82-mlexplain">82. <code>ml.explain</code></h3>
+<p>Permutation feature importance on a held-out split</p>
+<p><strong>المتطلبات:</strong> <code>ml</code>. <strong>المدخلات:</strong> <code>data, target, problem</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('ml.explain', data=DATA/'numeric.csv', target='target', problem='classification', repeats=3)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;scikit-learn.permutation&quot;,
+  &quot;data&quot;: {
+    &quot;scoring&quot;: &quot;f1_macro&quot;,
+    &quot;holdout_score&quot;: 1.0,
+    &quot;rows&quot;: [
+      {
+        &quot;feature&quot;: &quot;x&quot;,
+        &quot;importance_mean&quot;: 0.42222,
+        &quot;importance_std&quot;: 0.08315
+      },
+      {
+        &quot;feature&quot;: &quot;y&quot;,
+        &quot;importance_mean&quot;: 0.0,
+        &quot;importance_std&quot;: 0.0
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Importance = score drop when a column is shuffled, on a held-out split of a random forest. Correlated columns share importance; it explains the model, not causality.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/ml_explain.py</code> من جذر المشروع.</p>
+<h3 id="83-datadrift">83. <code>data.drift</code></h3>
+<p>PSI and KS drift report between a reference and a current CSV</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>reference, current</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('data.drift', reference=DATA/'numeric.csv', current=DATA/'numeric.csv')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.psi-ks&quot;,
+  &quot;data&quot;: {
+    &quot;rows&quot;: [
+      {
+        &quot;column&quot;: &quot;x&quot;,
+        &quot;null_rate_reference&quot;: 0.0,
+        &quot;null_rate_current&quot;: 0.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;psi&quot;: 0.0
+      },
+      {
+        &quot;column&quot;: &quot;y&quot;,
+        &quot;null_rate_reference&quot;: 0.0,
+        &quot;null_rate_current&quot;: 0.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;psi&quot;: 0.0
+      }
+    ],
+    &quot;overall&quot;: &quot;stable&quot;,
+    &quot;reference_rows&quot;: 100,
+    &quot;current_rows&quot;: 100
+  },
+  &quot;warnings&quot;: [
+    &quot;PSI thresholds 0.1/0.25 are industry rules of thumb, not statistical tests. KS p-value uses the asymptotic approximation; small samples are unreliable. Drift of inputs does not prove the model got worse.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/data_drift.py</code> من جذر المشروع.</p>
+<h3 id="84-kbsearch_multi">84. <code>kb.search_multi</code></h3>
+<p>Multi-knowledge-base retrieval with rank fusion and MMR diversification</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, stores</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('kb.index', text='الإجازة السنوية ثلاثون يوما', source='hr', store=OUT/'a.json')
+ai.run('kb.index', text='الإجازة المرضية بتقرير طبي', source='med', store=OUT/'b.json')
+result = ai.run('kb.search_multi', query='الإجازة', stores=[OUT/'a.json', OUT/'b.json'], k=2)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.rrf-mmr&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;الإجازة&quot;,
+    &quot;rerank&quot;: &quot;mmr&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;hr&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 27,
+        &quot;text&quot;: &quot;الإجازة السنوية ثلاثون يوما&quot;
+      },
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;med&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 26,
+        &quot;text&quot;: &quot;الإجازة المرضية بتقرير طبي&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Lexical retrieval fused across stores (score = reciprocal-rank-fusion sum, comparable only within this call). MMR removes near-duplicates by word overlap; it is not a learned re-ranker.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/kb_search_multi.py</code> من جذر المشروع.</p>
+<h3 id="85-kbgraph">85. <code>kb.graph</code></h3>
+<p>Graph retrieval over a term co-occurrence graph (personalised PageRank)</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('kb.index', text='ibn sina wrote the canon of medicine', source='c1', store=OUT/'g.json')
+ai.run('kb.index', text='the canon of medicine was taught in europe', source='c2', store=OUT/'g.json')
+result = ai.run('kb.graph', query='sina', store=OUT/'g.json', k=2)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.graph-pagerank&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;sina&quot;,
+    &quot;seed_terms&quot;: [
+      &quot;sina&quot;
+    ],
+    &quot;related_terms&quot;: [
+      {
+        &quot;term&quot;: &quot;canon&quot;,
+        &quot;weight&quot;: 0.125161
+      },
+      {
+        &quot;term&quot;: &quot;medicine&quot;,
+        &quot;weight&quot;: 0.125161
+      }
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;c1&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 36,
+        &quot;text&quot;: &quot;ibn sina wrote the canon of medicine&quot;
+      },
+      {
+        &quot;id&quot;: 1,
+        &quot;source&quot;: &quot;c2&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 42,
+        &quot;text&quot;: &quot;the canon of medicine was taught in europe&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Graph of word co-occurrence inside chunks (not extracted entities or typed relations). It surfaces chunks linked to the query through shared context words, including ones without the query word.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/kb_graph.py</code> من جذر المشروع.</p>
+<h3 id="86-memoryadd">86. <code>memory.add</code></h3>
+<p>Store a durable agent memory with tags and importance</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('memory.add', text='User prefers monthly reports as Excel', store=OUT/'mem.db', tags=['prefs'])
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;sqlite3&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: 1,
+    &quot;deduplicated&quot;: false,
+    &quot;total&quot;: 1
+  },
+  &quot;warnings&quot;: [
+    &quot;Identical text (after Arabic folding) refreshes the existing memory instead of duplicating it.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/memory_add.py</code> من جذر المشروع.</p>
+<h3 id="87-memoryrecall">87. <code>memory.recall</code></h3>
+<p>Recall memories by relevance, importance and recency</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('memory.add', text='User prefers monthly reports as Excel', store=OUT/'mem.db', tags=['prefs'])
+result = ai.run('memory.recall', query='monthly reports', store=OUT/'mem.db')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;sqlite3+bm25&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;monthly reports&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;text&quot;: &quot;User prefers monthly reports as Excel&quot;,
+        &quot;tags&quot;: [
+          &quot;prefs&quot;
+        ],
+        &quot;importance&quot;: 1.0,
+        &quot;age_days&quot;: 0.0
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;score = BM25 relevance (normalised) x importance x 0.5^(age/half_life). Lexical, not semantic: paraphrases without shared words are not recalled.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/memory_recall.py</code> من جذر المشروع.</p>
+<h3 id="88-memoryforget">88. <code>memory.forget</code></h3>
+<p>Delete memories by id or tag</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('memory.add', text='temporary note', store=OUT/'mem.db', tags=['tmp'])
+result = ai.run('memory.forget', store=OUT/'mem.db', tag='tmp')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;sqlite3&quot;,
+  &quot;data&quot;: {
+    &quot;removed&quot;: 1,
+    &quot;total&quot;: 0
+  },
+  &quot;warnings&quot;: []
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/memory_forget.py</code> من جذر المشروع.</p>
+<h3 id="89-codesearch">89. <code>code.search</code></h3>
+<p>Search functions/classes of a Python repository by meaning-bearing names and docstrings</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>path, query</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('code.search', path=ROOT/'src', query='sentence segmentation', k=3)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;ast+bm25&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;sentence segmentation&quot;,
+    &quot;files&quot;: 37,
+    &quot;symbols&quot;: 298,
+    &quot;rows&quot;: [
+      {
+        &quot;file&quot;: &quot;alfarouqai/textkit.py&quot;,
+        &quot;line&quot;: 83,
+        &quot;kind&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;_sentence_spans&quot;,
+        &quot;signature&quot;: &quot;(text)&quot;
+      },
+      {
+        &quot;file&quot;: &quot;alfarouqai/vision.py&quot;,
+        &quot;line&quot;: 59,
+        &quot;kind&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;segment&quot;,
+        &quot;signature&quot;: &quot;(image, config, output)&quot;
+      }
+    ],
+    &quot;unparsable&quot;: []
+  },
+  &quot;warnings&quot;: [
+    &quot;Python only. Ranks names, module names and docstrings lexically (camelCase/snake_case split); it does not read function bodies or understand behaviour.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/code_search.py</code> من جذر المشروع.</p>
+<h3 id="90-projectask">90. <code>project.ask</code></h3>
+<p>Index a folder of documents and answer a question with cited sentences</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>folder, question</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('project.ask', folder=DATA, question='من مؤسس المشروع؟')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.bm25-extractive&quot;,
+  &quot;data&quot;: {
+    &quot;question&quot;: &quot;من مؤسس المشروع؟&quot;,
+    &quot;answer&quot;: &quot;خالد سلمان مؤسس المشروع.&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;sentence&quot;: &quot;خالد سلمان مؤسس المشروع.&quot;,
+        &quot;source&quot;: &quot;note.txt&quot;,
+        &quot;coverage&quot;: 1.0
+      }
+    ],
+    &quot;documents_indexed&quot;: 15,
+    &quot;chunks&quot;: 20
+  },
+  &quot;warnings&quot;: [
+    &quot;Extractive: returns sentences copied from your documents, ranked by query-word coverage; it does not reason or synthesise. answer is None when no sentence shares a query word. PDF/DOCX/XLSX need the documents extra.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/project_ask.py</code> من جذر المشروع.</p>
 <h2 id="_7">النتائج والتصدير والأخطاء</h2>
 <p>Result.to_dict يعرض البيانات والمحرك والتحذيرات. export يدعم JSON/CSV/MD/HTML/TXT؛
 هذه الصيغ اختبرت. CSV يصدّر rows إن وجدت وإلا مفاتيح/قيماً؛ HTML يهرب النصوص.

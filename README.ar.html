@@ -71,4 +71,11 @@ alfarouq run kb.search --inputs '{&quot;query&quot;:&quot;إبراهيم&quot;,&
 خدمات النص والصور: <a href="docs/bilingual/NLP_AND_VISION.html">docs/bilingual/NLP_AND_VISION.md</a>.
 مقارنة صادقة مع PyTorch وTensorFlow وTransformers وscikit-learn وspaCy وNLTK وOpenCV وPaddleOCR وONNX Runtime وLangChain وLlamaIndex: <a href="docs/bilingual/COMPARISON.html">docs/bilingual/COMPARISON.md</a>.
 حالة PyPI: <a href="reports/PYPI_STATUS_0.3.0a3.html">reports/PYPI_STATUS_0.3.0a3.md</a> — الإصدار 0.3.0a3 مبني لكنه <strong>غير منشور بعد</strong>.
-خدمات جديدة دون اتصال: <code>text.normalize</code> و<code>text.sentences</code> و<code>text.chunk</code> و<code>text.spell</code> و<code>image.quality</code> و<code>image.enhance</code> و<code>image.transform</code> و<code>image.similarity</code> و<code>image.skew</code>؛ ويستخدم <code>kb.search</code> الآن BM25.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>
+خدمات جديدة دون اتصال: <code>text.normalize</code> و<code>text.sentences</code> و<code>text.chunk</code> و<code>text.spell</code> و<code>image.quality</code> و<code>image.enhance</code> و<code>image.transform</code> و<code>image.similarity</code> و<code>image.skew</code>؛ ويستخدم <code>kb.search</code> الآن BM25.</p>
+<h2 id="_2">البدء في ثلاثة أسطر</h2>
+<pre><code class="language-python">from alfarouqai import ask
+print(ask(&quot;my_docs/&quot;, &quot;كم يوما يملك العميل لطلب الاسترداد؟&quot;).data[&quot;answer&quot;])   # مقتبس بمصدره، دون اتصال ودون تنزيل نموذج
+</code></pre>
+<p>كل الخدمات التسعين بوصف عربي وإنجليزي والمدخلات المطلوبة والدليل: <a href="docs/bilingual/SERVICES_CATALOG.html">docs/bilingual/SERVICES_CATALOG.md</a>.
+الخدمات المتقدمة (AutoML والانجراف والاسترجاع متعدد القواعد والرسم البياني وذاكرة الوكيل والبحث في الشيفرة والأسئلة على مجلد): <a href="docs/bilingual/ADVANCED_SERVICES.html">docs/bilingual/ADVANCED_SERVICES.md</a>.
+الفجوات الصريحة أمام المكتبات الكبرى: <a href="docs/bilingual/COMPARISON.html">docs/bilingual/COMPARISON.md</a>. النشر (للمالك فقط): <a href="docs/bilingual/PYPI_PUBLISHING.html">docs/bilingual/PYPI_PUBLISHING.md</a>.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

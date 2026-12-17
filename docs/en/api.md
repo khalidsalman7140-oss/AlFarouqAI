@@ -710,7 +710,7 @@ Extra: `core`. Required: `data`.
 Index a document or raw text into a persistent offline Arabic-aware lexical knowledge base
 
 ```python
-client.run('kb.index', store=..., document=None, text=None, source=None, replace=False, chunk_size=800, overlap=100)
+client.run('kb.index', store=..., document=None, text=None, source=None, replace=False, chunk_size=800, overlap=100, stem=False)
 ```
 
 Extra: `core`. Required: `store`.
@@ -814,6 +814,106 @@ client.run('image.skew', image=..., output=None, max_angle=15.0, step=0.25)
 ```
 
 Extra: `vision`. Required: `image`.
+
+## `ml.automl`
+
+Cross-validated model selection with leaderboard and optional prediction
+
+```python
+client.run('ml.automl', data=..., target=..., problem=..., folds=5, seed=42, time_budget_seconds=60, predict=None)
+```
+
+Extra: `ml`. Required: `data, target, problem`.
+
+## `ml.explain`
+
+Permutation feature importance on a held-out split
+
+```python
+client.run('ml.explain', data=..., target=..., problem=..., repeats=5, seed=42, top=20)
+```
+
+Extra: `ml`. Required: `data, target, problem`.
+
+## `data.drift`
+
+PSI and KS drift report between a reference and a current CSV
+
+```python
+client.run('data.drift', reference=..., current=..., columns=None, bins=10)
+```
+
+Extra: `core`. Required: `reference, current`.
+
+## `kb.search_multi`
+
+Multi-knowledge-base retrieval with rank fusion and MMR diversification
+
+```python
+client.run('kb.search_multi', query=..., stores=..., k=5, method='bm25', rerank='mmr', diversity=0.3, rrf_k=60)
+```
+
+Extra: `core`. Required: `query, stores`.
+
+## `kb.graph`
+
+Graph retrieval over a term co-occurrence graph (personalised PageRank)
+
+```python
+client.run('kb.graph', query=..., store=..., k=5, related_terms=10, damping=0.85, iterations=40)
+```
+
+Extra: `core`. Required: `query, store`.
+
+## `memory.add`
+
+Store a durable agent memory with tags and importance
+
+```python
+client.run('memory.add', text=..., store=..., tags=None, importance=1.0, now=None)
+```
+
+Extra: `core`. Required: `text, store`.
+
+## `memory.recall`
+
+Recall memories by relevance, importance and recency
+
+```python
+client.run('memory.recall', query=..., store=..., k=5, half_life_days=30.0, tags=None, now=None)
+```
+
+Extra: `core`. Required: `query, store`.
+
+## `memory.forget`
+
+Delete memories by id or tag
+
+```python
+client.run('memory.forget', store=..., id=None, tag=None)
+```
+
+Extra: `core`. Required: `store`.
+
+## `code.search`
+
+Search functions/classes of a Python repository by meaning-bearing names and docstrings
+
+```python
+client.run('code.search', path=..., query=..., k=10, max_files=5000)
+```
+
+Extra: `core`. Required: `path, query`.
+
+## `project.ask`
+
+Index a folder of documents and answer a question with cited sentences
+
+```python
+client.run('project.ask', folder=..., question=..., k=3, chunk_size=600, max_files=500)
+```
+
+Extra: `core`. Required: `folder, question`.
 
 ## Errors / الأخطاء
 

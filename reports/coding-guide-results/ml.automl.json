@@ -1,0 +1,81 @@
+{
+  "task": "ml.automl",
+  "data": {
+    "problem": "classification",
+    "metric": "f1_macro",
+    "folds": 3,
+    "rows": 100,
+    "leaderboard": [
+      {
+        "model": "decision_tree_d5",
+        "seconds": 0.027,
+        "f1_macro": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy": 1.0,
+        "accuracy_std": 0.0
+      },
+      {
+        "model": "random_forest_100",
+        "seconds": 0.232,
+        "f1_macro": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy": 1.0,
+        "accuracy_std": 0.0
+      },
+      {
+        "model": "random_forest_100_d8",
+        "seconds": 0.238,
+        "f1_macro": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy": 1.0,
+        "accuracy_std": 0.0
+      },
+      {
+        "model": "gradient_boosting_100",
+        "seconds": 0.105,
+        "f1_macro": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy": 1.0,
+        "accuracy_std": 0.0
+      },
+      {
+        "model": "knn_5",
+        "seconds": 0.033,
+        "f1_macro": 0.98986,
+        "f1_macro_std": 0.01434,
+        "accuracy": 0.9899,
+        "accuracy_std": 0.01428
+      },
+      {
+        "model": "baseline_majority",
+        "seconds": 0.047,
+        "f1_macro": 0.3288,
+        "f1_macro_std": 0.00321,
+        "accuracy": 0.4899,
+        "accuracy_std": 0.00714
+      }
+    ],
+    "best": "decision_tree_d5",
+    "baseline": "baseline_majority",
+    "improvement_over_baseline": 0.6712,
+    "skipped": [
+      "logistic_C0.1 (FutureWarning)",
+      "logistic_C1 (FutureWarning)",
+      "logistic_C10 (FutureWarning)"
+    ]
+  },
+  "backend": "scikit-learn.cv",
+  "warnings": [
+    "Scores are cross-validated estimates on YOUR data, not guarantees. The search space is a small fixed set of scikit-learn models; no feature engineering, no deep learning.",
+    "No model is saved; refit with ml.train and save with consent if you need persistence."
+  ],
+  "provenance": {
+    "input_sha256": "556f100ca66c972744cb149b7e1c9f2583caded4abffa8fe625e0b411f579c58",
+    "seed": 42,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 1.358058,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

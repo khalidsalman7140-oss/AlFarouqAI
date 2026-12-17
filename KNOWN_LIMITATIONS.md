@@ -21,3 +21,11 @@
 - `alfarouq serve` بلا TLS، وتحديد المعدل داخل العملية فقط، ومهام نصية فقط؛ ليس بوابة إنتاج محصّنة.
 - دليل المالك الخاص موجود في مستودع GitHub العام؛ راجعه قبل أي نشر.
 - لا يمكن لأي برنامج أن يثبت ادعاء "المرجع الأوحد في العالم"؛ لا يدّعي المشروع ذلك.
+
+## Added in the advanced-services round (0.3.0a3) / مضاف في جولة الخدمات المتقدمة
+- `project.ask`, `memory.recall`, `kb.*` are lexical (BM25 + optional light stemming); no synonyms or semantic matching without the `semantic`/`vector` extras and model weights. Character n-gram retrieval is not implemented (scikit-learn's is stronger on the article/typo benchmark).
+- `ml.automl` tries a fixed list of 9 scikit-learn pipelines with 3-10-fold CV; no feature engineering, ensembling, time-series or deep models; nothing is persisted.
+- `kb.graph` uses word co-occurrence, not entity/relation extraction. `code.search` covers Python names/docstrings only.
+- `data.drift` PSI thresholds are conventions; the KS p-value is asymptotic.
+- Not implemented: fine-tuning loops, federated learning, streaming/distributed execution, experiment tracking/model registry, digital-twin simulation, learned re-rankers, multimodal fusion. They are listed in `docs/bilingual/COMPARISON.md` as gaps, not claimed.
+- PyPI: `scripts/publish_pypi.py` was dry-run only; no upload was made (needs owner approval and token).

@@ -1,0 +1,32 @@
+{
+  "task": "ml.explain",
+  "data": {
+    "scoring": "f1_macro",
+    "holdout_score": 1.0,
+    "rows": [
+      {
+        "feature": "x",
+        "importance_mean": 0.42222,
+        "importance_std": 0.08315
+      },
+      {
+        "feature": "y",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      }
+    ]
+  },
+  "backend": "scikit-learn.permutation",
+  "warnings": [
+    "Importance = score drop when a column is shuffled, on a held-out split of a random forest. Correlated columns share importance; it explains the model, not causality."
+  ],
+  "provenance": {
+    "input_sha256": "556f100ca66c972744cb149b7e1c9f2583caded4abffa8fe625e0b411f579c58",
+    "seed": 42,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.927486,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

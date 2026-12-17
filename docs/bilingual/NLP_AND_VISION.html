@@ -89,10 +89,18 @@ ai.run('text.spell', text='the libarry', vocabulary={'library': 8, 'the': 20}).d
 <td>0.16</td>
 <td>0.27</td>
 </tr>
+<tr>
+<td>definite article toggled (ال added/removed)</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.99</td>
+</tr>
 </tbody>
 </table>
-<p><strong>EN.</strong> Reading it honestly: the difference comes from Arabic-aware normalisation, not from a better ranking function — scikit-learn with the same normalisation applied in a preprocessor would be expected to do as well (we did not run that variant). The corpus is tiny and the perturbations are synthetic; this shows the benefit of built-in Arabic folding for users who do not write their own preprocessing, nothing more. Timings are sub-5 ms and not meaningful at this scale.
-<strong>AR.</strong> قراءة صادقة: الفرق ناتج عن التوحيد العربي المدمج لا عن دالة ترتيب أفضل — يُتوقع أن يحقق scikit-learn النتيجة نفسها إذا طُبّق عليه التوحيد في معالج مسبق (لم نشغّل هذا المتغير). المدونة صغيرة والتشويشات اصطناعية؛ تُظهر النتيجة فائدة التوحيد العربي المدمج لمن لا يكتب معالجته، لا أكثر. الأزمنة أقل من 5 ms وغير ذات دلالة بهذا الحجم.</p>
+<p>With <code>stem=True</code> (new, opt-in; <code>kb.index(..., stem=True)</code>) AlFarouqAI BM25 scores 0.97 on the article row. / مع <code>stem=True</code> (جديد واختياري) يحقق BM25 قيمة 0.97 في صف أداة التعريف.</p>
+<p><strong>EN.</strong> Reading it honestly: the difference comes from Arabic-aware normalisation, not from a better ranking function — scikit-learn with the same normalisation applied in a preprocessor would be expected to do as well (we did not run that variant). The corpus is tiny and the perturbations are synthetic; this shows the benefit of built-in Arabic folding for users who do not write their own preprocessing, nothing more. <strong>Weakness found by this benchmark:</strong> by default AlFarouqAI matches whole words, so the definite article (<code>ال</code>) blocks matches (0.03) unless you enable <code>stem=True</code>; scikit-learn's character n-gram TF-IDF handles it without any Arabic rules (0.99) and is also more robust to arbitrary typos. AlFarouqAI has no character n-gram retrieval yet. Timings are sub-5 ms and not meaningful at this scale.
+<strong>AR.</strong> قراءة صادقة: الفرق ناتج عن التوحيد العربي المدمج لا عن دالة ترتيب أفضل — يُتوقع أن يحقق scikit-learn النتيجة نفسها إذا طُبّق عليه التوحيد في معالج مسبق (لم نشغّل هذا المتغير). المدونة صغيرة والتشويشات اصطناعية؛ تُظهر النتيجة فائدة التوحيد العربي المدمج لمن لا يكتب معالجته، لا أكثر. <strong>ضعف كشفه هذا القياس:</strong> افتراضياً تطابق AlFarouqAI الكلمات الكاملة فتمنع أداة التعريف (<code>ال</code>) المطابقة (0.03) ما لم تُفعّل <code>stem=True</code>؛ أما TF-IDF بن-غرامات الحروف في scikit-learn فيتعامل معها دون قواعد عربية (0.99) وهو أكثر متانة أمام الأخطاء الإملائية العشوائية. ولا تملك AlFarouqAI استرجاعاً بن-غرامات حروف بعد. الأزمنة أقل من 5 ms وغير ذات دلالة بهذا الحجم.</p>
 <h2 id="2-image-services-classical-needs-vision-extra">2. Image services (classical, needs <code>vision</code> extra) / خدمات الصور</h2>
 <table>
 <thead>

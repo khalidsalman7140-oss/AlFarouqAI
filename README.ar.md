@@ -84,3 +84,12 @@ python -m pip install "alfarouqai[all]"     # كل إضافات Python (لا أ�
 مقارنة صادقة مع PyTorch وTensorFlow وTransformers وscikit-learn وspaCy وNLTK وOpenCV وPaddleOCR وONNX Runtime وLangChain وLlamaIndex: [docs/bilingual/COMPARISON.md](docs/bilingual/COMPARISON.md).
 حالة PyPI: [reports/PYPI_STATUS_0.3.0a3.md](reports/PYPI_STATUS_0.3.0a3.md) — الإصدار 0.3.0a3 مبني لكنه **غير منشور بعد**.
 خدمات جديدة دون اتصال: `text.normalize` و`text.sentences` و`text.chunk` و`text.spell` و`image.quality` و`image.enhance` و`image.transform` و`image.similarity` و`image.skew`؛ ويستخدم `kb.search` الآن BM25.
+
+## البدء في ثلاثة أسطر
+```python
+from alfarouqai import ask
+print(ask("my_docs/", "كم يوما يملك العميل لطلب الاسترداد؟").data["answer"])   # مقتبس بمصدره، دون اتصال ودون تنزيل نموذج
+```
+كل الخدمات التسعين بوصف عربي وإنجليزي والمدخلات المطلوبة والدليل: [docs/bilingual/SERVICES_CATALOG.md](docs/bilingual/SERVICES_CATALOG.md).
+الخدمات المتقدمة (AutoML والانجراف والاسترجاع متعدد القواعد والرسم البياني وذاكرة الوكيل والبحث في الشيفرة والأسئلة على مجلد): [docs/bilingual/ADVANCED_SERVICES.md](docs/bilingual/ADVANCED_SERVICES.md).
+الفجوات الصريحة أمام المكتبات الكبرى: [docs/bilingual/COMPARISON.md](docs/bilingual/COMPARISON.md). النشر (للمالك فقط): [docs/bilingual/PYPI_PUBLISHING.md](docs/bilingual/PYPI_PUBLISHING.md).

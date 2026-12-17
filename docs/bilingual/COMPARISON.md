@@ -26,3 +26,17 @@
 
 **EN.** Speed or accuracy superiority over any library above; dialect support; advanced Arabic morphology/NER/sentiment; translation/summarisation without a model you supply; GPU support; medical/industrial validity.
 **AR.** التفوق في السرعة أو الدقة على أي مكتبة أعلاه؛ دعم اللهجات؛ الصرف والكيانات والمشاعر العربية المتقدمة؛ الترجمة/التلخيص دون نموذج تقدمه؛ دعم GPU؛ الصلاحية الطبية/الصناعية.
+
+## Gaps we know about (found while building and benchmarking) / فجوات نعرفها
+
+| Gap | Evidence | Who does it better |
+|---|---|---|
+| Whole-word lexical retrieval: no character n-grams, no semantic search without weights | article-toggle benchmark: AlFarouqAI 0.03 (0.97 with `stem=True`) vs scikit-learn char n-grams 0.99 | scikit-learn, Lucene/Elasticsearch, embedding models in LlamaIndex |
+| AutoML is a fixed list of 9 scikit-learn models, no feature engineering/ensembling/time-series | `ml.automl` source | auto-sklearn, FLAML, AutoGluon |
+| Extractive answers only (`project.ask`), no generation unless you supply a local model | `project.ask` source | LangChain/LlamaIndex with an LLM |
+| Graph retrieval is a word co-occurrence graph, not entities/relations | `kb.graph` source | LlamaIndex property graph, Microsoft GraphRAG |
+| No streaming, distributed or federated execution, no experiment tracking/model registry (MLOps), no fine-tuning loop | absent from the registry | MLflow, Ray, Spark, Flower, PyTorch Lightning |
+| No NER/POS/morphology/sentiment/translation offline | absent | spaCy, Transformers, CAMeL Tools (Arabic) |
+| Real-weight inference (LLM, Whisper, embeddings, TorchVision) not re-verified in the 0.3.0a3 sandbox | see `KNOWN_LIMITATIONS.md` | — |
+
+**AR.** الفجوات: استرجاع معجمي بالكلمات الكاملة دون n-gram حروف أو بحث دلالي بلا أوزان؛ AutoML قائمة ثابتة من 9 نماذج؛ إجابات استخراجية فقط؛ الرسم البياني لتلازم الكلمات لا كيانات؛ لا بث ولا حوسبة موزعة أو اتحادية ولا تتبع تجارب (MLOps) ولا حلقة Fine-Tuning؛ لا NER/POS/صرف/مشاعر/ترجمة دون اتصال؛ والاستدلال بأوزان حقيقية لم يُعد التحقق منه في بيئة هذا الإصدار. هذه ليست ادعاءات تفوق بل خارطة ما ينقص.

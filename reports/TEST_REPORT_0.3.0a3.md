@@ -15,11 +15,11 @@ Benchmark (`reports/benchmark-0.3.0a3.json`, synthetic, tracemalloc inflates tim
 Skipped (20): real model weights, ONNX, pymodbus, reportlab, Mosquitto, torch — not available here. See `KNOWN_LIMITATIONS.md`.
 Not tested: GPU, torch/transformers paths, physical devices.
 
-## Final release run (2026-12-16) / التشغيل النهائي
+## Final release run (2026-12-17) / التشغيل النهائي
 | Environment | Result |
 |---|---|
-| Source tree, Python 3.13, light extras (ml, vision, documents, api, nlp...) | 179 passed, 22 skipped |
-| Built wheel + `[all]`, fresh Python 3.12 venv (141 packages, `pip check` clean) | 185 passed, 16 skipped |
-| Built wheel, core only, fresh Python 3.11 | 133 passed, 60 skipped |
-| Built wheel, core only, fresh Python 3.13 | 133 passed, 60 skipped |
-Skips are tests that need real model weights, Mosquitto, a network opt-in or optional packages absent from that environment; they were not run. New in this release: `tests/test_textkit.py` (21 tests: gold sentence cases, spelling, BM25/TF-IDF vs brute-force reference), `tests/test_imagekit.py` (9 tests, synthetic ground truth, Tesseract pipeline), tiny-random-model torch tests, dependency-drift tests. Guide: 77 snippets; 54 re-executed with 0.3.0a3 this release; 23 (model-weight/espeak/Mosquitto cases) keep their earlier recorded result files (library_version 0.3.0a1) because they cannot run here.
+| Source tree, Python 3.13, light extras | 194 passed, 22 skipped |
+| Built wheel + `[all]`, fresh Python 3.12 venv (`pip check` clean) | 200 passed, 16 skipped |
+| Built wheel, core only, fresh Python 3.11 | 143 passed, 65 skipped |
+| Built wheel, core only, fresh Python 3.13 | 143 passed, 65 skipped |
+Skips are tests needing real model weights, Mosquitto, a network opt-in or optional packages absent from that environment; they were not run. New since the previous run: `tests/test_advanced.py` (15 tests: AutoML value re-computed with plain scikit-learn, KS statistic equal to SciPy, graph retrieval reaching a chunk BM25 cannot, memory ordering with a fixed clock, code search with verified line numbers, folder Q&A in Arabic/English, CLI, publish-script refusal, catalogue freshness). Guide: 87 snippets; the 64 that can run here were re-executed with 0.3.0a3; 23 (model-weight/espeak/Mosquitto cases) keep earlier result files (library_version 0.3.0a1). `scripts/publish_pypi.py` dry run: build + `twine check` passed; nothing uploaded.

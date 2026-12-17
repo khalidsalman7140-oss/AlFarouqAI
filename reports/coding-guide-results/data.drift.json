@@ -1,0 +1,59 @@
+{
+  "task": "data.drift",
+  "data": {
+    "rows": [
+      {
+        "column": "x",
+        "null_rate_reference": 0.0,
+        "null_rate_current": 0.0,
+        "kind": "numeric",
+        "psi": 0.0,
+        "ks_statistic": 0.0,
+        "ks_p_value": 1.0,
+        "mean_reference": 4.5,
+        "mean_current": 4.5,
+        "status": "stable"
+      },
+      {
+        "column": "y",
+        "null_rate_reference": 0.0,
+        "null_rate_current": 0.0,
+        "kind": "numeric",
+        "psi": 0.0,
+        "ks_statistic": 0.0,
+        "ks_p_value": 1.0,
+        "mean_reference": 4.5,
+        "mean_current": 4.5,
+        "status": "stable"
+      },
+      {
+        "column": "target",
+        "null_rate_reference": 0.0,
+        "null_rate_current": 0.0,
+        "kind": "numeric",
+        "psi": 0.0,
+        "ks_statistic": 0.0,
+        "ks_p_value": 1.0,
+        "mean_reference": 0.5,
+        "mean_current": 0.5,
+        "status": "stable"
+      }
+    ],
+    "overall": "stable",
+    "reference_rows": 100,
+    "current_rows": 100
+  },
+  "backend": "stdlib.psi-ks",
+  "warnings": [
+    "PSI thresholds 0.1/0.25 are industry rules of thumb, not statistical tests. KS p-value uses the asymptotic approximation; small samples are unreliable. Drift of inputs does not prove the model got worse."
+  ],
+  "provenance": {
+    "reference_sha256": "556f100ca66c972744cb149b7e1c9f2583caded4abffa8fe625e0b411f579c58",
+    "current_sha256": "556f100ca66c972744cb149b7e1c9f2583caded4abffa8fe625e0b411f579c58",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000879,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

@@ -46,7 +46,7 @@
     "actual_model_inference": true,
     "input_sha256": "e658ed00cefa8fbc0381d1959f06d6b7392a5ee6f01234c3c56b8e945f6d2b2d",
     "library_version": "0.3.0a3",
-    "elapsed_seconds": 0.044182,
+    "elapsed_seconds": 0.049333,
     "network_policy": "explicit opt-in",
     "executed": true
   },
