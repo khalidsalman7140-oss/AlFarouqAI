@@ -28,3 +28,6 @@ __all__ += ['environment', 'model_plan']
 
 from .ml import load_model
 __all__ += ['load_model']
+
+from .advanced import ask
+__all__ += ['ask']

@@ -24,6 +24,10 @@ def main(argv=None):
         p.add_argument('--inputs', default='{}', help='JSON object with explicit input paths/parameters')
         if command == 'run':
             p.add_argument('--output', help='New JSON/CSV/MD/HTML/TXT report file')
+    p = sub.add_parser('ask', help='Answer a question from a folder of documents (cited, extractive, offline)')
+    p.add_argument('folder')
+    p.add_argument('question')
+    p.add_argument('-k', type=int, default=3, help='number of evidence sentences')
     p = sub.add_parser('serve', help='Start the authenticated text API (needs the api extra and ALFAROUQ_API_KEY)')
     p.add_argument('--host', default='127.0.0.1')
     p.add_argument('--port', type=int, default=8000)
@@ -49,6 +53,8 @@ def main(argv=None):
             app = create_app(client=client, rate_limit_per_minute=args.rate_limit)
             require('uvicorn', 'api').run(app, host=args.host, port=args.port, log_level='info')
             return 0
+        elif args.command == 'ask':
+            data = client.run('project.ask', folder=args.folder, question=args.question, k=args.k).to_dict()
         elif args.command == 'doctor':
             data = doctor()
         elif args.command == 'install-extra':

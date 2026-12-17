@@ -70,11 +70,12 @@ def document_read(*, document, config, **kwargs):
 
 class KnowledgeBase:
     """Bounded lexical TF-IDF/cosine search. Stored documents are data, not commands."""
-    def __init__(self, *, chunk_size=800, overlap=100, max_characters=5_000_000):
+    def __init__(self, *, chunk_size=800, overlap=100, max_characters=5_000_000, stem=False):
         if chunk_size < 40 or not 0 <= overlap < chunk_size:
             raise ValidationError('chunk_size >=40 and 0 <= overlap < chunk_size required')
         self.chunk_size, self.overlap = chunk_size, overlap
         self.max_characters = max_characters
+        self.stem = bool(stem)  # light Arabic/English stemming at index and query time (off by default: exact-word behaviour)
         self.chunks = []
         self._index = None
 
@@ -108,7 +109,7 @@ class KnowledgeBase:
         """Inverted index (term -> [(chunk, tf)]), document lengths and df; rebuilt lazily after add()."""
         postings, lengths = {}, []
         for i, chunk in enumerate(self.chunks):
-            counts = Counter(tokens(chunk['text'], fold=True))
+            counts = Counter(tokens(chunk['text'], fold=True, stem=self.stem))
             lengths.append(sum(counts.values()))
             for term, tf in counts.items():
                 postings.setdefault(term, []).append((i, tf))
@@ -130,7 +131,7 @@ class KnowledgeBase:
         index = getattr(self, '_index', None)
         if index is None or index['n'] != len(self.chunks):  # also guards direct edits of .chunks
             index = self._build_index()
-        query_counts = Counter(tokens(query, fold=True))
+        query_counts = Counter(tokens(query, fold=True, stem=self.stem))
         scores = {}
         if method == 'tfidf':
             n = index['n']
@@ -154,7 +155,7 @@ class KnowledgeBase:
         return Result('rag.search', {'query': query, 'method': label, 'rows': ranked[:k]}, backend, ['Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated.'])
 
     def save(self, path, *, overwrite=False):
-        return atomic_write(path, json.dumps({'format': 'alfarouq.lexical.v1', 'chunk_size': self.chunk_size, 'overlap': self.overlap, 'chunks': self.chunks}, ensure_ascii=False), overwrite=overwrite)
+        return atomic_write(path, json.dumps({'format': 'alfarouq.lexical.v1', 'stem': self.stem, 'chunk_size': self.chunk_size, 'overlap': self.overlap, 'chunks': self.chunks}, ensure_ascii=False), overwrite=overwrite)
 
     @classmethod
     def load(cls, path, *, config=None):
@@ -166,7 +167,7 @@ class KnowledgeBase:
             raise ValidationError('Knowledge base file is not valid JSON') from exc
         if not isinstance(data, dict) or data.get('format') != 'alfarouq.lexical.v1':
             raise ValidationError('Unsupported knowledge base format')
-        obj = cls(chunk_size=data['chunk_size'], overlap=data['overlap'])
+        obj = cls(chunk_size=data['chunk_size'], overlap=data['overlap'], stem=bool(data.get('stem', False)))
         chunks = data.get('chunks')
         if not isinstance(chunks, list) or len(chunks) > 100_000:
             raise ValidationError('Invalid chunks')

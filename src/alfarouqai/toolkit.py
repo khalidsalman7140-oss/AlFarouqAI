@@ -236,13 +236,13 @@ def data_correlate(*, data, config, columns=None, method='pearson'):
 
 # --------------------------------------------------------------------------- persistent offline knowledge base
 
-def _load_or_new(store, config):
+def _load_or_new(store, config, stem=False):
     from .documents import KnowledgeBase
     path = Path(store)
-    return KnowledgeBase.load(path, config=config) if path.exists() else KnowledgeBase()
+    return KnowledgeBase.load(path, config=config) if path.exists() else KnowledgeBase(stem=stem)
 
 
-def kb_index(*, store, config, document=None, text=None, source=None, replace=False, chunk_size=800, overlap=100):
+def kb_index(*, store, config, document=None, text=None, source=None, replace=False, chunk_size=800, overlap=100, stem=False):
     """Index a document (or raw text, e.g. OCR output) into a persistent lexical, Arabic-aware knowledge base file."""
     from .documents import document_read, KnowledgeBase
     if (document is None) == (text is None):
@@ -254,7 +254,9 @@ def kb_index(*, store, config, document=None, text=None, source=None, replace=Fa
     else:
         doc = document_read(document=document, config=config)
     KnowledgeBase(chunk_size=chunk_size, overlap=overlap)  # validates parameters before touching the store
-    kb = _load_or_new(store, config)
+    kb = _load_or_new(store, config, stem=stem)
+    if bool(stem) != kb.stem:
+        raise ValidationError(f'This store was created with stem={kb.stem}; one store cannot mix stemming modes')
     kb.chunk_size, kb.overlap = chunk_size, overlap
     source = source if text is not None else str(document)
     existing = [c for c in kb.chunks if c['source'] == source]

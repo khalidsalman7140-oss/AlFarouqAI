@@ -20,6 +20,8 @@ SWAPS = {'ا': 'أ', 'ي': 'ى', 'ه': 'ة', 'ة': 'ه', 'ى': 'ي', 'أ': 'ا'}
 
 def perturb(words, rng, mode):
     keep = [w for w in words if rng.random() < 0.5] or words[:3]
+    if mode == 'article':  # toggle the definite article on each word: a very common query/document mismatch
+        return ' '.join(w[2:] if w.startswith('ال') and len(w) > 4 else 'ال' + w for w in keep)
     out = []
     for w in keep:
         if mode in ('harakat', 'both'):
@@ -49,10 +51,12 @@ def main():
     t0 = time.perf_counter()
     kb = KnowledgeBase(chunk_size=5000, overlap=0)
     for i, d in enumerate(docs): kb.add(d, source=str(i))
+    kbs = KnowledgeBase(chunk_size=5000, overlap=0, stem=True)
+    for i, d in enumerate(docs): kbs.add(d, source=str(i))
     report['kb_build_seconds'] = round(time.perf_counter() - t0, 4)
     sk = {'sklearn_word_tfidf': TfidfVectorizer(), 'sklearn_char_wb_2-4': TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 4))}
     mats = {k: v.fit_transform(docs) for k, v in sk.items()}
-    for mode in ('plain', 'harakat', 'variants', 'both'):
+    for mode in ('plain', 'harakat', 'variants', 'both', 'article'):
         queries = [perturb(d.split(), rng, mode) for d in docs]
         truth = list(range(len(docs)))
         res = {}
@@ -60,6 +64,9 @@ def main():
             t = time.perf_counter()
             rk = [[int(x['source']) for x in kb.search(q, k=10, method=method).data['rows']] for q in queries]
             res['alfarouqai_' + method] = {**metrics(rk, truth), 'seconds': round(time.perf_counter() - t, 4)}
+        t = time.perf_counter()
+        rk = [[int(x['source']) for x in kbs.search(q, k=10, method='bm25').data['rows']] for q in queries]
+        res['alfarouqai_bm25_stem'] = {**metrics(rk, truth), 'seconds': round(time.perf_counter() - t, 4)}
         for name, vec in sk.items():
             t = time.perf_counter()
             qm = vec.transform(queries)

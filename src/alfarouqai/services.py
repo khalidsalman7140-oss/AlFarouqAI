@@ -72,6 +72,8 @@ def register_services(registry):
     register_textkit(registry)
     from .imagekit import register_imagekit
     register_imagekit(registry)
+    from .advanced import register_advanced
+    register_advanced(registry)
 
 
 def api_schema(*,config):

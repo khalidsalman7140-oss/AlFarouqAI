@@ -76,7 +76,17 @@ CASES={
  'image.enhance':"result = ai.run('image.enhance', image=PHOTO, output=OUT/'enhanced.png', operations=['autocontrast','denoise','sharpen'])",
  'image.transform':"result = ai.run('image.transform', image=PHOTO, output=OUT/'small.png', resize=[32,32], flip='horizontal')",
  'image.similarity':"result = ai.run('image.similarity', image=PHOTO, other=PHOTO)",
- 'image.skew':"result = ai.run('image.skew', image=PHOTO)",}
+ 'image.skew':"result = ai.run('image.skew', image=PHOTO)",
+ 'ml.automl':"result = ai.run('ml.automl', data=DATA/'numeric.csv', target='target', problem='classification', folds=3, time_budget_seconds=30)",
+ 'ml.explain':"result = ai.run('ml.explain', data=DATA/'numeric.csv', target='target', problem='classification', repeats=3)",
+ 'data.drift':"result = ai.run('data.drift', reference=DATA/'numeric.csv', current=DATA/'numeric.csv')",
+ 'kb.search_multi':"ai.run('kb.index', text='الإجازة السنوية ثلاثون يوما', source='hr', store=OUT/'a.json')\nai.run('kb.index', text='الإجازة المرضية بتقرير طبي', source='med', store=OUT/'b.json')\nresult = ai.run('kb.search_multi', query='الإجازة', stores=[OUT/'a.json', OUT/'b.json'], k=2)",
+ 'kb.graph':"ai.run('kb.index', text='ibn sina wrote the canon of medicine', source='c1', store=OUT/'g.json')\nai.run('kb.index', text='the canon of medicine was taught in europe', source='c2', store=OUT/'g.json')\nresult = ai.run('kb.graph', query='sina', store=OUT/'g.json', k=2)",
+ 'memory.add':"result = ai.run('memory.add', text='User prefers monthly reports as Excel', store=OUT/'mem.db', tags=['prefs'])",
+ 'memory.recall':"ai.run('memory.add', text='User prefers monthly reports as Excel', store=OUT/'mem.db', tags=['prefs'])\nresult = ai.run('memory.recall', query='monthly reports', store=OUT/'mem.db')",
+ 'memory.forget':"ai.run('memory.add', text='temporary note', store=OUT/'mem.db', tags=['tmp'])\nresult = ai.run('memory.forget', store=OUT/'mem.db', tag='tmp')",
+ 'code.search':"result = ai.run('code.search', path=ROOT/'src', query='sentence segmentation', k=3)",
+ 'project.ask':"result = ai.run('project.ask', folder=DATA, question='من مؤسس المشروع؟')",}
 UNVERIFIED={
  'image.objects':'الموصل القديم يتطلب نموذج Transformers محلياً متوافقاً؛ لم يختبر بأوزان فعلية في هذا الإصدار. البديل vision.detect مختبر ولا يحذف المسار القديم.',
  'image.generate':'مسار Stable Diffusion تجريبي غير مختبر بأوزان فعلية ضمن هذه الموارد. لا ندرج مثال توليد تحت وصف مختبر.',

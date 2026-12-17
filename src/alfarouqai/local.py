@@ -25,11 +25,38 @@ def fold_arabic(text):
     return strip_arabic_marks(text).translate(_ARABIC_FOLD)
 
 
-def tokens(text, *, fold=False):
+_AR_PREFIXES = ('وال', 'بال', 'كال', 'فال', 'لل', 'ال')
+_AR_SUFFIXES = ('ات', 'ون', 'ين', 'ان', 'ها', 'هم', 'ه')
+
+
+def light_stem(token):
+    """Very light, rule-based stemming for retrieval. Arabic (on folded text): drop one definite-article-type prefix and one
+    plural/pronoun suffix, keeping >= 3 letters. English: plural/-ing/-ed endings. Not a morphological analyser."""
+    if any('\u0600' <= ch <= '\u06ff' for ch in token):
+        for p in _AR_PREFIXES:
+            if token.startswith(p) and len(token) - len(p) >= 3:
+                token = token[len(p):]
+                break
+        for sfx in _AR_SUFFIXES:
+            if token.endswith(sfx) and len(token) - len(sfx) >= 3:
+                token = token[:-len(sfx)]
+                break
+        return token
+    if token.isascii() and token.isalpha() and len(token) > 4:
+        if token.endswith('ies'):
+            return token[:-3] + 'y'
+        for sfx in ('ing', 'ed', 'es', 's'):
+            if token.endswith(sfx) and not token.endswith('ss') and len(token) - len(sfx) >= 4:
+                return token[:-len(sfx)]
+    return token
+
+
+def tokens(text, *, fold=False, stem=False):
     text = strip_arabic_marks(text.casefold())
-    if fold:
+    if fold or stem:
         text = text.translate(_ARABIC_FOLD)
-    return re.findall(r'[^\W_]+', text, re.UNICODE)
+    found = re.findall(r'[^\W_]+', text, re.UNICODE)
+    return [light_stem(t) for t in found] if stem else found
 
 
 def text_analyze(*, text, config: Config, **kwargs):
