@@ -30,9 +30,9 @@
     "Motion regions only, not action understanding, person identification or persistent tracking. Camera movement can trigger detections."
   ],
   "provenance": {
-    "input_sha256": "a96a9da7f7ecc3c82e8790ac0a74a26113d13e4ae536dcce00db74f9e6bbd260",
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.016926,
+    "input_sha256": "5eaab27442d311c708c0d021a2ab074f27fc8c848dbd9edba2ede4f585a12959",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.005145,
     "network_policy": "explicit opt-in",
     "executed": true
   },

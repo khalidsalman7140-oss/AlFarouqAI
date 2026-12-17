@@ -1,0 +1,38 @@
+{
+  "task": "kb.search_multi",
+  "data": {
+    "query": "الإجازة",
+    "rerank": "mmr",
+    "rows": [
+      {
+        "id": 0,
+        "source": "hr",
+        "start": 0,
+        "end": 27,
+        "text": "الإجازة السنوية ثلاثون يوما",
+        "score": 0.016393,
+        "store": "/tmp/tmpq3yqc7lu/outputs/a.json"
+      },
+      {
+        "id": 0,
+        "source": "med",
+        "start": 0,
+        "end": 26,
+        "text": "الإجازة المرضية بتقرير طبي",
+        "score": 0.016393,
+        "store": "/tmp/tmpq3yqc7lu/outputs/b.json"
+      }
+    ]
+  },
+  "backend": "stdlib.rrf-mmr",
+  "warnings": [
+    "Lexical retrieval fused across stores (score = reciprocal-rank-fusion sum, comparable only within this call). MMR removes near-duplicates by word overlap; it is not a learned re-ranker."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000404,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

@@ -1,4 +1,4 @@
-# ابدأ هنا — AlFarouq AI 0.3.0a1
+# ابدأ هنا — AlFarouq AI 0.3.0a3
 افتح USER_GUIDE_AR.html على الهاتف أو USER_GUIDE_AR.md لبدء التثبيت والاستخدام.
 USER_GUIDE_EN.md النسخة الإنجليزية. ALFAROUQ_AI_COMPLETE_CODING_GUIDE.md مرجع الأكواد.
 ALFAROUQ_AI_OWNER_MASTER_GUIDE_AR.md خاص بالمالك ولا تنشره علناً.

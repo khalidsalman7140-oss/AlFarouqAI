@@ -45,3 +45,10 @@ python -m twine check dist/*
 تدار النسخ عبر pyproject.toml و__version__ وCHANGELOG. استخدم SemVer مع توضيح
 أن 0.x تجريبي. لا تقبل مساهمات من الغير دون شروط مكتوبة متوافقة مع اختيار
 المالك الحالي. لا يجوز وضع MIT فوق أعمال أصلية مع طلب منع إعادة استخدامها.
+
+
+## ملاحظات المطورين (0.3.0a3)
+- لإضافة خدمة: اكتب `handler(*, ..., config, **kw) -> Result` مع تحقق كامل ورفع `ValidationError` ودون بيانات مصطنعة، سجّلها في `register_toolkit`، أضف حالة إلى `examples/guide_catalog.py`، ثم نفّذ `python scripts/verify_coding_guide.py --case NAME` ثم `python scripts/build_complete_guide.py`.
+- الاختبارات: `pytest` كاملًا، أو `pytest -m 'not optional and not model and not system'` لملف النواة (CI). اختبارات الانحدار للعيوب المصلحة في `tests/test_v03a3.py` ويجب أن تفشل على السلوك القديم.
+- للتحقق في بيئة نظيفة: ابنِ wheel وثبّته في venv جديد وشغّل ملف النواة بالخيار `-o pythonpath=`.
+- للنصوص العربية استخدم `local.tokens(text, fold=...)` ولا تستخدم `\w+` الخام لأن التشكيل علامات مدمجة.

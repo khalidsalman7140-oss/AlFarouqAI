@@ -1,0 +1,16 @@
+{
+  "task": "memory.forget",
+  "data": {
+    "removed": 1,
+    "total": 0
+  },
+  "backend": "sqlite3",
+  "warnings": [],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000673,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

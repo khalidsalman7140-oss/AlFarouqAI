@@ -1,7 +1,7 @@
 {
   "task": "data.forecast",
   "data": {
-    "holdout_mae": 5.861162023460413,
+    "holdout_mae": 5.861162023460425,
     "rows": [
       {
         "step": 1,
@@ -22,8 +22,8 @@
     "Linear trend baseline, not seasonal forecasting. Input CSV row order is treated as time. Chronological 80/20 holdout."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.042045,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.03327,
     "network_policy": "explicit opt-in",
     "executed": true
   },

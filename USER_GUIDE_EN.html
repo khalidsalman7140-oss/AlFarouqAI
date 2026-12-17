@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USER_GUIDE_EN | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="docs/index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="alfarouq-ai-030a1-user-and-developer-guide">AlFarouq AI 0.3.0a1 — User and Developer Guide</h1>
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USER_GUIDE_EN | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="docs/index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="alfarouq-ai-030a3-user-and-developer-guide">AlFarouq AI 0.3.0a3 — User and Developer Guide</h1>
 <p>Copyright 2026 Khalid Salman, Yemen. AI Solutions Engineering.
 Contact: khalidsalman7140@gmail.com. Founder details are owner-supplied.</p>
 <h2 id="1-purpose-and-learning-path">1. Purpose and learning path</h2>
@@ -19,7 +19,7 @@ python -m pip install --upgrade pip
 python -m pip install .
 python -m alfarouqai --version
 </code></pre>
-<p>Alternatively install the included <code>dist/alfarouqai-0.3.0a1-py3-none-any.whl</code>.
+<p>Alternatively install the included <code>dist/alfarouqai-0.3.0a3-py3-none-any.whl</code>.
 The core has zero mandatory runtime dependencies. Add only what you need:
 <code>python -m pip install '.[nlp,ml]'</code> for Arabic text projects, <code>'.[local]'</code> for
 local text models, <code>'.[torchvision,vision]'</code> for pretrained vision, or <code>'.[vector]'</code>
@@ -715,4 +715,25 @@ Publication helpers are dry-run by default and need owner authentication/approva
 No public GitHub/PyPI/Hugging Face upload occurred here. Google Drive needs your own
 OAuth authorization; AI Drive is a different private storage service. No download
 script can waive platform subscription rules. The source release is small; pretrained
-weights are separately optional and never hidden in the archive.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>
+weights are separately optional and never hidden in the archive.</p>
+<h2 id="9-new-in-030a3-all-offline-all-tested">9. New in 0.3.0a3 (all offline, all tested)</h2>
+<pre><code class="language-python">from alfarouqai import Client, load_model
+ai = Client()
+# Evaluate any model's predictions (CSV with true and predicted columns)
+ai.run('eval.classification', data='preds.csv', true_column='actual', pred_column='predicted')  # accuracy, per-class P/R/F1, confusion matrix
+ai.run('eval.regression', data='preds.csv', true_column='actual', pred_column='predicted')      # MAE, MSE, RMSE, R2
+ai.run('ml.crossval', data='train.csv', target='label', problem='classification', folds=5)      # preprocessing fitted inside each fold
+# Language and statistics
+ai.run('text.language', text='السَّلَامُ عَلَيْكُمْ. Hello')   # script ratios, direction, diacritics
+ai.run('data.correlate', data='numbers.csv', method='spearman')
+# Persistent Arabic-aware knowledge base (no model download, no network)
+ai.run('kb.index', document='notes.txt', store='kb.json')              # replace=True re-indexes a changed file
+ai.run('kb.search', query='ابراهيم', store='kb.json', k=4)            # matches إبراهيم / diacritics / ta-marbuta
+# Model persistence (explicit consent; only load files you created)
+model = ai.text_train(data='reviews.csv', text_column='text', target='label')
+model.save('reviews.skops', consent=True); model = load_model('reviews.skops', consent=True)
+</code></pre>
+<p>Serve the safe text tasks: <code>ALFAROUQ_API_KEY=... alfarouq serve --port 8000</code> (loopback only unless <code>--allow-remote-bind</code>;
+no TLS — put a reverse proxy in front for any remote use). <code>GET /v1/capabilities</code>, <code>POST /v1/run</code>; default 120 requests/minute per address.
+Verify cached weights offline: <code>alfarouq models --verify smollm2-135m</code>.
+Logging: <code>logging.getLogger('alfarouqai').setLevel(logging.DEBUG)</code>.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

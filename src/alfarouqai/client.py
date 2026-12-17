@@ -2,7 +2,10 @@
 """Unified high-level API with explainable, conservative bilingual routing."""
 from __future__ import annotations
 from .core import Capability, Config, Registry, Result, ValidationError, UnsupportedTask, timed_result
+import logging
 from . import local, media, documents, providers, ml
+
+logger = logging.getLogger('alfarouqai')
 
 
 def default_registry():
@@ -49,8 +52,10 @@ class Client:
         try:
             result = timed_result(self.registry.get(task), inputs, self.config)
         except Exception as exc:
+            logger.debug('task=%s failed type=%s', task, type(exc).__name__)
             if enabled: print(f'[AlFarouq AI] error task={task} type={type(exc).__name__}', file=sys.stderr)
             raise
+        logger.debug('task=%s backend=%s seconds=%s', task, result.backend, result.provenance.get('elapsed_seconds'))
         if enabled: print(f'[AlFarouq AI] done task={task} backend={result.backend} seconds={result.provenance.get("elapsed_seconds")}', file=sys.stderr)
         return result
 

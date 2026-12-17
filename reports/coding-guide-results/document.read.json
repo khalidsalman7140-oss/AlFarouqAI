@@ -11,8 +11,8 @@
   ],
   "provenance": {
     "input_sha256": "5096ad5eb86a69e21ae380117d863c2734471d3bcfa065caa533594d441cf31f",
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000501,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000158,
     "network_policy": "explicit opt-in",
     "executed": true
   },

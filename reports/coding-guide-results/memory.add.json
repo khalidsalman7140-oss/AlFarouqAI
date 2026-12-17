@@ -1,0 +1,19 @@
+{
+  "task": "memory.add",
+  "data": {
+    "id": 1,
+    "deduplicated": false,
+    "total": 1
+  },
+  "backend": "sqlite3",
+  "warnings": [
+    "Identical text (after Arabic folding) refreshes the existing memory instead of duplicating it."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.00149,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

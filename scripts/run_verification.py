@@ -40,7 +40,7 @@ def main():
         if proc.returncode:raise SystemExit('Verification failed; inspect '+str(log))
     for k,v in totals.items():aggregate.set(k,str(v))
     ET.ElementTree(aggregate).write(ROOT/'reports/pytest-0.3.xml',encoding='utf-8',xml_declaration=True)
-    record={'version':'0.3.0a1','execution':'sequential isolated pytest workers; not a monolithic same-process run','installed_wheel':args.installed,'counts':totals,'workers':runs,'actual_model_tests_opted_in':True}
+    record={'version':'0.3.0a3','execution':'sequential isolated pytest workers; not a monolithic same-process run','installed_wheel':args.installed,'counts':totals,'workers':runs,'actual_model_tests_opted_in':True}
     (ROOT/'reports/verification-run-0.3.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
     print(json.dumps(record,indent=2))
 

@@ -1,0 +1,73 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST_REPORT_0.3.0a3 | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="../docs/index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="test-report-030a3-actually-executed-linux-python-313-cpu">Test report — 0.3.0a3 (actually executed, Linux, Python 3.13, CPU)</h1>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full suite, source tree, light extras (ml, vision, documents, nlp, api, persistence)</td>
+<td><strong>147 passed, 20 skipped, 0 failed</strong></td>
+</tr>
+<tr>
+<td>Core-only profile (<code>-m 'not optional and not model and not system'</code>), wheel installed in a clean venv, no extras</td>
+<td><strong>110 passed, 11 skipped, 0 failed</strong></td>
+</tr>
+<tr>
+<td>New regression/feature tests <code>tests/test_v03a3.py</code></td>
+<td>34 tests; 8 defect tests verified to fail on 0.3.0a1</td>
+</tr>
+<tr>
+<td><code>python -m build</code> + <code>twine check</code></td>
+<td>wheel and sdist PASSED</td>
+</tr>
+<tr>
+<td>Real <code>alfarouq serve</code> subprocess + HTTP round-trip</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>Network blocked at socket level, core services</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>New services executed as guide examples</td>
+<td>7/7 passed</td>
+</tr>
+</tbody>
+</table>
+<p>Benchmark (<code>reports/benchmark-0.3.0a3.json</code>, synthetic, tracemalloc inflates time): 100k-row CSV profile 4.0 s / 53 MiB; 100k-row correlation 3.4 s / 57 MiB; 100k-row classification metrics 1.1 s / 47 MiB; 940 KiB text analysis 0.5 s / 23 MiB.</p>
+<p>Skipped (20): real model weights, ONNX, pymodbus, reportlab, Mosquitto, torch — not available here. See <code>KNOWN_LIMITATIONS.md</code>.
+Not tested: GPU, torch/transformers paths, physical devices.</p>
+<h2 id="final-release-run-2026-12-17">Final release run (2026-12-17) / التشغيل النهائي</h2>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source tree, Python 3.13, light extras</td>
+<td>194 passed, 22 skipped</td>
+</tr>
+<tr>
+<td>Built wheel + <code>[all]</code>, fresh Python 3.12 venv (<code>pip check</code> clean)</td>
+<td>200 passed, 16 skipped</td>
+</tr>
+<tr>
+<td>Built wheel, core only, fresh Python 3.11</td>
+<td>143 passed, 65 skipped</td>
+</tr>
+<tr>
+<td>Built wheel, core only, fresh Python 3.13</td>
+<td>143 passed, 65 skipped</td>
+</tr>
+<tr>
+<td>Skips are tests needing real model weights, Mosquitto, a network opt-in or optional packages absent from that environment; they were not run. New since the previous run: <code>tests/test_advanced.py</code> (15 tests: AutoML value re-computed with plain scikit-learn, KS statistic equal to SciPy, graph retrieval reaching a chunk BM25 cannot, memory ordering with a fixed clock, code search with verified line numbers, folder Q&amp;A in Arabic/English, CLI, publish-script refusal, catalogue freshness). Guide: 87 snippets; the 64 that can run here were re-executed with 0.3.0a3; 23 (model-weight/espeak/Mosquitto cases) keep earlier result files (library_version 0.3.0a1). <code>scripts/publish_pypi.py</code> dry run: build + <code>twine check</code> passed; nothing uploaded.</td>
+<td></td>
+</tr>
+</tbody>
+</table></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

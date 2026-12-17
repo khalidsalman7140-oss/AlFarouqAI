@@ -50,8 +50,8 @@
     "Four-neighbor unit-cost grid exercise, not autonomous navigation or robot safety."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 8.3e-05,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 7.7e-05,
     "network_policy": "explicit opt-in",
     "executed": true
   },

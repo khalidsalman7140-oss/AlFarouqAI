@@ -1,4 +1,4 @@
-# AlFarouq AI 0.3.0a1 — User and Developer Guide
+# AlFarouq AI 0.3.0a3 — User and Developer Guide
 Copyright 2026 Khalid Salman, Yemen. AI Solutions Engineering.
 Contact: khalidsalman7140@gmail.com. Founder details are owner-supplied.
 
@@ -23,7 +23,7 @@ python -m pip install .
 python -m alfarouqai --version
 ```
 
-Alternatively install the included `dist/alfarouqai-0.3.0a1-py3-none-any.whl`.
+Alternatively install the included `dist/alfarouqai-0.3.0a3-py3-none-any.whl`.
 The core has zero mandatory runtime dependencies. Add only what you need:
 `python -m pip install '.[nlp,ml]'` for Arabic text projects, `'.[local]'` for
 local text models, `'.[torchvision,vision]'` for pretrained vision, or `'.[vector]'`
@@ -1119,3 +1119,27 @@ No public GitHub/PyPI/Hugging Face upload occurred here. Google Drive needs your
 OAuth authorization; AI Drive is a different private storage service. No download
 script can waive platform subscription rules. The source release is small; pretrained
 weights are separately optional and never hidden in the archive.
+
+
+## 9. New in 0.3.0a3 (all offline, all tested)
+```python
+from alfarouqai import Client, load_model
+ai = Client()
+# Evaluate any model's predictions (CSV with true and predicted columns)
+ai.run('eval.classification', data='preds.csv', true_column='actual', pred_column='predicted')  # accuracy, per-class P/R/F1, confusion matrix
+ai.run('eval.regression', data='preds.csv', true_column='actual', pred_column='predicted')      # MAE, MSE, RMSE, R2
+ai.run('ml.crossval', data='train.csv', target='label', problem='classification', folds=5)      # preprocessing fitted inside each fold
+# Language and statistics
+ai.run('text.language', text='السَّلَامُ عَلَيْكُمْ. Hello')   # script ratios, direction, diacritics
+ai.run('data.correlate', data='numbers.csv', method='spearman')
+# Persistent Arabic-aware knowledge base (no model download, no network)
+ai.run('kb.index', document='notes.txt', store='kb.json')              # replace=True re-indexes a changed file
+ai.run('kb.search', query='ابراهيم', store='kb.json', k=4)            # matches إبراهيم / diacritics / ta-marbuta
+# Model persistence (explicit consent; only load files you created)
+model = ai.text_train(data='reviews.csv', text_column='text', target='label')
+model.save('reviews.skops', consent=True); model = load_model('reviews.skops', consent=True)
+```
+Serve the safe text tasks: `ALFAROUQ_API_KEY=... alfarouq serve --port 8000` (loopback only unless `--allow-remote-bind`;
+no TLS — put a reverse proxy in front for any remote use). `GET /v1/capabilities`, `POST /v1/run`; default 120 requests/minute per address.
+Verify cached weights offline: `alfarouq models --verify smollm2-135m`.
+Logging: `logging.getLogger('alfarouqai').setLevel(logging.DEBUG)`.

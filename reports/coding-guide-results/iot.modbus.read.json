@@ -23,8 +23,8 @@
     "Raw 16-bit registers; scaling, signedness, byte order and engineering units are device-specific. Local server verification is not physical PLC validation."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.031397,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.02869,
     "network_policy": "explicit opt-in",
     "executed": true
   },

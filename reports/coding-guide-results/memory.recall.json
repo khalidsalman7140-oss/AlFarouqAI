@@ -1,0 +1,31 @@
+{
+  "task": "memory.recall",
+  "data": {
+    "query": "monthly reports",
+    "rows": [
+      {
+        "id": 1,
+        "text": "User prefers monthly reports as Excel",
+        "tags": [
+          "prefs"
+        ],
+        "importance": 1.0,
+        "age_days": 0.0,
+        "relevance": 1.0,
+        "recency": 1.0,
+        "score": 1.0
+      }
+    ]
+  },
+  "backend": "sqlite3+bm25",
+  "warnings": [
+    "score = BM25 relevance (normalised) x importance x 0.5^(age/half_life). Lexical, not semantic: paraphrases without shared words are not recalled."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000349,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

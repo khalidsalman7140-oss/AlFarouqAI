@@ -6,13 +6,29 @@
       "info": {
         "title": "AlFarouq AI",
         "description": "Authenticated local text services; not a clinical/financial decision system.",
-        "version": "0.3.0a1"
+        "version": "0.3.0a3"
       },
       "paths": {
         "/health": {
           "get": {
             "summary": "Health",
             "operationId": "health_health_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/v1/capabilities": {
+          "get": {
+            "summary": "Capabilities",
+            "operationId": "capabilities_v1_capabilities_get",
             "responses": {
               "200": {
                 "description": "Successful Response",
@@ -49,8 +65,8 @@
     "TestClient/schema validation is not public deployment, TLS, rate limiting or a production security audit."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.255371,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.144574,
     "network_policy": "explicit opt-in",
     "executed": true
   },

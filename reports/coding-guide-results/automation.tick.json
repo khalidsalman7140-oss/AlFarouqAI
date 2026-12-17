@@ -24,8 +24,8 @@
             "Extractive statistics only; not an LLM or sentiment model."
           ],
           "provenance": {
-            "library_version": "0.3.0a1",
-            "elapsed_seconds": 0.000465,
+            "library_version": "0.3.0a3",
+            "elapsed_seconds": 0.000378,
             "network_policy": "explicit opt-in",
             "executed": true
           },
@@ -39,8 +39,8 @@
     "At-most-once job claiming; a crash can leave running jobs unresolved. No daemon, recurrence or background execution is implied."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.001983,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.001894,
     "network_policy": "explicit opt-in",
     "executed": true
   },

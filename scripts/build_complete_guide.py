@@ -6,7 +6,7 @@ from examples.guide_catalog import CASES,COMMON,UNVERIFIED
 from alfarouqai import Client
 
 INTRO='''# ALFAROUQ AI COMPLETE CODING GUIDE
-## الدليل العملي الشامل — 0.3.0a1
+## الدليل العملي الشامل — 0.3.0a3
 تاريخ التحقق: 2026-11-19. الكود الحالي Apache-2.0؛ حقوق المؤلف لخالد سلمان من اليمن.
 
 ### ما المكتبة وما حدودها؟
@@ -19,12 +19,12 @@ reports/coding-guide-results. ثلاثة موصلات غير مختبرة مفص
 من المجلد المفكوك أنشئ بيئة: `python -m venv .venv` ثم فعلها بالطريقة المناسبة
 لنظامك: `.venv\\Scripts\\Activate.ps1` في PowerShell أو `source .venv/bin/activate`
 في Linux/macOS. ثبّت من المصدر `python -m pip install .` أو wheel المرفق في dist.
-لا تفترض أن الاسم العام على PyPI محجوز للمشروع قبل التحقق من النشر الفعلي.
+الإصدار 0.3.0a3 جاهز للنشر على PyPI لكنه لم يُنشر بعد؛ النشر يتطلب إذن المالك.
 
 النواة بلا اعتماديات تشغيل إلزامية. أضف فقط ما تحتاجه، مثل
 `python -m pip install '.[nlp,ml]'`. الإضافات الفعلية: ml، vision، documents،
 speech، semantic، objects، persistence، local، torchvision، deep، vector، iot،
-diffusion، nlp، api، onnx، tensorflow، industrial، gdrive، dev. المحركات الثقيلة
+diffusion، nlp، api، onnx، tensorflow، industrial، ocr، gdrive، dev، وall التي تجمع كل الإضافات التشغيلية (بلا dev) في أمر واحد: `python -m pip install 'alfarouqai[all]'`. المحركات الثقيلة
 اختيارية؛ قد تحتاج برامج نظام مستقلة مثل Tesseract وحزم eng/ara وespeak-ng وMosquitto.
 PyTorch CPU wheels تقلل تنزيل CUDA غير المطلوبة؛ اتبع إرشادات نظامك الرسمية.
 Python 3.10+ مستهدف، والتنفيذ المحلي هنا Python 3.12/Linux/CPU. لا تدّعي مصفوفة CI

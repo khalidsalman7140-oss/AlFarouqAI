@@ -33,7 +33,7 @@ def main():
         if any(part in {'.git','.venv','__pycache__','.pytest_cache','build'} for part in path.relative_to(ROOT).parts):continue
         files.append({'path':path.relative_to(ROOT).as_posix(),'bytes':path.stat().st_size,'sha256':sha(path)})
     (ROOT/'DELIVERY_MANIFEST.json').write_text(json.dumps({'algorithm':'sha256','scope':'every delivered file except this manifest itself','files':files},ensure_ascii=False,indent=2),encoding='utf-8')
-    archive=ROOT.parent/'AlFarouqAI-0.3.0a1.zip'
+    archive=ROOT.parent/'AlFarouqAI-Final.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for item in files:z.write(ROOT/item['path'],'AlFarouqAI/'+item['path'])
         z.write(ROOT/'DELIVERY_MANIFEST.json','AlFarouqAI/DELIVERY_MANIFEST.json')

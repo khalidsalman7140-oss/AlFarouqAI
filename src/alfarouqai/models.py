@@ -91,3 +91,19 @@ def prepare(name, *, config=None, consent=False):
     record={'model':name,'source':entry,'revision':revision,'files':files,'note':'Downloaded by explicit consent, not bundled. SHA256 records bytes, not a guarantee of model safety or legal clearance.'}
     marker.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     return root
+
+
+def verify(name):
+    """Re-hash every cached file against the manifest written at download time. No network access."""
+    if name not in CATALOG:raise ValidationError(f'Unknown model {name}; inspect models.inventory()')
+    root=cache_root()/name;marker=root/'alfarouq-model.json'
+    if not marker.is_file():return {'model':name,'cached':False,'ok':False,'problems':['not cached']}
+    try:record=json.loads(marker.read_text(encoding='utf-8'));files=record['files']
+    except (ValueError,KeyError,OSError) as exc:raise ValidationError('Model manifest is unreadable') from exc
+    problems=[]
+    for entry in files:
+        path=root/entry['name']
+        if not path.is_file():problems.append(f"missing: {entry['name']}");continue
+        if path.stat().st_size!=entry['bytes']:problems.append(f"size changed: {entry['name']}");continue
+        if _hash(path)!=entry['sha256']:problems.append(f"sha256 changed: {entry['name']}")
+    return {'model':name,'cached':True,'ok':not problems,'files_checked':len(files),'problems':problems,'revision':record.get('revision')}

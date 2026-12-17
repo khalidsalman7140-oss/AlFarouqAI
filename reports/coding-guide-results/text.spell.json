@@ -1,0 +1,62 @@
+{
+  "task": "text.spell",
+  "data": {
+    "corrected_text": "the library and hello world",
+    "corrections": [
+      {
+        "word": "libarry",
+        "start": 4,
+        "end": 11,
+        "suggestion": "library",
+        "distance": 1,
+        "candidates": [
+          {
+            "word": "library",
+            "distance": 1,
+            "frequency": 8
+          }
+        ]
+      },
+      {
+        "word": "helo",
+        "start": 16,
+        "end": 20,
+        "suggestion": "hello",
+        "distance": 1,
+        "candidates": [
+          {
+            "word": "hello",
+            "distance": 1,
+            "frequency": 10
+          }
+        ]
+      },
+      {
+        "word": "wrold",
+        "start": 21,
+        "end": 26,
+        "suggestion": "world",
+        "distance": 1,
+        "candidates": [
+          {
+            "word": "world",
+            "distance": 1,
+            "frequency": 9
+          }
+        ]
+      }
+    ],
+    "vocabulary_size": 5
+  },
+  "backend": "stdlib.symmetric-delete+osa",
+  "warnings": [
+    "Corrections are only as good as the supplied vocabulary, are context-free (real-word errors are not detected) and return folded (diacritic-free) vocabulary forms."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000305,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

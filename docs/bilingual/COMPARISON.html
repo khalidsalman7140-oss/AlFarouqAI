@@ -1,0 +1,137 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COMPARISON | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="../index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="honest-comparison-with-well-known-libraries">Honest comparison with well-known libraries / مقارنة صادقة مع المكتبات المعروفة</h1>
+<p><strong>EN.</strong> AlFarouqAI is a small, local-first façade with a few original algorithms; it is <strong>not</strong> a replacement for the frameworks below and makes no claim of being faster or more accurate than them. Statements marked <em>(measured)</em> come from tests/benchmarks in this repository; unmarked statements are general knowledge about those projects and may be out of date. Where AlFarouqAI wraps a library, quality is that library's, not ours.
+<strong>AR.</strong> AlFarouqAI واجهة محلية صغيرة مع بضع خوارزميات أصلية؛ هي <strong>ليست</strong> بديلاً عن الأطر أدناه ولا تدّعي أنها أسرع أو أدق منها. العبارات الموسومة <em>(مقاس)</em> مصدرها اختبارات/قياسات في هذا المستودع؛ وغير الموسومة معرفة عامة عن تلك المشاريع وقد تكون قديمة. حين تغلّف AlFarouqAI مكتبة فجودة النتيجة جودة تلك المكتبة.</p>
+<table>
+<thead>
+<tr>
+<th>Library / المكتبة</th>
+<th>What it is far stronger at / تتفوق بوضوح في</th>
+<th>What AlFarouqAI offers around it / ما تقدمه AlFarouqAI</th>
+<th>Status in AlFarouqAI / الحالة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyTorch</td>
+<td>Training, autograd, GPU, ecosystem</td>
+<td><code>deep.train</code>, <code>local.*</code>, torchvision services call it</td>
+<td>Wrapper; tested on CPU only (measured) / غلاف؛ CPU فقط</td>
+</tr>
+<tr>
+<td>TensorFlow</td>
+<td>Production training/serving, TF ecosystem</td>
+<td><code>tensorflow.predict</code> for a saved Keras model</td>
+<td>Partial: inference only / جزئي: استدلال فقط</td>
+</tr>
+<tr>
+<td>Hugging Face Transformers</td>
+<td>Thousands of models, pipelines, fine-tuning</td>
+<td><code>local.generate</code>, <code>nlp.classify</code>, <code>speech.*</code> adapters with offline-first model cache and SHA-256 verify</td>
+<td>Wrapper; real-weight inference <strong>not re-tested</strong> here (hosts blocked) / غلاف؛ لم يُعد اختبار الأوزان</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>Breadth/maturity of ML algorithms</td>
+<td><code>ml.*</code>, <code>eval.classification/regression</code>, <code>ml.crossval</code> (metrics cross-checked against sklearn in tests <em>(measured)</em>)</td>
+<td>Thin wrapper + checked metrics / غلاف رقيق</td>
+</tr>
+<tr>
+<td>spaCy</td>
+<td>Production NLP pipelines: tokenizer, POS, NER, parsing, 70+ languages</td>
+<td>Arabic-aware normalisation, sentences, chunking, spelling, lexical search with no model</td>
+<td><strong>No</strong> NER, POS, morphology, dependency parsing, sentiment, dialect models, translation or summarisation offline — <strong>not available</strong> / غير متوفر</td>
+</tr>
+<tr>
+<td>NLTK</td>
+<td>Corpora, classic algorithms, teaching</td>
+<td><code>nlp</code> extra exposes NLTK; own rule-based Arabic sentence splitter (7 gold cases)</td>
+<td>Partial / جزئي</td>
+</tr>
+<tr>
+<td>OpenCV</td>
+<td>Thousands of mature, optimised vision functions</td>
+<td><code>image.quality/enhance/transform/similarity/skew</code> (small classical subset, NumPy/Pillow, CLAHE via OpenCV)</td>
+<td>Partial subset / جزء صغير</td>
+</tr>
+<tr>
+<td>PaddleOCR</td>
+<td>Deep-learning OCR incl. layout and Arabic models</td>
+<td><code>vision.ocr</code> wraps Tesseract (<code>ara</code>/<code>eng</code>) + deskew + text pipeline</td>
+<td>Weaker engine; Arabic quality not benchmarked / محرك أضعف؛ لم تُقَس الجودة</td>
+</tr>
+<tr>
+<td>ONNX Runtime</td>
+<td>Fast cross-platform inference, many accelerators</td>
+<td><code>onnx.predict</code> for a user-supplied model</td>
+<td>Wrapper, minimal / غلاف أدنى</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>Orchestration, many integrations, agents</td>
+<td><code>AgentTeam</code> bounded DAG, <code>Scheduler</code>, consent-gated <code>Config</code>, OpenAI-compatible endpoint client</td>
+<td>Much smaller; stricter safety defaults / أصغر بكثير؛ افتراضيات أمان أشد</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>Data connectors, advanced RAG, vector stores</td>
+<td><code>KnowledgeBase</code> (BM25/TF-IDF, offline), <code>rag.*</code> with FAISS + SQLite</td>
+<td>Basic RAG; no connectors / RAG أساسي</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-alfarouqai-is-useful-alfarouqai">Where AlFarouqAI is useful / أين تفيد AlFarouqAI</h2>
+<ul>
+<li><strong>EN.</strong> (1) One consistent call (<code>Client.run(task, **inputs)</code>) returning <code>Result</code> with backend, warnings and provenance across ~80 tasks. (2) Offline-by-default with explicit consent flags and path/size limits. (3) Built-in Arabic folding in retrieval <em>(measured: recall@1 0.97 vs 0.16–0.27 for default scikit-learn vectorisers on diacritised/variant queries, small synthetic benchmark; the gap disappears with equivalent preprocessing)</em>. (4) Dependency-free core; one-command full install that resolves on Python 3.10–3.14 <em>(resolution measured; runtime on 3.11–3.13)</em>.</li>
+<li><strong>AR.</strong> (1) استدعاء موحد (<code>Client.run(task, **inputs)</code>) يعيد <code>Result</code> مع المحرك والتحذيرات والمصدر لنحو 80 مهمة. (2) العمل دون اتصال افتراضياً مع أعلام موافقة صريحة وحدود للمسارات والأحجام. (3) توحيد عربي مدمج في الاسترجاع <em>(مقاس: recall@1 ‏0.97 مقابل 0.16–0.27 لموجّهات scikit-learn الافتراضية على استعلامات مشكّلة/متغيرة الإملاء، قياس اصطناعي صغير؛ تختفي الفجوة مع معالجة مسبقة مكافئة)</em>. (4) نواة بلا اعتماديات وتثبيت شامل بأمر واحد يُحلّ على Python 3.10–3.14 <em>(الحل مقاس؛ والتشغيل على 3.11–3.13)</em>.</li>
+</ul>
+<h2 id="not-claimed">Not claimed / غير مُدَّعى</h2>
+<p><strong>EN.</strong> Speed or accuracy superiority over any library above; dialect support; advanced Arabic morphology/NER/sentiment; translation/summarisation without a model you supply; GPU support; medical/industrial validity.
+<strong>AR.</strong> التفوق في السرعة أو الدقة على أي مكتبة أعلاه؛ دعم اللهجات؛ الصرف والكيانات والمشاعر العربية المتقدمة؛ الترجمة/التلخيص دون نموذج تقدمه؛ دعم GPU؛ الصلاحية الطبية/الصناعية.</p>
+<h2 id="gaps-we-know-about-found-while-building-and-benchmarking">Gaps we know about (found while building and benchmarking) / فجوات نعرفها</h2>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Evidence</th>
+<th>Who does it better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole-word lexical retrieval: no character n-grams, no semantic search without weights</td>
+<td>article-toggle benchmark: AlFarouqAI 0.03 (0.97 with <code>stem=True</code>) vs scikit-learn char n-grams 0.99</td>
+<td>scikit-learn, Lucene/Elasticsearch, embedding models in LlamaIndex</td>
+</tr>
+<tr>
+<td>AutoML is a fixed list of 9 scikit-learn models, no feature engineering/ensembling/time-series</td>
+<td><code>ml.automl</code> source</td>
+<td>auto-sklearn, FLAML, AutoGluon</td>
+</tr>
+<tr>
+<td>Extractive answers only (<code>project.ask</code>), no generation unless you supply a local model</td>
+<td><code>project.ask</code> source</td>
+<td>LangChain/LlamaIndex with an LLM</td>
+</tr>
+<tr>
+<td>Graph retrieval is a word co-occurrence graph, not entities/relations</td>
+<td><code>kb.graph</code> source</td>
+<td>LlamaIndex property graph, Microsoft GraphRAG</td>
+</tr>
+<tr>
+<td>No streaming, distributed or federated execution, no experiment tracking/model registry (MLOps), no fine-tuning loop</td>
+<td>absent from the registry</td>
+<td>MLflow, Ray, Spark, Flower, PyTorch Lightning</td>
+</tr>
+<tr>
+<td>No NER/POS/morphology/sentiment/translation offline</td>
+<td>absent</td>
+<td>spaCy, Transformers, CAMeL Tools (Arabic)</td>
+</tr>
+<tr>
+<td>Real-weight inference (LLM, Whisper, embeddings, TorchVision) not re-verified in the 0.3.0a3 sandbox</td>
+<td>see <code>KNOWN_LIMITATIONS.md</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AR.</strong> الفجوات: استرجاع معجمي بالكلمات الكاملة دون n-gram حروف أو بحث دلالي بلا أوزان؛ AutoML قائمة ثابتة من 9 نماذج؛ إجابات استخراجية فقط؛ الرسم البياني لتلازم الكلمات لا كيانات؛ لا بث ولا حوسبة موزعة أو اتحادية ولا تتبع تجارب (MLOps) ولا حلقة Fine-Tuning؛ لا NER/POS/صرف/مشاعر/ترجمة دون اتصال؛ والاستدلال بأوزان حقيقية لم يُعد التحقق منه في بيئة هذا الإصدار. هذه ليست ادعاءات تفوق بل خارطة ما ينقص.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

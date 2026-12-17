@@ -1,0 +1,46 @@
+{
+  "task": "ml.crossval",
+  "data": {
+    "problem": "classification",
+    "target": "target",
+    "folds": 5,
+    "rows": 100,
+    "metrics": {
+      "accuracy": {
+        "mean": 1.0,
+        "std": 0.0,
+        "folds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "f1_weighted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "folds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "backend": "scikit-learn.cross_validate+RandomForest",
+  "warnings": [
+    "Random k-fold. Unsuitable for time-ordered, grouped or repeated-subject data; use a domain-aware split for those."
+  ],
+  "provenance": {
+    "input_sha256": "556f100ca66c972744cb149b7e1c9f2583caded4abffa8fe625e0b411f579c58",
+    "seed": 42,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 1.006023,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

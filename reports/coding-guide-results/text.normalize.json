@@ -1,0 +1,23 @@
+{
+  "task": "text.normalize",
+  "data": {
+    "text": "ابراهيم في المدرسة 123",
+    "changes": {
+      "diacritics_removed": 11,
+      "alef_unified": 1,
+      "digits": 3
+    },
+    "changed": true
+  },
+  "backend": "stdlib.unicode-normalisation",
+  "warnings": [
+    "Normalisation is lossy when alef/ya/ta-marbuta unification or diacritic removal is enabled; keep the original text. It does not restore missing diacritics."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000136,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

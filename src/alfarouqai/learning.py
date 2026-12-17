@@ -18,7 +18,8 @@ class NeuralModel:
     def predict(self,rows):
         torch=require('torch','deep');np=require('numpy','ml')
         if not rows or any(set(r)!=set(self.features) for r in rows):raise ValidationError('Prediction features must match training exactly')
-        X=np.array([[float(r[c]) for c in self.features] for r in rows],dtype='float32')
+        try:X=np.array([[float(r[c]) for c in self.features] for r in rows],dtype='float32')
+        except (TypeError,ValueError) as exc:raise ValidationError('Prediction inputs must be numeric') from exc
         if not np.isfinite(X).all():raise ValidationError('Prediction inputs must be finite')
         with torch.inference_mode():out=self.network(torch.tensor((X-self.mean)/self.scale))
         values=[self.labels[i] for i in out.argmax(1).tolist()] if self.problem=='classification' else out[:,0].tolist()
@@ -96,13 +97,14 @@ def recommend(*,data,user,user_column,item_column,rating_column,config,k=5):
     users=sorted(set(r[user_column] for r in rows));items=sorted(set(r[item_column] for r in rows))
     if str(user) not in users or len(users)*len(items)>2_000_000:raise ValidationError('Known user required and dense interaction matrix <=2M cells')
     matrix=np.zeros((len(users),len(items)),dtype=float);seen=set();sums={};counts={}
+    user_index={u:i for i,u in enumerate(users)};item_index={x:i for i,x in enumerate(items)}  # O(1) lookups; list.index was quadratic
     for r in rows:
         value=finite_number(r[rating_column])
         if value is None or value<0:raise ValidationError('Ratings must be finite and nonnegative')
-        idx=(users.index(r[user_column]),items.index(r[item_column]));sums[idx]=sums.get(idx,0)+value;counts[idx]=counts.get(idx,0)+1
-        if r[user_column]==str(user):seen.add(items.index(r[item_column]))
+        idx=(user_index[r[user_column]],item_index[r[item_column]]);sums[idx]=sums.get(idx,0)+value;counts[idx]=counts.get(idx,0)+1
+        if r[user_column]==str(user):seen.add(idx[1])
     for idx,value in sums.items():matrix[idx]=value/counts[idx]
-    norm=np.linalg.norm(matrix,axis=1);idx=users.index(str(user));similarity=(matrix@matrix[idx])/(norm*max(norm[idx],1e-12)+1e-12);similarity[idx]=0
+    norm=np.linalg.norm(matrix,axis=1);idx=user_index[str(user)];similarity=(matrix@matrix[idx])/(norm*max(norm[idx],1e-12)+1e-12);similarity[idx]=0
     score=(similarity@matrix)/(np.abs(similarity).sum()+1e-12)
     ranked=sorted([i for i in range(len(items)) if i not in seen],key=lambda i:-score[i])[:k]
     return Result('data.recommend',{'rows':[{'item':items[i],'score':float(score[i])} for i in ranked]},'numpy.user-cosine-collaborative-filtering',['Small-data collaborative baseline, no cold-start or fairness guarantees.'])

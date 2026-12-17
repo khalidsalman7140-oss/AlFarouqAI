@@ -71,6 +71,8 @@ def audio_info(*, audio, config, **kwargs):
     try:
         with wave.open(str(p), 'rb') as wav:
             rate, count = wav.getframerate(), wav.getnframes()
+            if rate <= 0:
+                raise ValidationError('WAV header has a non-positive sample rate')
             data = {'channels': wav.getnchannels(), 'sample_rate': rate, 'sample_width_bytes': wav.getsampwidth(), 'frames': count, 'duration_seconds': count/rate, 'compression': wav.getcomptype()}
     except (wave.Error, EOFError) as exc:
         raise ValidationError('audio.info accepts PCM WAV, not arbitrary audio codecs') from exc

@@ -27,8 +27,8 @@
     "Schema and row counts only; no row values disclosed, SQL repairs, writes or remote DB access. This is not a vulnerability audit."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000398,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000369,
     "network_policy": "explicit opt-in",
     "executed": true
   },

@@ -1,0 +1,21 @@
+{
+  "task": "image.similarity",
+  "data": {
+    "dhash_distance": 0,
+    "phash_distance": 0,
+    "similarity": 1.0,
+    "likely_same_image": true
+  },
+  "backend": "numpy.classical",
+  "warnings": [
+    "Perceptual hashes detect near-duplicates (resize, recompression, mild blur); they are not semantic similarity."
+  ],
+  "provenance": {
+    "input_sha256": "ff8c7c185bf665880113a33a707afd631cd6d0084e2f3d65b100d34cef74dd87",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.085737,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

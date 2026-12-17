@@ -20,8 +20,8 @@
     "Frequency estimates assume uniform sampling at the explicitly supplied Hz. Features alone do not diagnose bearing faults or predict remaining useful life."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.042146,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.041065,
     "network_policy": "explicit opt-in",
     "executed": true
   },

@@ -16,6 +16,8 @@ def make_fixtures(root):
     write('baseline.csv',['time','temperature'],[(i,21+i%3) for i in range(40)])
     write('production.csv',['total','good'],[(100,95),(200,190)])
     write('corpus.csv',['text','label'],[(f'خدمة ممتازة رائعة وسريعة تجربة رقم {i}','positive') for i in range(24)]+[(f'خدمة سيئة بطيئة ومزعجة تجربة رقم {i}','negative') for i in range(24)])
+    write('predictions.csv',['actual','predicted'],[('pos','pos'),('pos','pos'),('pos','neg'),('neg','neg'),('neg','pos'),('neg','neg'),('neutral','neutral')])
+    write('regression_predictions.csv',['actual','predicted'],[(10,11),(12,11.5),(15,14),(20,22),(25,24)])
     write('ratings.csv',['user','item','rating'],[('u1','a',5),('u1','b',4),('u2','a',5),('u2','b',4),('u2','c',5)])
     write('left.csv',['id','amount'],[('a','.30'),('b','2')]);write('right.csv',['id','amount'],[('a','.3'),('c','4')])
     write('appointments.csv',['department','waiting_minutes'],[('Lab',10),('Clinic',20),('Lab',12)])

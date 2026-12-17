@@ -1,0 +1,23 @@
+{
+  "task": "eval.regression",
+  "data": {
+    "rows_evaluated": 5,
+    "mae": 1.1,
+    "mse": 1.45,
+    "rmse": 1.2041594578792296,
+    "r2": 0.9514075067024128,
+    "max_error": 2.0
+  },
+  "backend": "stdlib.regression-metrics",
+  "warnings": [
+    "Metrics describe only the supplied predictions."
+  ],
+  "provenance": {
+    "input_sha256": "05613d4e84858a60c5f9097b63162b96497aa636055f9f4a7ebfca65a6f5856c",
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000283,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

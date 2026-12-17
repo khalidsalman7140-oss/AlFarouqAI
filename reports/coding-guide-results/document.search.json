@@ -2,10 +2,11 @@
   "task": "document.search",
   "data": {
     "query": "Python",
+    "method": "tfidf",
     "rows": [
       {
         "id": 0,
-        "source": "/tmp/tmp55yahpq5/data/note.txt",
+        "source": "/tmp/tmpgchhk5dm/data/note.txt",
         "start": 0,
         "end": 117,
         "text": "AlFarouq AI helps students use Python. Temperature sensors measure heat.\nخالد سلمان مؤسس المشروع. التاريخ 2026-11-16.",
@@ -15,11 +16,11 @@
   },
   "backend": "stdlib.lexical-tfidf-cosine",
   "warnings": [
-    "Lexical retrieval, not semantic embeddings. No generated answer was fabricated."
+    "Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.000705,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.000324,
     "network_policy": "explicit opt-in",
     "executed": true
   },

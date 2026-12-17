@@ -1,5 +1,5 @@
 <!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALFAROUQ_AI_COMPLETE_CODING_GUIDE | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="docs/index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="alfarouq-ai-complete-coding-guide">ALFAROUQ AI COMPLETE CODING GUIDE</h1>
-<h2 id="030a1">الدليل العملي الشامل — 0.3.0a1</h2>
+<h2 id="030a3">الدليل العملي الشامل — 0.3.0a3</h2>
 <p>تاريخ التحقق: 2026-11-19. الكود الحالي Apache-2.0؛ حقوق المؤلف لخالد سلمان من اليمن.</p>
 <h3 id="_1">ما المكتبة وما حدودها؟</h3>
 <p>بوابة Python محلية أولاً لأدوات AI وتحليل البيانات وخدمات عملية. تعيد نتائج
@@ -10,11 +10,11 @@ reports/coding-guide-results. ثلاثة موصلات غير مختبرة مفص
 <p>من المجلد المفكوك أنشئ بيئة: <code>python -m venv .venv</code> ثم فعلها بالطريقة المناسبة
 لنظامك: <code>.venv\Scripts\Activate.ps1</code> في PowerShell أو <code>source .venv/bin/activate</code>
 في Linux/macOS. ثبّت من المصدر <code>python -m pip install .</code> أو wheel المرفق في dist.
-لا تفترض أن الاسم العام على PyPI محجوز للمشروع قبل التحقق من النشر الفعلي.</p>
+الإصدار 0.3.0a3 جاهز للنشر على PyPI لكنه لم يُنشر بعد؛ النشر يتطلب إذن المالك.</p>
 <p>النواة بلا اعتماديات تشغيل إلزامية. أضف فقط ما تحتاجه، مثل
 <code>python -m pip install '.[nlp,ml]'</code>. الإضافات الفعلية: ml، vision، documents،
 speech، semantic، objects، persistence، local، torchvision، deep، vector، iot،
-diffusion، nlp، api، onnx، tensorflow، industrial، gdrive، dev. المحركات الثقيلة
+diffusion، nlp، api، onnx، tensorflow، industrial، ocr، gdrive، dev، وall التي تجمع كل الإضافات التشغيلية (بلا dev) في أمر واحد: <code>python -m pip install 'alfarouqai[all]'</code>. المحركات الثقيلة
 اختيارية؛ قد تحتاج برامج نظام مستقلة مثل Tesseract وحزم eng/ara وespeak-ng وMosquitto.
 PyTorch CPU wheels تقلل تنزيل CUDA غير المطلوبة؛ اتبع إرشادات نظامك الرسمية.
 Python 3.10+ مستهدف، والتنفيذ المحلي هنا Python 3.12/Linux/CPU. لا تدّعي مصفوفة CI
@@ -851,7 +851,7 @@ print(result.to_dict())
 <pre><code class="language-json">{
   &quot;backend&quot;: &quot;numpy.linear-trend&quot;,
   &quot;data&quot;: {
-    &quot;holdout_mae&quot;: 5.861162023460413,
+    &quot;holdout_mae&quot;: 5.861162023460425,
     &quot;rows&quot;: [
       {
         &quot;step&quot;: 1,
@@ -1117,8 +1117,8 @@ print(result.to_dict())
             &quot;Extractive statistics only; not an LLM or sentiment model.&quot;
           ],
           &quot;provenance&quot;: {
-            &quot;library_version&quot;: &quot;0.3.0a1&quot;,
-            &quot;elapsed_seconds&quot;: 0.000465,
+            &quot;library_version&quot;: &quot;0.3.0a3&quot;,
+            &quot;elapsed_seconds&quot;: 0.000378,
             &quot;network_policy&quot;: &quot;explicit opt-in&quot;,
             &quot;executed&quot;: true
           }
@@ -1634,7 +1634,7 @@ print(result.to_dict())
         &quot;height&quot;: 31
       }
     ],
-    &quot;mask_path&quot;: &quot;/tmp/tmpmz8qvmm3/outputs/difference.png&quot;
+    &quot;mask_path&quot;: &quot;/tmp/tmp86sthovo/outputs/difference.png&quot;
   },
   &quot;warnings&quot;: [
     &quot;Difference candidates, NOT a semantic defect diagnosis or validated factory acceptance rule. Lighting, pose and alignment changes can cause false alarms. Requires a representative known-good reference.&quot;
@@ -1719,13 +1719,29 @@ print(result.to_dict())
       &quot;info&quot;: {
         &quot;title&quot;: &quot;AlFarouq AI&quot;,
         &quot;description&quot;: &quot;Authenticated local text services; not a clinical/financial decision system.&quot;,
-        &quot;version&quot;: &quot;0.3.0a1&quot;
+        &quot;version&quot;: &quot;0.3.0a3&quot;
       },
       &quot;paths&quot;: {
         &quot;/health&quot;: {
           &quot;get&quot;: {
             &quot;summary&quot;: &quot;Health&quot;,
             &quot;operationId&quot;: &quot;health_health_get&quot;,
+            &quot;responses&quot;: {
+              &quot;200&quot;: {
+                &quot;description&quot;: &quot;Successful Response&quot;,
+                &quot;content&quot;: {
+                  &quot;application/json&quot;: {
+                    &quot;schema&quot;: {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        &quot;/v1/capabilities&quot;: {
+          &quot;get&quot;: {
+            &quot;summary&quot;: &quot;Capabilities&quot;,
+            &quot;operationId&quot;: &quot;capabilities_v1_capabilities_get&quot;,
             &quot;responses&quot;: {
               &quot;200&quot;: {
                 &quot;description&quot;: &quot;Successful Response&quot;,
@@ -1923,10 +1939,11 @@ print(result.to_dict())
   &quot;backend&quot;: &quot;stdlib.lexical-tfidf-cosine&quot;,
   &quot;data&quot;: {
     &quot;query&quot;: &quot;Python&quot;,
+    &quot;method&quot;: &quot;tfidf&quot;,
     &quot;rows&quot;: [
       {
         &quot;id&quot;: 0,
-        &quot;source&quot;: &quot;/tmp/tmp55yahpq5/data/note.txt&quot;,
+        &quot;source&quot;: &quot;/tmp/tmpgchhk5dm/data/note.txt&quot;,
         &quot;start&quot;: 0,
         &quot;end&quot;: 117,
         &quot;text&quot;: &quot;AlFarouq AI helps students use Python. Temperature sensors measure heat.\nخالد سلمان مؤسس المشروع. التاريخ 2026-11-16.&quot;
@@ -1934,7 +1951,7 @@ print(result.to_dict())
     ]
   },
   &quot;warnings&quot;: [
-    &quot;Lexical retrieval, not semantic embeddings. No generated answer was fabricated.&quot;
+    &quot;Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated.&quot;
   ]
 }
 </code></pre>
@@ -1982,6 +1999,800 @@ print(result.to_dict())
 }
 </code></pre>
 <p><strong>Terminal:</strong> <code>python examples/guide/ai_search.py</code> من جذر المشروع.</p>
+<h3 id="65-evalclassification">65. <code>eval.classification</code></h3>
+<p>Precision/recall/F1, accuracy and confusion matrix from a predictions CSV</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>data, true_column, pred_column</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('eval.classification', data=DATA/'predictions.csv', true_column='actual', pred_column='predicted')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.classification-metrics&quot;,
+  &quot;data&quot;: {
+    &quot;rows_evaluated&quot;: 7,
+    &quot;accuracy&quot;: 0.7142857142857143,
+    &quot;average&quot;: &quot;macro&quot;,
+    &quot;summary&quot;: {
+      &quot;precision&quot;: 0.7777777777777777,
+      &quot;recall&quot;: 0.7777777777777777,
+      &quot;f1&quot;: 0.7777777777777777
+    },
+    &quot;labels&quot;: [
+      &quot;neg&quot;,
+      &quot;neutral&quot;
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Metrics describe only the supplied predictions. They say nothing about data leakage, class balance in production, or fairness.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/eval_classification.py</code> من جذر المشروع.</p>
+<h3 id="66-evalregression">66. <code>eval.regression</code></h3>
+<p>MAE/MSE/RMSE/R2 from a numeric predictions CSV</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>data, true_column, pred_column</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('eval.regression', data=DATA/'regression_predictions.csv', true_column='actual', pred_column='predicted')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.regression-metrics&quot;,
+  &quot;data&quot;: {
+    &quot;rows_evaluated&quot;: 5,
+    &quot;mae&quot;: 1.1,
+    &quot;mse&quot;: 1.45,
+    &quot;rmse&quot;: 1.2041594578792296,
+    &quot;r2&quot;: 0.9514075067024128
+  },
+  &quot;warnings&quot;: [
+    &quot;Metrics describe only the supplied predictions.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/eval_regression.py</code> من جذر المشروع.</p>
+<h3 id="67-mlcrossval">67. <code>ml.crossval</code></h3>
+<p>Leakage-safe k-fold cross-validation for a RandomForest baseline</p>
+<p><strong>المتطلبات:</strong> <code>ml</code>. <strong>المدخلات:</strong> <code>data, target, problem</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('ml.crossval', data=DATA/'numeric.csv', target='target', problem='classification', folds=5)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;scikit-learn.cross_validate+RandomForest&quot;,
+  &quot;data&quot;: {
+    &quot;problem&quot;: &quot;classification&quot;,
+    &quot;target&quot;: &quot;target&quot;,
+    &quot;folds&quot;: 5,
+    &quot;rows&quot;: 100,
+    &quot;metrics&quot;: {
+      &quot;accuracy&quot;: {
+        &quot;mean&quot;: 1.0,
+        &quot;std&quot;: 0.0,
+        &quot;folds&quot;: [
+          1.0,
+          1.0
+        ]
+      },
+      &quot;f1_weighted&quot;: {
+        &quot;mean&quot;: 1.0,
+        &quot;std&quot;: 0.0,
+        &quot;folds&quot;: [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  &quot;warnings&quot;: [
+    &quot;Random k-fold. Unsuitable for time-ordered, grouped or repeated-subject data; use a domain-aware split for those.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/ml_crossval.py</code> من جذر المشروع.</p>
+<h3 id="68-textlanguage">68. <code>text.language</code></h3>
+<p>Unicode script profile (Arabic/Latin/mixed, direction, diacritics)</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('text.language', text='السَّلَامُ عَلَيْكُمْ. Hello world ٣٢١')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.unicode-scripts&quot;,
+  &quot;data&quot;: {
+    &quot;letters&quot;: 21,
+    &quot;script_ratios&quot;: {
+      &quot;arabic&quot;: 0.5238095238095238,
+      &quot;latin&quot;: 0.47619047619047616
+    },
+    &quot;dominant_script&quot;: &quot;arabic&quot;,
+    &quot;mixed&quot;: true,
+    &quot;direction&quot;: &quot;rtl&quot;
+  },
+  &quot;warnings&quot;: [
+    &quot;Script detection only. It cannot separate Arabic from Persian/Urdu or English from other Latin-script languages, and it does not detect dialect.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/text_language.py</code> من جذر المشروع.</p>
+<h3 id="69-datacorrelate">69. <code>data.correlate</code></h3>
+<p>Pearson/Spearman correlation matrix for numeric CSV columns</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>data</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('data.correlate', data=DATA/'numeric.csv', columns=['x','y','target'])
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.pearson&quot;,
+  &quot;data&quot;: {
+    &quot;method&quot;: &quot;pearson&quot;,
+    &quot;columns&quot;: [
+      &quot;x&quot;,
+      &quot;y&quot;
+    ],
+    &quot;matrix&quot;: [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;a&quot;: &quot;x&quot;,
+        &quot;b&quot;: &quot;target&quot;,
+        &quot;correlation&quot;: 0.8703882797784891
+      },
+      {
+        &quot;a&quot;: &quot;x&quot;,
+        &quot;b&quot;: &quot;y&quot;,
+        &quot;correlation&quot;: 0.0
+      }
+    ],
+    &quot;observations&quot;: 100
+  },
+  &quot;warnings&quot;: [
+    &quot;Correlation is not causation; constant columns yield null. Outliers strongly affect Pearson.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/data_correlate.py</code> من جذر المشروع.</p>
+<h3 id="70-kbindex">70. <code>kb.index</code></h3>
+<p>Index a document or raw text into a persistent offline Arabic-aware lexical knowledge base</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('kb.index', document=DATA/'note.txt', store=OUT/'kb.json')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.lexical-kb&quot;,
+  &quot;data&quot;: {
+    &quot;chunks_added&quot;: 1,
+    &quot;total_chunks&quot;: 1,
+    &quot;sources&quot;: [
+      &quot;/tmp/tmpq0piqx2x/data/note.txt&quot;
+    ],
+    &quot;store&quot;: &quot;/tmp/tmpq0piqx2x/outputs/kb.json&quot;
+  },
+  &quot;warnings&quot;: [
+    &quot;Lexical index: finds shared words (with Arabic diacritic/alef folding), not synonyms. Use rag.index for semantic embeddings.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/kb_index.py</code> من جذر المشروع.</p>
+<h3 id="71-kbsearch">71. <code>kb.search</code></h3>
+<p>Search a persistent offline lexical knowledge base (BM25 or TF-IDF) with source offsets</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('kb.index', document=DATA/'note.txt', store=OUT/'kb.json')
+result = ai.run('kb.search', query='مؤسس المشروع', store=OUT/'kb.json')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.lexical-bm25&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;مؤسس المشروع&quot;,
+    &quot;method&quot;: &quot;bm25&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;/tmp/tmpb_4g9ft1/data/note.txt&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 117,
+        &quot;text&quot;: &quot;AlFarouq AI helps students use Python. Temperature sensors measure heat.\nخالد سلمان مؤسس المشروع. التاريخ 2026-11-16.&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Lexical retrieval with light Arabic folding (diacritics, alef variants, ya/ta marbuta), not semantic embeddings. No generated answer was fabricated.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/kb_search.py</code> من جذر المشروع.</p>
+<h3 id="72-textnormalize">72. <code>text.normalize</code></h3>
+<p>Configurable Arabic/Latin normalisation (diacritics, tatweel, alef/ya/ta, digits, NFKC)</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('text.normalize', text='إِبْرَاهِيمُ فِي المَدْرَسَةِ ١٢٣', unify_alef=True, digits='latin')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.unicode-normalisation&quot;,
+  &quot;data&quot;: {
+    &quot;text&quot;: &quot;ابراهيم في المدرسة 123&quot;,
+    &quot;changes&quot;: {
+      &quot;diacritics_removed&quot;: 11,
+      &quot;alef_unified&quot;: 1,
+      &quot;digits&quot;: 3
+    },
+    &quot;changed&quot;: true
+  },
+  &quot;warnings&quot;: [
+    &quot;Normalisation is lossy when alef/ya/ta-marbuta unification or diacritic removal is enabled; keep the original text. It does not restore missing diacritics.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/text_normalize.py</code> من جذر المشروع.</p>
+<h3 id="73-textsentences">73. <code>text.sentences</code></h3>
+<p>Arabic/English sentence segmentation with offsets</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('text.sentences', text='ذهب أحمد إلى المدرسة. هل رأيت الكتاب؟ Dr. Smith paid 3.14 for it.')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.rule-based-segmenter&quot;,
+  &quot;data&quot;: {
+    &quot;count&quot;: 3,
+    &quot;rows&quot;: [
+      {
+        &quot;index&quot;: 0,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 21,
+        &quot;text&quot;: &quot;ذهب أحمد إلى المدرسة.&quot;
+      },
+      {
+        &quot;index&quot;: 1,
+        &quot;start&quot;: 22,
+        &quot;end&quot;: 37,
+        &quot;text&quot;: &quot;هل رأيت الكتاب؟&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Rule-based: abbreviation lists are short and English-centred; unusual abbreviations, poetry and unpunctuated text can be mis-split. Not a trained model.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/text_sentences.py</code> من جذر المشروع.</p>
+<h3 id="74-textchunk">74. <code>text.chunk</code></h3>
+<p>Sentence-aware chunking for RAG and long texts</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('text.chunk', text=' '.join('هذه الجملة رقم %d في النص.' % i for i in range(30)), max_chars=200, overlap_sentences=1)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.sentence-packer&quot;,
+  &quot;data&quot;: {
+    &quot;count&quot;: 5,
+    &quot;rows&quot;: [
+      {
+        &quot;index&quot;: 0,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 181,
+        &quot;sentences&quot;: 7,
+        &quot;text&quot;: &quot;هذه الجملة رقم 0 في النص. هذه الجملة رقم 1 في النص. هذه الجملة رقم 2 في النص. هذه الجملة رقم 3 في النص. هذه الجملة رقم 4 في النص. هذه الجملة رقم 5 في النص. هذه الجملة رقم 6 في النص …&quot;
+      },
+      {
+        &quot;index&quot;: 1,
+        &quot;start&quot;: 156,
+        &quot;end&quot;: 340,
+        &quot;sentences&quot;: 7,
+        &quot;text&quot;: &quot;هذه الجملة رقم 6 في النص. هذه الجملة رقم 7 في النص. هذه الجملة رقم 8 في النص. هذه الجملة رقم 9 في النص. هذه الجملة رقم 10 في النص. هذه الجملة رقم 11 في النص. هذه الجملة رقم 12 في ا …&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Chunk size is in characters, not tokens; check your embedding model limit.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/text_chunk.py</code> من جذر المشروع.</p>
+<h3 id="75-textspell">75. <code>text.spell</code></h3>
+<p>Vocabulary-based spelling correction with Arabic folding</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('text.spell', text='the libarry and helo wrold', vocabulary={'library':8,'hello':10,'world':9,'the':20,'and':20})
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.symmetric-delete+osa&quot;,
+  &quot;data&quot;: {
+    &quot;corrected_text&quot;: &quot;the library and hello world&quot;,
+    &quot;corrections&quot;: [
+      {
+        &quot;word&quot;: &quot;libarry&quot;,
+        &quot;start&quot;: 4,
+        &quot;end&quot;: 11,
+        &quot;suggestion&quot;: &quot;library&quot;,
+        &quot;distance&quot;: 1
+      },
+      {
+        &quot;word&quot;: &quot;helo&quot;,
+        &quot;start&quot;: 16,
+        &quot;end&quot;: 20,
+        &quot;suggestion&quot;: &quot;hello&quot;,
+        &quot;distance&quot;: 1
+      }
+    ],
+    &quot;vocabulary_size&quot;: 5
+  },
+  &quot;warnings&quot;: [
+    &quot;Corrections are only as good as the supplied vocabulary, are context-free (real-word errors are not detected) and return folded (diacritic-free) vocabulary forms.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/text_spell.py</code> من جذر المشروع.</p>
+<h3 id="76-imagequality">76. <code>image.quality</code></h3>
+<p>Sharpness/brightness/contrast/noise/exposure metrics (classical, offline)</p>
+<p><strong>المتطلبات:</strong> <code>vision</code>. <strong>المدخلات:</strong> <code>image</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('image.quality', image=PHOTO)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;numpy.classical&quot;,
+  &quot;data&quot;: {
+    &quot;width&quot;: 720,
+    &quot;height&quot;: 1600,
+    &quot;sharpness_laplacian_var&quot;: 144.6,
+    &quot;brightness_mean&quot;: 58.961,
+    &quot;contrast_std&quot;: 77.663
+  },
+  &quot;warnings&quot;: [
+    &quot;Metrics are relative: sharpness and noise depend on content and resolution; compare images of the same scene/size.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/image_quality.py</code> من جذر المشروع.</p>
+<h3 id="77-imageenhance">77. <code>image.enhance</code></h3>
+<p>Ordered enhancement operations written to a new PNG</p>
+<p><strong>المتطلبات:</strong> <code>vision</code>. <strong>المدخلات:</strong> <code>image, output, operations</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('image.enhance', image=PHOTO, output=OUT/'enhanced.png', operations=['autocontrast','denoise','sharpen'])
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;pillow+numpy&quot;,
+  &quot;data&quot;: {
+    &quot;output&quot;: &quot;/tmp/tmpu3xma0ou/outputs/enhanced.png&quot;,
+    &quot;operations&quot;: [
+      &quot;autocontrast&quot;,
+      &quot;denoise&quot;
+    ],
+    &quot;width&quot;: 720,
+    &quot;height&quot;: 1600
+  },
+  &quot;warnings&quot;: [
+    &quot;Enhancement changes pixels; the original file is untouched. It may help OCR but is not guaranteed to.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/image_enhance.py</code> من جذر المشروع.</p>
+<h3 id="78-imagetransform">78. <code>image.transform</code></h3>
+<p>Resize/rotate/crop/flip to a new PNG</p>
+<p><strong>المتطلبات:</strong> <code>vision</code>. <strong>المدخلات:</strong> <code>image, output</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('image.transform', image=PHOTO, output=OUT/'small.png', resize=[32,32], flip='horizontal')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;pillow&quot;,
+  &quot;data&quot;: {
+    &quot;output&quot;: &quot;/tmp/tmpax291_5g/outputs/small.png&quot;,
+    &quot;width&quot;: 32,
+    &quot;height&quot;: 32
+  },
+  &quot;warnings&quot;: []
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/image_transform.py</code> من جذر المشروع.</p>
+<h3 id="79-imagesimilarity">79. <code>image.similarity</code></h3>
+<p>Perceptual-hash near-duplicate detection</p>
+<p><strong>المتطلبات:</strong> <code>vision</code>. <strong>المدخلات:</strong> <code>image, other</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('image.similarity', image=PHOTO, other=PHOTO)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;numpy.classical&quot;,
+  &quot;data&quot;: {
+    &quot;dhash_distance&quot;: 0,
+    &quot;phash_distance&quot;: 0,
+    &quot;similarity&quot;: 1.0,
+    &quot;likely_same_image&quot;: true
+  },
+  &quot;warnings&quot;: [
+    &quot;Perceptual hashes detect near-duplicates (resize, recompression, mild blur); they are not semantic similarity.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/image_similarity.py</code> من جذر المشروع.</p>
+<h3 id="80-imageskew">80. <code>image.skew</code></h3>
+<p>Document skew estimation and optional deskew</p>
+<p><strong>المتطلبات:</strong> <code>vision</code>. <strong>المدخلات:</strong> <code>image</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('image.skew', image=PHOTO)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;numpy.projection-profile&quot;,
+  &quot;data&quot;: {
+    &quot;skew_degrees&quot;: -0.0,
+    &quot;searched&quot;: [
+      -15.0,
+      15.0
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Works for mostly-horizontal text lines within the search range; skew_degrees is the counter-clockwise tilt of the text lines (negative = clockwise); the deskew output rotates by the opposite amount.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/image_skew.py</code> من جذر المشروع.</p>
+<h3 id="81-mlautoml">81. <code>ml.automl</code></h3>
+<p>Cross-validated model selection with leaderboard and optional prediction</p>
+<p><strong>المتطلبات:</strong> <code>ml</code>. <strong>المدخلات:</strong> <code>data, target, problem</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('ml.automl', data=DATA/'numeric.csv', target='target', problem='classification', folds=3, time_budget_seconds=30)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;scikit-learn.cv&quot;,
+  &quot;data&quot;: {
+    &quot;problem&quot;: &quot;classification&quot;,
+    &quot;metric&quot;: &quot;f1_macro&quot;,
+    &quot;folds&quot;: 3,
+    &quot;rows&quot;: 100,
+    &quot;leaderboard&quot;: [
+      {
+        &quot;model&quot;: &quot;decision_tree_d5&quot;,
+        &quot;seconds&quot;: 0.027,
+        &quot;f1_macro&quot;: 1.0,
+        &quot;f1_macro_std&quot;: 0.0,
+        &quot;accuracy&quot;: 1.0
+      },
+      {
+        &quot;model&quot;: &quot;random_forest_100&quot;,
+        &quot;seconds&quot;: 0.232,
+        &quot;f1_macro&quot;: 1.0,
+        &quot;f1_macro_std&quot;: 0.0,
+        &quot;accuracy&quot;: 1.0
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Scores are cross-validated estimates on YOUR data, not guarantees. The search space is a small fixed set of scikit-learn models; no feature engineering, no deep learning.&quot;,
+    &quot;No model is saved; refit with ml.train and save with consent if you need persistence.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/ml_automl.py</code> من جذر المشروع.</p>
+<h3 id="82-mlexplain">82. <code>ml.explain</code></h3>
+<p>Permutation feature importance on a held-out split</p>
+<p><strong>المتطلبات:</strong> <code>ml</code>. <strong>المدخلات:</strong> <code>data, target, problem</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('ml.explain', data=DATA/'numeric.csv', target='target', problem='classification', repeats=3)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;scikit-learn.permutation&quot;,
+  &quot;data&quot;: {
+    &quot;scoring&quot;: &quot;f1_macro&quot;,
+    &quot;holdout_score&quot;: 1.0,
+    &quot;rows&quot;: [
+      {
+        &quot;feature&quot;: &quot;x&quot;,
+        &quot;importance_mean&quot;: 0.42222,
+        &quot;importance_std&quot;: 0.08315
+      },
+      {
+        &quot;feature&quot;: &quot;y&quot;,
+        &quot;importance_mean&quot;: 0.0,
+        &quot;importance_std&quot;: 0.0
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Importance = score drop when a column is shuffled, on a held-out split of a random forest. Correlated columns share importance; it explains the model, not causality.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/ml_explain.py</code> من جذر المشروع.</p>
+<h3 id="83-datadrift">83. <code>data.drift</code></h3>
+<p>PSI and KS drift report between a reference and a current CSV</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>reference, current</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('data.drift', reference=DATA/'numeric.csv', current=DATA/'numeric.csv')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.psi-ks&quot;,
+  &quot;data&quot;: {
+    &quot;rows&quot;: [
+      {
+        &quot;column&quot;: &quot;x&quot;,
+        &quot;null_rate_reference&quot;: 0.0,
+        &quot;null_rate_current&quot;: 0.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;psi&quot;: 0.0
+      },
+      {
+        &quot;column&quot;: &quot;y&quot;,
+        &quot;null_rate_reference&quot;: 0.0,
+        &quot;null_rate_current&quot;: 0.0,
+        &quot;kind&quot;: &quot;numeric&quot;,
+        &quot;psi&quot;: 0.0
+      }
+    ],
+    &quot;overall&quot;: &quot;stable&quot;,
+    &quot;reference_rows&quot;: 100,
+    &quot;current_rows&quot;: 100
+  },
+  &quot;warnings&quot;: [
+    &quot;PSI thresholds 0.1/0.25 are industry rules of thumb, not statistical tests. KS p-value uses the asymptotic approximation; small samples are unreliable. Drift of inputs does not prove the model got worse.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/data_drift.py</code> من جذر المشروع.</p>
+<h3 id="84-kbsearch_multi">84. <code>kb.search_multi</code></h3>
+<p>Multi-knowledge-base retrieval with rank fusion and MMR diversification</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, stores</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('kb.index', text='الإجازة السنوية ثلاثون يوما', source='hr', store=OUT/'a.json')
+ai.run('kb.index', text='الإجازة المرضية بتقرير طبي', source='med', store=OUT/'b.json')
+result = ai.run('kb.search_multi', query='الإجازة', stores=[OUT/'a.json', OUT/'b.json'], k=2)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.rrf-mmr&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;الإجازة&quot;,
+    &quot;rerank&quot;: &quot;mmr&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;hr&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 27,
+        &quot;text&quot;: &quot;الإجازة السنوية ثلاثون يوما&quot;
+      },
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;med&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 26,
+        &quot;text&quot;: &quot;الإجازة المرضية بتقرير طبي&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Lexical retrieval fused across stores (score = reciprocal-rank-fusion sum, comparable only within this call). MMR removes near-duplicates by word overlap; it is not a learned re-ranker.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/kb_search_multi.py</code> من جذر المشروع.</p>
+<h3 id="85-kbgraph">85. <code>kb.graph</code></h3>
+<p>Graph retrieval over a term co-occurrence graph (personalised PageRank)</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('kb.index', text='ibn sina wrote the canon of medicine', source='c1', store=OUT/'g.json')
+ai.run('kb.index', text='the canon of medicine was taught in europe', source='c2', store=OUT/'g.json')
+result = ai.run('kb.graph', query='sina', store=OUT/'g.json', k=2)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.graph-pagerank&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;sina&quot;,
+    &quot;seed_terms&quot;: [
+      &quot;sina&quot;
+    ],
+    &quot;related_terms&quot;: [
+      {
+        &quot;term&quot;: &quot;canon&quot;,
+        &quot;weight&quot;: 0.125161
+      },
+      {
+        &quot;term&quot;: &quot;medicine&quot;,
+        &quot;weight&quot;: 0.125161
+      }
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 0,
+        &quot;source&quot;: &quot;c1&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 36,
+        &quot;text&quot;: &quot;ibn sina wrote the canon of medicine&quot;
+      },
+      {
+        &quot;id&quot;: 1,
+        &quot;source&quot;: &quot;c2&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 42,
+        &quot;text&quot;: &quot;the canon of medicine was taught in europe&quot;
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;Graph of word co-occurrence inside chunks (not extracted entities or typed relations). It surfaces chunks linked to the query through shared context words, including ones without the query word.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/kb_graph.py</code> من جذر المشروع.</p>
+<h3 id="86-memoryadd">86. <code>memory.add</code></h3>
+<p>Store a durable agent memory with tags and importance</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>text, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('memory.add', text='User prefers monthly reports as Excel', store=OUT/'mem.db', tags=['prefs'])
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;sqlite3&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: 1,
+    &quot;deduplicated&quot;: false,
+    &quot;total&quot;: 1
+  },
+  &quot;warnings&quot;: [
+    &quot;Identical text (after Arabic folding) refreshes the existing memory instead of duplicating it.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/memory_add.py</code> من جذر المشروع.</p>
+<h3 id="87-memoryrecall">87. <code>memory.recall</code></h3>
+<p>Recall memories by relevance, importance and recency</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>query, store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('memory.add', text='User prefers monthly reports as Excel', store=OUT/'mem.db', tags=['prefs'])
+result = ai.run('memory.recall', query='monthly reports', store=OUT/'mem.db')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;sqlite3+bm25&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;monthly reports&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;text&quot;: &quot;User prefers monthly reports as Excel&quot;,
+        &quot;tags&quot;: [
+          &quot;prefs&quot;
+        ],
+        &quot;importance&quot;: 1.0,
+        &quot;age_days&quot;: 0.0
+      }
+    ]
+  },
+  &quot;warnings&quot;: [
+    &quot;score = BM25 relevance (normalised) x importance x 0.5^(age/half_life). Lexical, not semantic: paraphrases without shared words are not recalled.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/memory_recall.py</code> من جذر المشروع.</p>
+<h3 id="88-memoryforget">88. <code>memory.forget</code></h3>
+<p>Delete memories by id or tag</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>store</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">ai.run('memory.add', text='temporary note', store=OUT/'mem.db', tags=['tmp'])
+result = ai.run('memory.forget', store=OUT/'mem.db', tag='tmp')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;sqlite3&quot;,
+  &quot;data&quot;: {
+    &quot;removed&quot;: 1,
+    &quot;total&quot;: 0
+  },
+  &quot;warnings&quot;: []
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/memory_forget.py</code> من جذر المشروع.</p>
+<h3 id="89-codesearch">89. <code>code.search</code></h3>
+<p>Search functions/classes of a Python repository by meaning-bearing names and docstrings</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>path, query</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('code.search', path=ROOT/'src', query='sentence segmentation', k=3)
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;ast+bm25&quot;,
+  &quot;data&quot;: {
+    &quot;query&quot;: &quot;sentence segmentation&quot;,
+    &quot;files&quot;: 37,
+    &quot;symbols&quot;: 298,
+    &quot;rows&quot;: [
+      {
+        &quot;file&quot;: &quot;alfarouqai/textkit.py&quot;,
+        &quot;line&quot;: 83,
+        &quot;kind&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;_sentence_spans&quot;,
+        &quot;signature&quot;: &quot;(text)&quot;
+      },
+      {
+        &quot;file&quot;: &quot;alfarouqai/vision.py&quot;,
+        &quot;line&quot;: 59,
+        &quot;kind&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;segment&quot;,
+        &quot;signature&quot;: &quot;(image, config, output)&quot;
+      }
+    ],
+    &quot;unparsable&quot;: []
+  },
+  &quot;warnings&quot;: [
+    &quot;Python only. Ranks names, module names and docstrings lexically (camelCase/snake_case split); it does not read function bodies or understand behaviour.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/code_search.py</code> من جذر المشروع.</p>
+<h3 id="90-projectask">90. <code>project.ask</code></h3>
+<p>Index a folder of documents and answer a question with cited sentences</p>
+<p><strong>المتطلبات:</strong> <code>core/system</code>. <strong>المدخلات:</strong> <code>folder, question</code>.</p>
+<p><strong>نص نُفّذ بنجاح</strong> بعد التهيئة المشتركة:</p>
+<pre><code class="language-python">result = ai.run('project.ask', folder=DATA, question='من مؤسس المشروع؟')
+print(result.to_dict())
+</code></pre>
+<p><strong>مقتطف ناتج فعلي للعينة، لا وعد بتطابق النص أو المسارات:</strong></p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;stdlib.bm25-extractive&quot;,
+  &quot;data&quot;: {
+    &quot;question&quot;: &quot;من مؤسس المشروع؟&quot;,
+    &quot;answer&quot;: &quot;خالد سلمان مؤسس المشروع.&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;sentence&quot;: &quot;خالد سلمان مؤسس المشروع.&quot;,
+        &quot;source&quot;: &quot;note.txt&quot;,
+        &quot;coverage&quot;: 1.0
+      }
+    ],
+    &quot;documents_indexed&quot;: 15,
+    &quot;chunks&quot;: 20
+  },
+  &quot;warnings&quot;: [
+    &quot;Extractive: returns sentences copied from your documents, ranked by query-word coverage; it does not reason or synthesise. answer is None when no sentence shares a query word. PDF/DOCX/XLSX need the documents extra.&quot;
+  ]
+}
+</code></pre>
+<p><strong>Terminal:</strong> <code>python examples/guide/project_ask.py</code> من جذر المشروع.</p>
 <h2 id="_7">النتائج والتصدير والأخطاء</h2>
 <p>Result.to_dict يعرض البيانات والمحرك والتحذيرات. export يدعم JSON/CSV/MD/HTML/TXT؛
 هذه الصيغ اختبرت. CSV يصدّر rows إن وجدت وإلا مفاتيح/قيماً؛ HTML يهرب النصوص.

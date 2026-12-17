@@ -39,4 +39,11 @@ python -m twine check dist/*
 لا تفترض أن حق استخدام اسم PyPI أو علامة تجارية قد تم التحقق منه.</p>
 <p>تدار النسخ عبر pyproject.toml و__version__ وCHANGELOG. استخدم SemVer مع توضيح
 أن 0.x تجريبي. لا تقبل مساهمات من الغير دون شروط مكتوبة متوافقة مع اختيار
-المالك الحالي. لا يجوز وضع MIT فوق أعمال أصلية مع طلب منع إعادة استخدامها.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>
+المالك الحالي. لا يجوز وضع MIT فوق أعمال أصلية مع طلب منع إعادة استخدامها.</p>
+<h2 id="030a3">ملاحظات المطورين (0.3.0a3)</h2>
+<ul>
+<li>لإضافة خدمة: اكتب <code>handler(*, ..., config, **kw) -&gt; Result</code> مع تحقق كامل ورفع <code>ValidationError</code> ودون بيانات مصطنعة، سجّلها في <code>register_toolkit</code>، أضف حالة إلى <code>examples/guide_catalog.py</code>، ثم نفّذ <code>python scripts/verify_coding_guide.py --case NAME</code> ثم <code>python scripts/build_complete_guide.py</code>.</li>
+<li>الاختبارات: <code>pytest</code> كاملًا، أو <code>pytest -m 'not optional and not model and not system'</code> لملف النواة (CI). اختبارات الانحدار للعيوب المصلحة في <code>tests/test_v03a3.py</code> ويجب أن تفشل على السلوك القديم.</li>
+<li>للتحقق في بيئة نظيفة: ابنِ wheel وثبّته في venv جديد وشغّل ملف النواة بالخيار <code>-o pythonpath=</code>.</li>
+<li>للنصوص العربية استخدم <code>local.tokens(text, fold=...)</code> ولا تستخدم <code>\w+</code> الخام لأن التشكيل علامات مدمجة.</li>
+</ul></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADVANCED_SERVICES | AlFarouq AI</title><style>body{font:17px/1.85 system-ui,sans-serif;max-width:1080px;margin:0 auto;padding:32px;background:#fafcff;color:#16243b}a{color:#075f94}pre,code{direction:ltr;text-align:left;font-family:monospace}pre{overflow:auto;padding:22px;border-radius:12px;background:#0d2235;color:#e0f4ff}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#e2eef5}h1,h2{color:#073d57}img{max-width:100%}nav,footer{padding:16px 0;border-bottom:1px solid #cbd5e1}footer{font-size:13px;color:#475569}blockquote{border-inline-start:4px solid #079499;padding-inline-start:1em} @media print{body{font-size:12px}pre{white-space:pre-wrap}}</style><nav><a href="../index.html">AlFarouq AI — Documentation / التوثيق</a></nav><main><h1 id="advanced-services-030a3">Advanced services (0.3.0a3) / الخدمات المتقدمة</h1>
+<p>All are offline, CPU-only, deterministic and covered by <code>tests/test_advanced.py</code> (real data: scikit-learn's bundled iris/diabetes, this repository's own source, Arabic and English documents). None generates text with a model: answers are extracted from your data and cite their sources.
+جميعها تعمل دون اتصال وعلى CPU وحتمية ومغطاة في <code>tests/test_advanced.py</code> (بيانات حقيقية: iris/diabetes المرفقة مع scikit-learn، وشيفرة هذا المستودع، ومستندات عربية وإنجليزية). لا تولّد أي منها نصاً بنموذج: الإجابات مقتبسة من بياناتك مع مصدرها.</p>
+<h2 id="two-lines-to-a-working-assistant">Two lines to a working assistant / سطران لمساعد يعمل</h2>
+<pre><code class="language-python">from alfarouqai import ask
+print(ask('my_docs/', 'How many days do customers have to request a refund?').data['answer'])
+</code></pre>
+<p>CLI: <code>alfarouq ask my_docs/ "كم يوما من الإجازة السنوية؟"</code></p>
+<p><strong>EN.</strong> <code>project.ask</code> reads every txt/md/csv/json/log/py file (and pdf/docx/xlsx with the <code>documents</code> extra) under the folder (hidden folders and <code>node_modules</code>/<code>venv</code>/<code>build</code> are skipped), indexes it with BM25 and light stemming, and returns the best sentences with <code>source</code> and query-word <code>coverage</code>. Unreadable files are listed in <code>skipped</code>, not fatal. <code>answer</code> is <code>None</code> when no sentence shares a query word. <strong>Limits:</strong> extractive only (no reasoning or synthesis), lexical (no synonyms), scanned PDFs need OCR first (<code>vision.ocr</code> → <code>kb.index(text=...)</code>).
+<strong>AR.</strong> تقرأ <code>project.ask</code> كل ملفات txt/md/csv/json/log/py (وpdf/docx/xlsx مع إضافة <code>documents</code>) تحت المجلد (تُتجاهل المجلدات المخفية وnode_modules/venv/build)، وتفهرسها بـBM25 مع تجذيع خفيف، وتعيد أفضل الجمل مع <code>source</code> و<code>coverage</code>. الملفات غير المقروءة تُسرد في <code>skipped</code> ولا توقف العمل. تكون <code>answer</code> هي <code>None</code> إن لم تشارك أي جملة كلمة من السؤال. <strong>الحدود:</strong> استخراجية فقط (بلا استدلال أو توليف)، ومعجمية (بلا مرادفات)، والـPDF الممسوح يحتاج OCR أولاً.</p>
+<h2 id="reference">Reference / المرجع</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Inputs (besides <code>config</code>)</th>
+<th>Returns</th>
+<th>Errors</th>
+<th>Tested against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.ask</code></td>
+<td><code>folder</code>, <code>question</code>, <code>k=3</code>, <code>chunk_size=600</code>, <code>max_files=500</code></td>
+<td><code>answer</code>, <code>evidence[{sentence,source,coverage}]</code>, <code>documents_indexed</code>, <code>skipped</code></td>
+<td><code>ValidationError</code>: missing/empty folder, empty question</td>
+<td>EN+AR policy folder, hidden-folder exclusion, corrupt PDF</td>
+</tr>
+<tr>
+<td><code>ml.automl</code></td>
+<td><code>data</code> CSV, <code>target</code>, <code>problem</code>, <code>folds=5</code>, <code>seed</code>, <code>time_budget_seconds=60</code>, <code>predict=[rows]</code></td>
+<td><code>leaderboard</code> (cross-validated metrics, std, seconds), <code>best</code>, <code>baseline</code>, <code>improvement_over_baseline</code>, <code>predictions</code></td>
+<td><code>ValidationError</code>: bad problem/folds, &lt;20 rows, class smaller than folds, unknown target</td>
+<td>iris (leaderboard value re-computed with plain scikit-learn), diabetes</td>
+</tr>
+<tr>
+<td><code>ml.explain</code></td>
+<td><code>data</code>, <code>target</code>, <code>problem</code>, <code>repeats=5</code>, <code>top=20</code></td>
+<td><code>rows[{feature, importance_mean, importance_std}]</code>, <code>holdout_score</code></td>
+<td>as above</td>
+<td>synthetic data with a known informative column</td>
+</tr>
+<tr>
+<td><code>data.drift</code></td>
+<td><code>reference</code>, <code>current</code> CSV, <code>columns</code>, <code>bins=10</code></td>
+<td>per column: <code>psi</code>, <code>ks_statistic</code>, <code>ks_p_value</code>, <code>status</code> (stable &lt;0.1 ≤ moderate &lt;0.25 ≤ major), null rates, <code>new_categories</code></td>
+<td><code>ValidationError</code>: no shared columns, malformed CSV</td>
+<td>KS statistic equals SciPy's to 1e-4; shifted vs unshifted Gaussians; categories, nulls</td>
+</tr>
+<tr>
+<td><code>kb.search_multi</code></td>
+<td><code>query</code>, <code>stores=[...]</code>, <code>k=5</code>, <code>method</code>, <code>rerank='mmr'/'none'</code>, <code>diversity=0.3</code>, <code>rrf_k=60</code></td>
+<td><code>rows</code> with <code>store</code>, fused <code>score</code></td>
+<td><code>ValidationError</code>: bad stores/params</td>
+<td>duplicate removal, cross-store fusion (Arabic)</td>
+</tr>
+<tr>
+<td><code>kb.graph</code></td>
+<td><code>query</code>, <code>store</code>, <code>k=5</code>, <code>related_terms=10</code>, <code>damping=0.85</code></td>
+<td><code>seed_terms</code>, <code>related_terms</code>, <code>rows</code> (<code>contains_query_term</code>)</td>
+<td><code>ValidationError</code></td>
+<td>finds a chunk that lacks the query word, which plain BM25 cannot</td>
+</tr>
+<tr>
+<td><code>memory.add</code> / <code>memory.recall</code> / <code>memory.forget</code></td>
+<td><code>text</code>, <code>store</code>, <code>tags</code>, <code>importance</code>; <code>query</code>, <code>k</code>, <code>half_life_days</code>, <code>tags</code>; <code>id</code> or <code>tag</code></td>
+<td>ids, ranked memories with <code>relevance</code>, <code>recency</code>, <code>score</code></td>
+<td><code>ValidationError</code></td>
+<td>recency vs relevance ordering with a fixed clock, dedupe after Arabic folding, tag filter/forget</td>
+</tr>
+<tr>
+<td><code>code.search</code></td>
+<td><code>path</code>, <code>query</code>, <code>k=10</code>, <code>max_files</code></td>
+<td><code>rows{file,line,kind,name,signature,doc,score}</code>, <code>unparsable</code></td>
+<td><code>ValidationError</code></td>
+<td>this repository (line numbers verified), excluded directories only inside the root</td>
+</tr>
+<tr>
+<td><code>kb.index(stem=True)</code></td>
+<td>as before + <code>stem</code></td>
+<td>—</td>
+<td>cannot mix stem modes in one store</td>
+<td>exact-word vs stem recall</td>
+</tr>
+</tbody>
+</table>
+<p><strong>EN.</strong> Honest notes: <code>ml.automl</code> searches a <em>fixed small set</em> of scikit-learn models and does no feature engineering; scores are cross-validated estimates, not guarantees; nothing is saved. <code>kb.graph</code> is a <em>word co-occurrence</em> graph, not entity/relation extraction. <code>memory.*</code> recall is lexical, not semantic. <code>code.search</code> indexes Python names and docstrings only. Light stemming is rule-based (see <code>alfarouqai.local.light_stem</code>), not a morphological analyser.
+<strong>AR.</strong> ملاحظات صريحة: يبحث <code>ml.automl</code> في مجموعة <em>ثابتة صغيرة</em> من نماذج scikit-learn دون هندسة خصائص؛ الدرجات تقديرات بالتحقق المتقاطع لا ضمانات؛ ولا يُحفظ شيء. <code>kb.graph</code> رسم لتلازم الكلمات لا استخراج كيانات وعلاقات. استدعاء <code>memory.*</code> معجمي لا دلالي. <code>code.search</code> يفهرس أسماء Python وتوثيقها فقط. التجذيع الخفيف قائم على قواعد (<code>alfarouqai.local.light_stem</code>) وليس محللاً صرفياً.</p>
+<h2 id="example-project">Example project / مشروع مثال</h2>
+<p><code>examples/projects/enterprise_assistant.py</code> chains five services (documents Q&amp;A, memory, drift check, AutoML, code lookup) in ~25 lines and is run by the test suite. / يربط خمس خدمات في نحو 25 سطراً ويُشغَّل ضمن الاختبارات.</p></main><footer>© 2026 Khalid Salman — Original code Apache-2.0. Identity and third-party rights are separate. Local alpha; not published.</footer></html>

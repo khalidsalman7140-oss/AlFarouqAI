@@ -11,9 +11,11 @@ from .core import Result,ValidationError,input_file
 def database_profile(*,database,config):
     p=input_file(database,config).resolve();deadline=time.monotonic()+config.timeout
     connection=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True)
-    connection.enable_load_extension(False);connection.execute('PRAGMA query_only=ON')
-    connection.set_progress_handler(lambda:1 if time.monotonic()>deadline else 0,1000)
     try:
+        # Some Python builds (e.g. --without-loadable-sqlite-extensions) do not expose this method at all.
+        if hasattr(connection,'enable_load_extension'):connection.enable_load_extension(False)
+        connection.execute('PRAGMA query_only=ON')
+        connection.set_progress_handler(lambda:1 if time.monotonic()>deadline else 0,1000)
         tables=connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 201").fetchall()
         if len(tables)>200:raise ValidationError('Database table budget exceeded')
         rows=[]

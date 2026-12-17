@@ -1,0 +1,49 @@
+{
+  "task": "code.search",
+  "data": {
+    "query": "sentence segmentation",
+    "files": 37,
+    "symbols": 298,
+    "rows": [
+      {
+        "file": "alfarouqai/textkit.py",
+        "line": 83,
+        "kind": "function",
+        "name": "_sentence_spans",
+        "signature": "(text)",
+        "doc": "",
+        "score": 6.3546
+      },
+      {
+        "file": "alfarouqai/vision.py",
+        "line": 59,
+        "kind": "function",
+        "name": "segment",
+        "signature": "(image, config, output)",
+        "doc": "",
+        "score": 6.0098
+      },
+      {
+        "file": "alfarouqai/textkit.py",
+        "line": 135,
+        "kind": "function",
+        "name": "text_sentences",
+        "signature": "(text, config)",
+        "doc": "Sentence segmentation for Arabic and English with offsets (handles ؟ ؛ decimals, abbreviations, quotes).",
+        "score": 5.5021
+      }
+    ],
+    "unparsable": []
+  },
+  "backend": "ast+bm25",
+  "warnings": [
+    "Python only. Ranks names, module names and docstrings lexically (camelCase/snake_case split); it does not read function bodies or understand behaviour."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.053877,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

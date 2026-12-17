@@ -1,0 +1,74 @@
+{
+  "task": "kb.graph",
+  "data": {
+    "query": "sina",
+    "seed_terms": [
+      "sina"
+    ],
+    "related_terms": [
+      {
+        "term": "canon",
+        "weight": 0.125161
+      },
+      {
+        "term": "medicine",
+        "weight": 0.125161
+      },
+      {
+        "term": "the",
+        "weight": 0.125161
+      },
+      {
+        "term": "wrote",
+        "weight": 0.105187
+      },
+      {
+        "term": "ibn",
+        "weight": 0.105187
+      },
+      {
+        "term": "europe",
+        "weight": 0.061534
+      },
+      {
+        "term": "taught",
+        "weight": 0.061534
+      },
+      {
+        "term": "was",
+        "weight": 0.061534
+      }
+    ],
+    "rows": [
+      {
+        "id": 0,
+        "source": "c1",
+        "start": 0,
+        "end": 36,
+        "text": "ibn sina wrote the canon of medicine",
+        "score": 0.815399,
+        "contains_query_term": true
+      },
+      {
+        "id": 1,
+        "source": "c2",
+        "start": 0,
+        "end": 42,
+        "text": "the canon of medicine was taught in europe",
+        "score": 0.560085,
+        "contains_query_term": false
+      }
+    ]
+  },
+  "backend": "stdlib.graph-pagerank",
+  "warnings": [
+    "Graph of word co-occurrence inside chunks (not extracted entities or typed relations). It surfaces chunks linked to the query through shared context words, including ones without the query word."
+  ],
+  "provenance": {
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.00046,
+    "network_policy": "explicit opt-in",
+    "executed": true
+  },
+  "schema_version": "1.0"
+}

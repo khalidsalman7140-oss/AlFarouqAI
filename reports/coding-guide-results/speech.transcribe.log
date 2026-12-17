@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/claude/work/AlFarouqAI/scripts/verify_coding_guide.py", line 33, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/claude/work/AlFarouqAI/scripts/verify_coding_guide.py", line 10, in main
+    namespace={};exec(compile(COMMON+'\n'+CASES[args.case],'<guide:'+args.case+'>','exec'),namespace)
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<guide:speech.transcribe>", line 11, in <module>
+  File "/home/claude/work/AlFarouqAI/src/alfarouqai/client.py", line 53, in run
+    result = timed_result(self.registry.get(task), inputs, self.config)
+  File "/home/claude/work/AlFarouqAI/src/alfarouqai/core.py", line 247, in timed_result
+    result = capability.handler(config=config, **inputs)
+  File "/home/claude/work/AlFarouqAI/src/alfarouqai/speech.py", line 24, in synthesize
+    if not exe:raise MissingDependency('Install optional espeak-ng executable yourself. It is an external GPL program, not bundled or relicensing this project.')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+alfarouqai.core.MissingDependency: Install optional espeak-ng executable yourself. It is an external GPL program, not bundled or relicensing this project.

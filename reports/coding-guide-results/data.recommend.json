@@ -13,8 +13,8 @@
     "Small-data collaborative baseline, no cold-start or fairness guarantees."
   ],
   "provenance": {
-    "library_version": "0.3.0a1",
-    "elapsed_seconds": 0.042146,
+    "library_version": "0.3.0a3",
+    "elapsed_seconds": 0.033501,
     "network_policy": "explicit opt-in",
     "executed": true
   },
